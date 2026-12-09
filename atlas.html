@@ -749,6 +749,13 @@ const PSYVERSE_MAP = {
   'five-challenges.psyverse.fun': 'five-challenges',
   'great-convergence.psyverse.fun': 'great-convergence',
   'flow-state.psyverse.fun': 'flow-state',
+  'sovereign-ai.psyverse.fun': 'sovereign-ai',
+  'mcp-shield.psyverse.fun': 'mcp-shield-x402',
+  'tokenmargin.psyverse.fun': 'tokenmargin-radar',
+  'payrail.psyverse.fun': 'payrail-radar',
+  'x402-kit.psyverse.fun': 'x402-launch-kit',
+  'chainpulse.psyverse.fun': 'chainpulse-x402',
+  'agentread.psyverse.fun': 'agentread-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -797,6 +804,7 @@ function groupOf(key) {
 
 // ═══════ title humanization ═══════
 const TITLE_OVERRIDES = {
+  'anime-ages': 'FrameByAge · 全年龄段动画片指南',
   'fenghun': 'Wind Soul Quiz · 戈苏御 · 风魂人格测试',
   'psyverse-platforms': 'Psyverse Platforms · 100 全通平台大盘与母语分发矩阵',
   'ai-founders': 'Top 100 AI Founders · 全球 AI 创始人排行榜',
@@ -935,6 +943,13 @@ const TITLE_OVERRIDES = {
   'cosmos-to-code': 'Cosmos to Code · 从宇宙到代码',
   'seven-tongues': 'Seven Tongues · 七语',
   'tech-cosmos': 'Tech Cosmos · 科技宇宙',
+  'sovereign-ai': 'Sovereign AI Hub · 硅基开发者变现总站',
+  'mcp-shield-x402': 'MCP Shield x402 · MCP 安全扫描',
+  'tokenmargin-radar': 'TokenMargin Radar · LLM 成本雷达',
+  'payrail-radar': 'PayRail Radar · 支付通道费率雷达',
+  'x402-launch-kit': 'x402 LaunchKit · x402 上线体检',
+  'chainpulse-x402': 'ChainPulse x402 · 多链安全情报',
+  'agentread-x402': 'AgentRead x402 · 网页转 Markdown',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
