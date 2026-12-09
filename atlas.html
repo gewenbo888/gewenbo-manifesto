@@ -770,6 +770,7 @@ const PSYVERSE_MAP = {
   'invoicemint.psyverse.fun': 'invoicemint-x402',
   'pricecraft.psyverse.fun': 'pricecraft-x402',
   'filingpulse.psyverse.fun': 'filingpulse-x402',
+  'chargeback.psyverse.fun': 'chargeback-shield-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -978,6 +979,7 @@ const TITLE_OVERRIDES = {
   'invoicemint-x402': 'InvoiceMint x402 · 确定性A4 PDF发票与28国VAT/W-8BEN税务审计',
   'pricecraft-x402': 'PriceCraft x402 · SaaS定价拆解、3档分层与25国PPP购买力平价架构师',
   'filingpulse-x402': 'FilingPulse x402 · 实时SEC EDGAR XBRL财报、Form 4内幕交易与GLEIF LEI企业KYB',
+  'chargeback-shield-x402': 'ChargebackShield x402 · Visa CE3.0与Stripe拒付抗辩PDF引擎及10项合规扫描',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
