@@ -766,6 +766,7 @@ const PSYVERSE_MAP = {
   'yieldpulse.psyverse.fun': 'yieldpulse-x402',
   'saasstack.psyverse.fun': 'saasstack-radar',
   'mailpulse.psyverse.fun': 'mailpulse-x402',
+  'launchatlas.psyverse.fun': 'launchatlas-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -970,6 +971,7 @@ const TITLE_OVERRIDES = {
   'yieldpulse-x402': 'YieldPulse x402 · 多链稳定币实时净APY预言机与金库套件',
   'saasstack-radar': 'SaaSStack Radar · 16云/GPU TCO精算、联盟排雷与pSEO建站套件',
   'mailpulse-x402': 'MailPulse x402 · 递归SPF防雷、16路DKIM/DMARC与Chrome扩展套件',
+  'launchatlas-x402': 'LaunchAtlas x402 · 36+ AI/SaaS/MCP发射目录雷达与12项上线体检',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
