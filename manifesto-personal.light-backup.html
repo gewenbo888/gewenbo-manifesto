@@ -1,0 +1,3818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>One Mission — 一使命 · The Manifesto of Gewenbo</title>
+<meta name="description" content="A bilingual manifesto in ascending order: One Mission, Two Identities, Three Principles, Four Integrations, Five Elements, Six Domains, Seven-Step Path, Sixteen Visions." />
+<meta property="og:title" content="One Mission — 一使命" />
+<meta property="og:description" content="1 · 2 · 3 · 4 · 5 · 6 · 7 · 16 — a bilingual life manifesto." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0908'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23c9a24b' stroke-width='0.8' opacity='0.25'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23c9a24b' stroke-width='0.8' opacity='0.5'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%23c9a24b' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23e6c071'/%3E%3C/svg%3E" />
+<script defer src="https://analytics-dashboard-two-blue.vercel.app/tracker.js"></script>
+<script src="/scifi.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,500&family=Noto+Serif+SC:wght@200;300;400;500;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,500&family=Noto+Serif+SC:wght@200;300;400;500;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap" /></noscript>
+<style>
+:root {
+  --bg: #0a0908;
+  --bg-2: #14110d;
+  --bg-3: #1f1a13;
+  --gold: #c9a24b;
+  --gold-bright: #e6c071;
+  --gold-deep: #7c6024;
+  --ivory: #ece4d3;
+  --ivory-dim: rgba(236, 228, 211, 0.65);
+  --ivory-faint: rgba(236, 228, 211, 0.25);
+  --jade: #5a8f73;
+  --rouge: #b14d42;
+  --rouge-deep: #7a2f26;
+  --line: rgba(201, 162, 75, 0.2);
+  --line-soft: rgba(236, 228, 211, 0.08);
+  --serif: "Cormorant Garamond", "Noto Serif SC", serif;
+  --display: "Fraunces", "Noto Serif SC", serif;
+  --cjk: "Noto Serif SC", "Cormorant Garamond", serif;
+  --mono: "JetBrains Mono", monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 162, 75, 0.08), transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(90, 143, 115, 0.04), transparent 50%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.82  0 0 0 0 0.64  0 0 0 0 0.29  0 0 0 0.04 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-attachment: fixed;
+}
+
+::selection { background: var(--gold); color: var(--bg); }
+
+/* ═══════ TOP BAR ═══════ */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 28px;
+  gap: 20px;
+  background: rgba(10, 9, 8, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--display); font-weight: 300;
+  font-style: italic;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  flex-shrink: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.brand:hover { opacity: 0.75; }
+.brand:hover .mark {
+  background: var(--gold);
+  color: var(--bg);
+}
+.brand .mark { transition: background 0.2s, color 0.2s; }
+.brand .mark {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 10px; font-style: normal;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.top-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  align-items: center;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  justify-content: flex-end;
+}
+.top-nav::-webkit-scrollbar { display: none; }
+.top-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 6px 6px;
+  color: var(--ivory-dim);
+  text-decoration: none;
+  border-radius: 3px;
+  transition: color 0.2s, background 0.2s;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.top-nav a:hover {
+  color: var(--gold);
+  background: rgba(201, 162, 75, 0.07);
+}
+.top-nav a + a::before {
+  content: "·";
+  color: var(--ivory-faint);
+  opacity: 0.4;
+  margin-left: -4px;
+  margin-right: 2px;
+  align-self: center;
+}
+.top-nav .n {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0;
+  line-height: 1;
+}
+.top-nav .l {
+  line-height: 1;
+}
+@media (max-width: 1100px) {
+  .top-nav .l { display: none; }
+  .top-nav a + a::before { display: none; }
+  .top-nav a { padding: 4px 6px; }
+  .top-nav .n { font-size: 13px; }
+}
+
+/* ═══════ SECTION BASE ═══════ */
+section {
+  position: relative;
+  padding: 140px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.section-intro {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 80px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.section-num {
+  font-family: var(--display);
+  font-size: clamp(88px, 11vw, 168px);
+  font-weight: 200;
+  font-style: italic;
+  line-height: 0.85;
+  color: var(--gold);
+  letter-spacing: -0.04em;
+  font-variation-settings: "opsz" 144;
+}
+.section-title {
+  font-family: var(--display);
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--ivory);
+}
+.section-title .cn {
+  display: block;
+  font-family: var(--cjk);
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin-top: 8px;
+}
+.section-stamp {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--ivory-faint);
+  text-align: right;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* ═══════ HERO ═══════ */
+.hero {
+  min-height: 100vh;
+  padding: 160px 48px 80px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  text-align: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.hero-top {
+  display: flex; justify-content: space-between;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--ivory-faint);
+}
+.hero-center {
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  gap: 32px;
+  padding: 40px 0;
+}
+.hero-monad {
+  position: relative; width: 220px; height: 220px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.hero-monad::before, .hero-monad::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+}
+.hero-monad::before {
+  border: 1px solid var(--gold);
+  opacity: 0.3;
+  animation: pulse 4s ease-in-out infinite;
+}
+.hero-monad::after {
+  border: 1px solid var(--gold);
+  opacity: 0.15;
+  transform: scale(1.25);
+  animation: pulse 4s ease-in-out infinite 1s;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.1); opacity: 0.15; }
+}
+.hero-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 40px var(--gold), 0 0 80px rgba(201, 162, 75, 0.3);
+}
+.hero-dot-label {
+  position: absolute; bottom: -8px;
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.3em; color: var(--gold-deep);
+}
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(52px, 8.5vw, 132px);
+  font-weight: 200;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ivory);
+  font-variation-settings: "opsz" 144;
+}
+.hero h1 .cn {
+  display: block;
+  font-family: var(--cjk);
+  font-weight: 300;
+  font-size: 0.52em;
+  letter-spacing: 0.22em;
+  margin-top: 20px;
+  color: var(--gold);
+}
+.hero h1 em {
+  font-style: italic; color: var(--gold-bright);
+  font-weight: 400;
+}
+.hero-tagline {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 300;
+  color: var(--ivory-dim);
+  max-width: 720px;
+  line-height: 1.5;
+}
+.hero-tagline .cn {
+  display: block; font-family: var(--cjk); font-style: normal;
+  font-size: 0.9em; margin-top: 12px; color: var(--ivory-faint);
+  letter-spacing: 0.1em;
+}
+.hero-scroll {
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--ivory-faint);
+  animation: bob 2.5s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translate(-50%, 0); opacity: 0.6; }
+  50% { transform: translate(-50%, 8px); opacity: 1; }
+}
+
+/* ═══════ TWO IDENTITIES ═══════ */
+.two-grid {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 0;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.two-cell {
+  padding: 64px 56px;
+  position: relative;
+}
+.two-cell .icon {
+  font-family: var(--cjk); font-weight: 900;
+  font-size: 120px; color: var(--gold);
+  line-height: 1; margin-bottom: 32px;
+  opacity: 0.9;
+}
+.two-cell .role-label {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px;
+}
+.two-cell .role-title {
+  font-family: var(--display); font-size: 44px;
+  font-weight: 300; font-style: italic;
+  color: var(--ivory); line-height: 1.1;
+  margin-bottom: 6px;
+}
+.two-cell .role-title-cn {
+  font-family: var(--cjk); font-size: 22px;
+  font-weight: 500; color: var(--gold);
+  margin-bottom: 28px; letter-spacing: 0.15em;
+}
+.two-cell .role-desc {
+  font-size: 17px; line-height: 1.7;
+  color: var(--ivory-dim);
+}
+.two-cell .role-desc-cn {
+  font-family: var(--cjk); font-size: 15px;
+  line-height: 1.9; color: var(--ivory-dim);
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-soft);
+}
+.two-cell .direction {
+  position: absolute; top: 28px; right: 28px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.3em; color: var(--ivory-faint);
+}
+.two-cell.creator .direction { left: 28px; right: auto; }
+.two-divider {
+  width: 1px; background: var(--line);
+  position: relative;
+}
+.two-divider::after {
+  content: "×";
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg);
+  width: 44px; height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-size: 22px;
+  color: var(--gold);
+  font-style: italic;
+}
+
+/* ═══════ THREE PRINCIPLES ═══════ */
+.three-wrap {
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px;
+  align-items: center;
+}
+.triangle-diagram {
+  aspect-ratio: 1;
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.triangle-diagram svg { width: 100%; height: 100%; }
+.three-list {
+  display: flex; flex-direction: column; gap: 0;
+}
+.three-item {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line-soft);
+  display: grid; grid-template-columns: 100px 1fr; gap: 32px;
+  align-items: baseline;
+}
+.three-item:last-child { border-bottom: none; }
+.three-item .char {
+  font-family: var(--cjk); font-weight: 900;
+  font-size: 80px; color: var(--gold);
+  line-height: 1;
+}
+.three-item .name-en {
+  font-family: var(--display); font-size: 36px;
+  font-weight: 300; font-style: italic;
+  color: var(--ivory); letter-spacing: -0.02em;
+}
+.three-item .name-roman {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.2em; color: var(--ivory-faint);
+  margin-top: 8px;
+}
+.three-item .desc {
+  margin-top: 14px;
+  font-size: 15px; line-height: 1.7;
+  color: var(--ivory-dim);
+}
+
+/* ═══════ FOUR INTEGRATIONS ═══════ */
+.four-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.four-cell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 48px;
+  position: relative;
+  min-height: 260px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: background 0.3s;
+}
+.four-cell:hover { background: var(--bg-2); }
+.four-cell .four-num {
+  position: absolute; top: 24px; right: 28px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em; color: var(--gold-deep);
+}
+.four-cell .four-kind {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+}
+.four-cell .four-formula {
+  font-family: var(--display); font-size: 30px;
+  font-weight: 400; font-style: italic;
+  color: var(--ivory); line-height: 1.2;
+}
+.four-cell .four-formula .x {
+  color: var(--rouge); font-style: normal; margin: 0 14px;
+  font-weight: 500;
+}
+.four-cell .four-formula-cn {
+  font-family: var(--cjk); font-size: 20px;
+  font-weight: 500;
+  color: var(--gold); margin-top: 12px;
+  letter-spacing: 0.1em;
+}
+.four-cell .four-formula-cn .x {
+  color: var(--rouge); margin: 0 10px;
+}
+.four-cell .four-note {
+  margin-top: 28px;
+  font-size: 14px; line-height: 1.7;
+  color: var(--ivory-dim); font-style: italic;
+  max-width: 340px;
+}
+.four-cell .four-note-cn {
+  margin-top: 6px;
+  font-family: var(--cjk); font-size: 13px;
+  line-height: 1.9; color: var(--ivory-faint);
+}
+
+/* ═══════ FIVE ELEMENTS ═══════ */
+.five-wrap {
+  display: grid; grid-template-columns: 1.1fr 1.4fr; gap: 64px;
+  align-items: center;
+}
+.pentagram {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 520px;
+}
+.pentagram svg { width: 100%; height: 100%; }
+.five-list {
+  display: flex; flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+.five-row {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-soft);
+  display: grid; grid-template-columns: 70px 150px 1fr auto;
+  gap: 20px; align-items: center;
+  transition: padding-left 0.3s;
+  cursor: pointer;
+}
+.five-row:hover { padding-left: 16px; }
+.five-row[data-el="metal"] { --el-color: #c9c4b8; }
+.five-row[data-el="wood"]  { --el-color: #8bb57b; }
+.five-row[data-el="water"] { --el-color: #6fa5c7; }
+.five-row[data-el="fire"]  { --el-color: #d66b4a; }
+.five-row[data-el="earth"] { --el-color: #caa567; }
+.five-row .el-char {
+  font-family: var(--cjk); font-weight: 900;
+  font-size: 52px; color: var(--el-color);
+  line-height: 1;
+}
+.five-row .el-name {
+  font-family: var(--display); font-size: 22px;
+  font-style: italic; color: var(--ivory);
+  line-height: 1.1;
+}
+.five-row .el-name .en2 {
+  font-family: var(--mono); font-size: 10px;
+  display: block; letter-spacing: 0.2em;
+  color: var(--el-color); margin-top: 4px;
+  font-style: normal;
+}
+.five-row .el-quality {
+  font-family: var(--display); font-size: 18px;
+  font-weight: 300; font-style: italic;
+  color: var(--ivory-dim);
+}
+.five-row .el-quality-cn {
+  font-family: var(--cjk); font-size: 13px;
+  color: var(--el-color); margin-top: 2px;
+  letter-spacing: 0.1em;
+}
+.five-row .el-figures {
+  font-family: var(--display); font-size: 16px;
+  font-weight: 500; color: var(--ivory);
+  text-align: right; line-height: 1.3;
+}
+.five-row .el-figures .mid {
+  color: var(--rouge); margin: 0 8px; font-style: italic;
+}
+
+/* ═══════ FIVE · PERSONAL MANTRA BANNER ═══════ */
+.five-mantra {
+  margin: 40px 0 64px;
+  padding: 34px 24px 30px;
+  border-top: 2px double var(--gold-deep);
+  border-bottom: 2px double var(--gold-deep);
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(201, 162, 75, 0.05), transparent 70%);
+}
+.five-mantra .mantra-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 22px;
+}
+.five-mantra .mantra-eyebrow .cn {
+  font-family: var(--cjk);
+  letter-spacing: 0.25em;
+  text-transform: none;
+  color: var(--gold);
+  margin-left: 16px;
+}
+.five-mantra .mantra-chars {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.mantra-unit {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.mantra-unit .mc {
+  font-family: var(--cjk);
+  font-weight: 900;
+  font-size: 96px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+.mantra-unit[data-el="metal"] .mc { color: #c9c4b8; }
+.mantra-unit[data-el="wood"]  .mc { color: #8bb57b; }
+.mantra-unit[data-el="water"] .mc { color: #6fa5c7; }
+.mantra-unit[data-el="fire"]  .mc { color: #d66b4a; }
+.mantra-unit[data-el="earth"] .mc { color: #caa567; }
+.mantra-unit .mc-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory-faint);
+}
+.mantra-unit .mc-meta b {
+  color: var(--gold);
+  font-weight: 500;
+  font-family: var(--cjk);
+  letter-spacing: 0.1em;
+}
+.five-mantra .mantra-tag {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ivory-dim);
+  margin-top: 28px;
+  max-width: 600px;
+  margin-left: auto; margin-right: auto;
+  line-height: 1.55;
+}
+.five-mantra .mantra-tag .cn {
+  display: block;
+  font-family: var(--cjk);
+  font-style: normal;
+  font-size: 13px;
+  color: var(--gold-deep);
+  margin-top: 8px;
+  letter-spacing: 0.22em;
+}
+
+@media (max-width: 900px) {
+  .five-mantra .mantra-chars { gap: 18px; }
+  .mantra-unit .mc { font-size: 58px; }
+  .mantra-unit .mc-meta { font-size: 9px; letter-spacing: 0.15em; }
+  .five-mantra { padding: 24px 16px; }
+}
+
+/* ═══════ SIX DOMAINS ═══════ */
+.six-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 40px;
+}
+.six-cell {
+  padding: 44px 32px;
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  position: relative;
+  overflow: hidden;
+  min-height: 220px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  transition: background 0.3s;
+}
+.six-cell:nth-child(3n) { border-right: none; }
+.six-cell:nth-child(n+4) { border-bottom: none; }
+.six-cell:hover { background: rgba(201, 162, 75, 0.04); }
+.six-cell .six-glyph {
+  position: absolute; top: 20px; right: 24px;
+  font-family: var(--display);
+  font-size: 100px; font-weight: 200;
+  color: var(--gold); opacity: 0.15;
+  line-height: 0.8;
+  font-style: italic;
+  pointer-events: none;
+}
+.six-cell .six-num {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em; color: var(--gold);
+  margin-bottom: 14px;
+}
+.six-cell .six-name-en {
+  font-family: var(--display); font-size: 34px;
+  font-weight: 300; font-style: italic;
+  color: var(--ivory); line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.six-cell .six-name-cn {
+  font-family: var(--cjk); font-size: 18px;
+  font-weight: 500; color: var(--gold);
+  margin-top: 6px; letter-spacing: 0.2em;
+}
+
+/* ═══════ SEVEN-STEP PATH ═══════ */
+.seven-wrap {
+  position: relative;
+  padding-left: 80px;
+}
+.seven-wrap::before {
+  content: ""; position: absolute;
+  left: 40px; top: 20px; bottom: 20px;
+  width: 1px; background: linear-gradient(to bottom, transparent 0%, var(--gold) 8%, var(--gold) 92%, transparent 100%);
+}
+.seven-step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding: 36px 0;
+  position: relative;
+  border-bottom: 1px dashed var(--line-soft);
+}
+.seven-step:last-child { border-bottom: none; }
+.seven-step::before {
+  content: "";
+  position: absolute;
+  left: -44px; top: 48px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--gold);
+}
+.seven-step .step-num {
+  position: absolute;
+  left: -96px; top: 34px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.25em; color: var(--gold-deep);
+}
+.seven-step .step-title-en {
+  font-family: var(--display); font-size: 38px;
+  font-weight: 300; font-style: italic;
+  color: var(--ivory); line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.seven-step .step-title-cn {
+  font-family: var(--cjk); font-size: 22px;
+  font-weight: 500; color: var(--gold);
+  margin-top: 10px; letter-spacing: 0.15em;
+}
+.seven-step .step-body {
+  font-size: 16px; line-height: 1.8;
+  color: var(--ivory-dim);
+}
+.seven-step .step-body-cn {
+  font-family: var(--cjk); font-size: 15px;
+  line-height: 2; color: var(--ivory-faint);
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-soft);
+}
+
+/* ═══════ EIGHT HUBS ═══════ */
+.hubs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.hub-card {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 32px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 300px;
+  position: relative;
+  transition: background 0.3s;
+  overflow: hidden;
+}
+.hub-card::after {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--hub-accent, var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.hub-card:hover { background: rgba(201, 162, 75, 0.04); }
+.hub-card:hover::after { transform: scaleX(1); }
+.hub-card[data-region="asia"]     { --hub-accent: #b14d42; }
+.hub-card[data-region="mena"]     { --hub-accent: #c9a24b; }
+.hub-card[data-region="europe"]   { --hub-accent: #5a8f73; }
+.hub-card[data-region="americas"] { --hub-accent: #5a7a9e; }
+
+.hub-num {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--hub-accent);
+  margin-bottom: auto;
+}
+.hub-coord-glyph {
+  position: absolute; top: 26px; right: 24px;
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.15em; color: var(--ivory-faint);
+}
+.hub-name-en {
+  font-family: var(--display); font-size: 36px;
+  font-weight: 300; font-style: italic;
+  color: var(--ivory); letter-spacing: -0.02em;
+  line-height: 1;
+}
+.hub-name-cn {
+  font-family: var(--cjk); font-size: 22px;
+  font-weight: 500; letter-spacing: 0.2em;
+  color: var(--hub-accent);
+}
+.hub-sep {
+  width: 28px; height: 1px; background: var(--line);
+  margin: 8px 0;
+}
+.hub-role {
+  font-family: var(--display); font-size: 15px;
+  font-style: italic;
+  color: var(--ivory-dim);
+  line-height: 1.4;
+}
+.hub-region {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--hub-accent);
+  margin-top: 8px;
+}
+
+/* ═══════ NINE MATRIX ═══════ */
+.matrix9 {
+  display: grid;
+  grid-template-columns: 180px repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.matrix9-corner, .matrix9-col-head, .matrix9-row-head, .matrix9-cell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 24px;
+}
+.matrix9-corner {
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-style: italic;
+  font-size: 13px; color: var(--ivory-faint);
+  letter-spacing: 0.1em;
+}
+.matrix9-col-head {
+  background: var(--bg-2);
+  text-align: center;
+}
+.matrix9-row-head {
+  background: var(--bg-2);
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start;
+}
+.matrix9-col-head .col-en {
+  font-family: var(--display); font-size: 22px;
+  font-weight: 400; font-style: italic;
+  color: var(--col-color, var(--gold));
+  line-height: 1;
+}
+.matrix9-col-head .col-cn {
+  font-family: var(--cjk); font-size: 15px;
+  font-weight: 500; color: var(--col-color, var(--gold));
+  margin-top: 8px; letter-spacing: 0.25em;
+}
+.matrix9-col-head[data-col="matter"]  { --col-color: #c9c4b8; }
+.matrix9-col-head[data-col="info"]    { --col-color: #5a8f73; }
+.matrix9-col-head[data-col="energy"]  { --col-color: #b14d42; }
+
+.matrix9-row-head .row-en {
+  font-family: var(--display); font-size: 22px;
+  font-weight: 400; font-style: italic;
+  color: var(--ivory);
+  line-height: 1;
+}
+.matrix9-row-head .row-cn {
+  font-family: var(--cjk); font-size: 15px;
+  font-weight: 500; color: var(--gold);
+  margin-top: 8px; letter-spacing: 0.25em;
+}
+.matrix9-row-head .row-tag {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--ivory-faint);
+  margin-top: 14px;
+}
+
+.matrix9-cell {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 170px;
+  position: relative;
+  transition: background 0.3s;
+}
+.matrix9-cell:hover {
+  background: rgba(201, 162, 75, 0.05);
+}
+.matrix9-cell[data-col="matter"]  { --col-color: #c9c4b8; }
+.matrix9-cell[data-col="info"]    { --col-color: #5a8f73; }
+.matrix9-cell[data-col="energy"]  { --col-color: #b14d42; }
+.matrix9-cell .cell-ch {
+  font-family: var(--cjk); font-weight: 900;
+  font-size: 50px; color: var(--col-color);
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+.matrix9-cell .cell-en {
+  font-family: var(--display); font-size: 17px;
+  font-style: italic; color: var(--ivory);
+  margin-top: 12px;
+  letter-spacing: -0.01em;
+}
+.matrix9-cell .cell-idx {
+  position: absolute; top: 14px; right: 16px;
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.2em; color: var(--ivory-faint);
+}
+
+/* ═══════ TEN BREAKTHROUGHS ═══════ */
+.bt-wrap {
+  overflow-x: auto;
+  margin: 0 -12px;
+  padding: 0 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-deep) transparent;
+}
+.bt-wrap::-webkit-scrollbar { height: 8px; }
+.bt-wrap::-webkit-scrollbar-thumb { background: var(--gold-deep); border-radius: 4px; }
+
+.bt-table {
+  display: grid;
+  grid-template-columns: 200px repeat(5, minmax(200px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  min-width: 1100px;
+}
+.bt-corner, .bt-col-head, .bt-row-head, .bt-cell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 18px 16px;
+}
+.bt-corner {
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-style: italic;
+  font-size: 13px; color: var(--ivory-faint);
+  letter-spacing: 0.04em;
+}
+.bt-col-head {
+  background: var(--bg-2);
+  text-align: center;
+}
+.bt-col-head .lvl {
+  display: block;
+  font-family: var(--display); font-size: 28px;
+  font-weight: 400; font-style: italic;
+  color: var(--gold-bright);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.bt-col-head .lbl {
+  display: block;
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--ivory-dim);
+  margin-top: 6px;
+}
+.bt-col-head[data-level="1"] .lvl { color: #c9c4b8; }
+.bt-col-head[data-level="2"] .lvl { color: #caa567; }
+.bt-col-head[data-level="3"] .lvl { color: #8bb57b; }
+.bt-col-head[data-level="4"] .lvl { color: #6fa5c7; }
+.bt-col-head[data-level="5"] .lvl { color: #d66b4a; }
+
+.bt-row-head {
+  background: var(--bg-2);
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+}
+.bt-row-head .t-cn {
+  font-family: var(--cjk); font-weight: 900;
+  font-size: 20px; color: var(--gold-bright);
+  letter-spacing: 0.15em;
+  line-height: 1.05;
+}
+.bt-row-head .t-en {
+  font-family: var(--display); font-size: 14px;
+  font-style: italic; color: var(--ivory-dim);
+  letter-spacing: -0.01em;
+}
+.bt-row-head .t-idx {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.25em; color: var(--ivory-faint);
+  margin-top: 2px;
+}
+
+.bt-cell {
+  font-family: var(--serif); font-size: 13px;
+  line-height: 1.5;
+  color: var(--ivory);
+  display: flex; align-items: flex-start; flex-direction: column; justify-content: center;
+  position: relative;
+  transition: background 0.3s;
+}
+.bt-cell:hover {
+  background: rgba(201, 162, 75, 0.05);
+}
+.bt-cell em {
+  display: block;
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold-deep); font-style: normal;
+  margin-top: 4px;
+}
+.cell-cn {
+  font-family: var(--cjk); font-size: 11px;
+  color: var(--ivory-dim); margin-top: 5px;
+  letter-spacing: 0.05em; line-height: 1.4;
+}
+.bt-cell[data-level="1"] { border-left: 2px solid transparent; }
+.bt-cell[data-level="5"] { background: rgba(214, 107, 74, 0.04); }
+.bt-cell[data-level="5"]:hover { background: rgba(214, 107, 74, 0.08); }
+
+/* ═══════ ELEVEN · AGI PATHS ═══════ */
+.agi-wrap {
+  display: flex; flex-direction: column; gap: 48px;
+}
+.agi-domain {
+  position: relative;
+}
+.agi-domain-head {
+  display: grid; grid-template-columns: auto 1fr auto;
+  gap: 24px; align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--domain-accent, var(--gold));
+  border-bottom: 1px dashed var(--line-soft);
+  margin-bottom: 2px;
+}
+.agi-domain[data-domain="1"] { --domain-accent: #c9c4b8; }
+.agi-domain[data-domain="2"] { --domain-accent: var(--gold-bright); }
+.agi-domain[data-domain="3"] { --domain-accent: var(--jade); }
+.agi-domain[data-domain="4"] { --domain-accent: var(--rouge); }
+.agi-domain[data-domain="5"] { --domain-accent: #9e7ac2; }
+
+.agi-domain-head .dom-num {
+  font-family: var(--display); font-size: 36px;
+  font-weight: 300; font-style: italic;
+  color: var(--domain-accent); line-height: 1;
+  letter-spacing: -0.02em;
+}
+.agi-domain-head .dom-name {
+  font-family: var(--display); font-size: 22px;
+  font-weight: 400; font-style: italic;
+  color: var(--ivory); line-height: 1.05;
+}
+.agi-domain-head .dom-name .cn {
+  display: block; font-family: var(--cjk); font-style: normal;
+  font-weight: 500; font-size: 14px;
+  color: var(--domain-accent); margin-top: 4px;
+  letter-spacing: 0.2em;
+}
+.agi-domain-head .dom-count {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--ivory-faint);
+}
+
+.agi-row {
+  display: grid;
+  grid-template-columns: 80px 1.2fr 1.4fr 1.6fr;
+  gap: 28px;
+  padding: 20px 4px;
+  border-bottom: 1px solid var(--line-soft);
+  align-items: baseline;
+  transition: padding-left 0.3s, background 0.3s;
+}
+.agi-row:hover {
+  padding-left: 12px;
+  background: rgba(201, 162, 75, 0.03);
+}
+.agi-row .a-num {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--domain-accent, var(--gold));
+  padding-top: 4px;
+}
+.agi-row .a-object {
+  font-family: var(--display); font-size: 20px;
+  font-weight: 400; font-style: italic;
+  color: var(--ivory); line-height: 1.2;
+}
+.agi-row .a-object .cn {
+  display: block;
+  font-family: var(--cjk); font-weight: 500; font-style: normal;
+  font-size: 13px;
+  color: var(--domain-accent, var(--gold));
+  margin-top: 4px;
+  letter-spacing: 0.18em;
+}
+.agi-row .a-method {
+  font-family: var(--display); font-size: 18px;
+  font-weight: 500; font-style: italic;
+  color: var(--gold-bright);
+  line-height: 1.3;
+}
+.agi-row .a-method .cn {
+  display: block;
+  font-family: var(--cjk); font-weight: 500; font-style: normal;
+  font-size: 12px;
+  color: var(--ivory-dim);
+  margin-top: 4px;
+  letter-spacing: 0.15em;
+}
+.agi-row .a-desc {
+  font-family: var(--serif); font-size: 14px;
+  font-style: italic;
+  color: var(--ivory-dim); line-height: 1.5;
+}
+
+.agi-row.missing {
+  background: rgba(158, 122, 194, 0.06);
+}
+.agi-row.missing .a-method {
+  font-style: normal;
+  font-family: var(--mono); font-size: 13px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: #c9a7e4;
+  padding: 8px 14px;
+  border: 1px dashed #9e7ac2;
+  display: inline-block;
+  max-width: fit-content;
+}
+.agi-row.missing .a-method::before {
+  content: "⟨ ";
+}
+.agi-row.missing .a-method::after {
+  content: " ⟩";
+}
+.agi-row.missing .a-method .cn {
+  display: block;
+  font-family: var(--cjk); font-size: 11px;
+  color: #9e7ac2; margin-top: 6px;
+  text-transform: none; letter-spacing: 0.25em;
+}
+.agi-row.missing .a-desc {
+  color: #a090b8;
+}
+
+/* ═══════ TWELVE PURPOSES ═══════ */
+.matrix12 {
+  display: grid;
+  grid-template-columns: 200px repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.m12-corner, .m12-col-head, .m12-row-head, .m12-cell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 24px;
+}
+.m12-corner {
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-style: italic;
+  font-size: 13px; color: var(--ivory-faint);
+}
+.m12-col-head {
+  background: var(--bg-2);
+  text-align: center;
+}
+.m12-col-head .col-num {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 6px;
+}
+.m12-col-head .col-en {
+  font-family: var(--display); font-size: 18px;
+  font-weight: 400; font-style: italic;
+  color: var(--ivory-dim);
+  letter-spacing: 0.02em;
+}
+
+.m12-row-head {
+  background: var(--bg-2);
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+}
+.m12-row-head .lvl-num {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--level-accent, var(--gold));
+  margin-bottom: 4px;
+}
+.m12-row-head .lvl-en {
+  font-family: var(--display); font-size: 26px;
+  font-weight: 400; font-style: italic;
+  color: var(--ivory);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.m12-row-head .lvl-cn {
+  font-family: var(--cjk); font-size: 15px;
+  font-weight: 500;
+  color: var(--level-accent, var(--gold));
+  margin-top: 6px;
+  letter-spacing: 0.25em;
+}
+
+.matrix12 .tier-row[data-level="nation"]     { --level-accent: var(--rouge); }
+.matrix12 .tier-row[data-level="society"]    { --level-accent: var(--gold-bright); }
+.matrix12 .tier-row[data-level="enterprise"] { --level-accent: var(--jade); }
+.matrix12 .tier-row[data-level="individual"] { --level-accent: #6fa5c7; }
+
+.m12-cell {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  min-height: 150px;
+  position: relative;
+  transition: background 0.3s;
+}
+.m12-cell:hover {
+  background: rgba(201, 162, 75, 0.05);
+}
+.m12-cell .p-ch {
+  font-family: var(--cjk); font-weight: 900;
+  font-size: 38px; color: var(--level-accent, var(--gold));
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+.m12-cell .p-en {
+  font-family: var(--display); font-size: 18px;
+  font-style: italic;
+  color: var(--ivory);
+  margin-top: 12px;
+  letter-spacing: -0.01em;
+}
+.m12-cell .p-idx {
+  position: absolute; top: 14px; right: 16px;
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.2em; color: var(--ivory-faint);
+}
+
+/* The matrix is a "contents" table — we need row accents.
+   Since grid doesn't support row-based pseudo-classes cleanly,
+   we apply data-level to each cell/header via HTML. */
+
+/* ═══════ THIRTEEN NAVIGATION ═══════ */
+.nav13-wrap {
+  display: flex; flex-direction: column; gap: 48px;
+  position: relative;
+}
+.nav13-phase {
+  position: relative;
+  border-left: 1px solid var(--phase-accent, var(--gold));
+  padding-left: 48px;
+}
+.nav13-phase[data-phase="1"] { --phase-accent: var(--gold-bright); }
+.nav13-phase[data-phase="2"] { --phase-accent: var(--jade); }
+.nav13-phase[data-phase="3"] { --phase-accent: var(--rouge); }
+.nav13-phase[data-phase="4"] { --phase-accent: #c47a1f; }
+
+.nav13-phase-head {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 24px;
+  align-items: baseline; margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--line-soft);
+  position: relative;
+}
+.nav13-phase-head::before {
+  content: "";
+  position: absolute;
+  left: -52px; top: 8px;
+  width: 8px; height: 8px;
+  background: var(--phase-accent);
+  transform: rotate(45deg);
+}
+.nav13-phase-head .ph-num {
+  font-family: var(--display); font-size: 36px;
+  font-weight: 300; font-style: italic;
+  color: var(--phase-accent);
+  line-height: 1; letter-spacing: -0.02em;
+}
+.nav13-phase-head .ph-title {
+  font-family: var(--display); font-size: 22px;
+  font-weight: 400; font-style: italic;
+  color: var(--ivory); letter-spacing: -0.01em;
+}
+.nav13-phase-head .ph-title .cn {
+  display: block; font-family: var(--cjk); font-style: normal;
+  font-size: 14px; font-weight: 500;
+  color: var(--phase-accent); margin-top: 4px;
+  letter-spacing: 0.2em;
+}
+.nav13-phase-head .ph-range {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--ivory-faint);
+}
+.nav13-step {
+  display: grid; grid-template-columns: 80px 1fr 1fr; gap: 32px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-soft);
+  position: relative;
+  transition: padding-left 0.3s;
+  align-items: baseline;
+}
+.nav13-step::before {
+  content: "";
+  position: absolute;
+  left: -54px; top: 26px;
+  width: 10px; height: 1px;
+  background: var(--phase-accent);
+  opacity: 0.5;
+}
+.nav13-step:last-child { border-bottom: none; }
+.nav13-step:hover {
+  padding-left: 12px;
+  background: rgba(201, 162, 75, 0.03);
+}
+.nav13-step .st-num {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--phase-accent);
+  padding-top: 4px;
+}
+.nav13-step .st-name {
+  font-family: var(--display); font-size: 22px;
+  font-weight: 300; font-style: italic;
+  color: var(--ivory); line-height: 1.2;
+}
+.nav13-step .st-name .cn {
+  display: block;
+  font-family: var(--cjk); font-weight: 500;
+  font-style: normal; font-size: 14px;
+  color: var(--phase-accent);
+  letter-spacing: 0.2em;
+  margin-top: 4px;
+}
+.nav13-step .st-fn {
+  font-family: var(--display); font-size: 18px;
+  font-style: italic;
+  color: var(--ivory-dim);
+  line-height: 1.3;
+}
+.nav13-step .st-fn::before {
+  content: "→ ";
+  color: var(--phase-accent);
+  font-style: normal;
+  margin-right: 4px;
+}
+.nav13-step .st-fn .cn {
+  display: block;
+  font-family: var(--cjk); font-weight: 500;
+  font-style: normal; font-size: 13px;
+  color: var(--ivory-faint);
+  letter-spacing: 0.18em;
+  margin-top: 3px;
+  margin-left: 18px;
+}
+.nav13-step.loop-step {
+  background: rgba(196, 122, 31, 0.06);
+  padding: 22px 0;
+}
+.nav13-step.loop-step .st-name {
+  color: var(--phase-accent);
+}
+.nav13-loop-note {
+  margin-top: 64px;
+  text-align: center;
+  padding: 28px;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  font-family: var(--display);
+  font-size: 18px; font-style: italic;
+  color: var(--ivory-dim);
+  max-width: 720px;
+  margin-left: auto; margin-right: auto;
+}
+.nav13-loop-note .loop-arrow {
+  display: block;
+  font-family: var(--mono); font-size: 24px;
+  color: var(--gold); margin-bottom: 10px;
+  letter-spacing: 0.2em;
+}
+.nav13-loop-note .loop-en {
+  display: block; font-style: italic;
+}
+.nav13-loop-note .loop-cn {
+  display: block; font-family: var(--cjk); font-style: normal;
+  font-size: 14px; color: var(--gold); margin-top: 8px;
+  letter-spacing: 0.2em;
+}
+
+/* ═══════ FOURTEEN CULTURES ═══════ */
+.culture-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.culture-card {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 32px 36px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+  align-items: center;
+  min-height: 170px;
+  position: relative;
+  transition: background 0.3s;
+  overflow: hidden;
+}
+.culture-card:hover { background: rgba(201, 162, 75, 0.04); }
+.culture-card::before {
+  content: "";
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--culture-accent, var(--gold));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s ease;
+}
+.culture-card:hover::before { transform: scaleY(1); }
+
+.culture-card .c-num {
+  position: absolute; top: 18px; right: 22px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--ivory-faint);
+}
+.culture-card .c-country-en {
+  font-family: var(--display); font-size: 26px;
+  font-weight: 400; font-style: italic;
+  color: var(--ivory); letter-spacing: -0.01em;
+  line-height: 1;
+}
+.culture-card .c-country-cn {
+  font-family: var(--cjk); font-size: 15px;
+  font-weight: 500; color: var(--culture-accent, var(--gold));
+  margin-top: 6px;
+  letter-spacing: 0.2em;
+}
+.culture-card .c-divider {
+  color: var(--culture-accent, var(--gold));
+  font-family: var(--mono); font-size: 14px;
+  margin-top: 10px;
+}
+.culture-card .c-concept {
+  font-family: var(--display); font-size: 30px;
+  font-weight: 500; font-style: italic;
+  color: var(--culture-accent, var(--gold-bright));
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.culture-card .c-concept-small {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ivory-faint);
+  margin-top: 8px;
+}
+.culture-card .c-gloss {
+  font-family: var(--serif); font-size: 14px;
+  font-style: italic; color: var(--ivory-dim);
+  margin-top: 12px; line-height: 1.5;
+}
+.culture-card .c-gloss-cn {
+  font-family: var(--cjk); font-size: 12px;
+  color: var(--gold-deep); margin-top: 4px;
+  letter-spacing: 0.15em;
+}
+
+.culture-card[data-region="south-asia"] { --culture-accent: #d66b4a; }
+.culture-card[data-region="nordic"]     { --culture-accent: #6fa5c7; }
+.culture-card[data-region="diaspora"]   { --culture-accent: #c9a24b; }
+.culture-card[data-region="east-asia"]  { --culture-accent: #b14d42; }
+.culture-card[data-region="americas"]   { --culture-accent: #5a7a9e; }
+.culture-card[data-region="w-europe"]   { --culture-accent: #5a8f73; }
+.culture-card[data-region="africa"]     { --culture-accent: #a8855a; }
+
+/* ═══════ FIFTEEN BELIEFS ═══════ */
+.beliefs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.belief-card {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 36px 32px;
+  min-height: 300px;
+  position: relative;
+  display: flex; flex-direction: column;
+  transition: background 0.3s;
+  overflow: hidden;
+}
+.belief-card:hover { background: rgba(201, 162, 75, 0.04); }
+.belief-card .belief-num {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.belief-card .belief-category {
+  position: absolute; top: 30px; right: 28px;
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--ivory-faint);
+}
+.belief-card .belief-glyph {
+  font-family: var(--cjk); font-weight: 900;
+  font-size: 88px; line-height: 1;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  margin: 12px 0 26px;
+  opacity: 0.95;
+}
+.belief-card .belief-sep {
+  width: 40px; height: 1px; background: var(--line);
+  margin-bottom: 16px;
+}
+.belief-card .belief-name {
+  font-family: var(--display); font-size: 22px;
+  font-weight: 400; font-style: italic;
+  color: var(--ivory); letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.belief-card .belief-name-cn {
+  font-family: var(--cjk); font-size: 14px;
+  font-weight: 500; color: var(--ivory-dim);
+  letter-spacing: 0.18em;
+  margin-top: 4px;
+}
+.belief-card .belief-arrow {
+  font-family: var(--mono); font-size: 14px;
+  color: var(--gold); margin: 14px 0 6px;
+  letter-spacing: 0.1em;
+}
+.belief-card .belief-deity {
+  font-family: var(--display); font-size: 20px;
+  font-weight: 500; font-style: italic;
+  color: var(--gold-bright);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.belief-card .belief-deity-cn {
+  font-family: var(--cjk); font-size: 14px;
+  font-weight: 500; color: var(--gold);
+  letter-spacing: 0.2em;
+  margin-top: 4px;
+}
+
+/* Category accents */
+.belief-card[data-kind="abrahamic"] .belief-glyph { color: #d8b061; }
+.belief-card[data-kind="eastern"]   .belief-glyph { color: #5a8f73; }
+.belief-card[data-kind="ideology"]  .belief-glyph { color: #b14d42; }
+.belief-card[data-kind="modern"]    .belief-glyph { color: #5a7a9e; }
+.belief-card[data-kind="primal"]    .belief-glyph { color: #a8855a; }
+.belief-card[data-kind="pop"]       .belief-glyph { color: #9e5a7a; }
+
+/* ═══════ FOURTEEN LEVELS ═══════ */
+.fourteen-wrap {
+  display: flex; flex-direction: column; gap: 72px;
+}
+.tier {
+  position: relative;
+}
+.tier-head {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 32px; align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px dashed var(--line-soft);
+  margin-bottom: 4px;
+}
+.tier-head .tier-num {
+  font-family: var(--display); font-size: 40px;
+  font-weight: 300; font-style: italic;
+  color: var(--gold); line-height: 1;
+  letter-spacing: -0.02em;
+}
+.tier-head .tier-name {
+  font-family: var(--display); font-size: 26px;
+  font-weight: 400; font-style: italic;
+  color: var(--ivory);
+  letter-spacing: -0.01em;
+}
+.tier-head .tier-name .cn {
+  font-family: var(--cjk); font-style: normal;
+  font-weight: 500; font-size: 18px;
+  margin-left: 18px; color: var(--gold);
+  letter-spacing: 0.18em;
+}
+.tier-head .tier-range {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--ivory-faint);
+}
+.tier[data-tier="1"] { --tier-accent: var(--gold); }
+.tier[data-tier="2"] { --tier-accent: var(--jade); }
+.tier[data-tier="3"] { --tier-accent: var(--rouge); }
+.tier[data-tier="1"] .tier-head { border-top-color: var(--gold); }
+.tier[data-tier="2"] .tier-head { border-top-color: var(--jade); }
+.tier[data-tier="3"] .tier-head { border-top-color: var(--rouge); }
+.tier[data-tier="2"] .tier-head .tier-num,
+.tier[data-tier="2"] .tier-head .tier-name .cn { color: var(--jade); }
+.tier[data-tier="3"] .tier-head .tier-num,
+.tier[data-tier="3"] .tier-head .tier-name .cn { color: var(--rouge); }
+
+.level-row {
+  display: grid;
+  grid-template-columns: 80px 2fr 2.4fr 1.6fr;
+  gap: 32px;
+  padding: 24px 4px;
+  border-bottom: 1px solid var(--line-soft);
+  align-items: baseline;
+  transition: padding-left 0.3s, background 0.3s;
+  position: relative;
+}
+.level-row:hover {
+  padding-left: 20px;
+  background: rgba(201, 162, 75, 0.03);
+}
+.level-row::before {
+  content: "";
+  position: absolute;
+  left: -12px; top: 50%; width: 4px; height: 4px;
+  border-radius: 50%; background: var(--tier-accent);
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.level-row:hover::before { opacity: 1; }
+.level-row .lvl-num {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.25em; color: var(--tier-accent);
+  padding-top: 6px;
+}
+.level-row .lvl-basis {
+  font-family: var(--display); font-size: 22px;
+  font-weight: 300; font-style: italic;
+  color: var(--ivory); line-height: 1.15;
+}
+.level-row .lvl-basis .cn {
+  display: block;
+  font-family: var(--cjk); font-style: normal;
+  font-weight: 500; font-size: 15px;
+  color: var(--tier-accent); margin-top: 4px;
+  letter-spacing: 0.15em;
+}
+.level-row .lvl-tech {
+  font-family: var(--serif); font-size: 17px;
+  color: var(--ivory-dim); line-height: 1.4;
+  font-style: italic;
+}
+.level-row .lvl-tech .sub {
+  display: block;
+  font-family: var(--mono); font-style: normal;
+  font-size: 9px; letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ivory-faint); margin-top: 6px;
+}
+.level-row .lvl-code {
+  font-family: var(--display); font-size: 16px;
+  font-weight: 500; font-style: italic;
+  color: var(--tier-accent); text-align: right;
+  line-height: 1.25;
+}
+.level-row .lvl-code .cn {
+  display: block;
+  font-family: var(--cjk); font-style: normal;
+  font-weight: 400; font-size: 13px;
+  color: var(--ivory-dim); margin-top: 4px;
+  letter-spacing: 0.12em;
+}
+
+/* ═══════ SECTION 16 · SUBSECTION HEADS ═══════ */
+.subsection-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: baseline;
+  margin: 72px 0 40px;
+  padding-bottom: 18px;
+  border-bottom: 2px double var(--gold-deep);
+}
+.subsection-head:first-of-type {
+  margin-top: 0;
+}
+.subsection-head .sub-letter {
+  font-family: var(--display);
+  font-size: 68px;
+  font-weight: 200;
+  font-style: italic;
+  color: var(--gold);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.subsection-head .sub-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.subsection-head .sub-title {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ivory);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.subsection-head .sub-title .cn {
+  display: block;
+  font-family: var(--cjk);
+  font-style: normal;
+  font-size: 16px;
+  color: var(--gold);
+  margin-top: 6px;
+  letter-spacing: 0.22em;
+}
+.subsection-head .sub-desc {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ivory-dim);
+  line-height: 1.5;
+  margin-top: 8px;
+  max-width: 620px;
+}
+[data-lang="zh"] .subsection-head .sub-desc {
+  font-family: var(--cjk);
+  font-style: normal;
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  .subsection-head {
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    margin: 52px 0 28px;
+  }
+  .subsection-head .sub-letter { font-size: 48px; }
+  .subsection-head .sub-title { font-size: 22px; }
+  .subsection-head .sub-desc { grid-column: 1 / -1; }
+}
+
+/* ═══════ SIXTEEN VISIONS ═══════ */
+.sixteen-intro {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  margin-bottom: 0;
+  border: 1px solid var(--line);
+  border-bottom: none;
+}
+.sixteen-head {
+  padding: 24px 20px;
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+.sixteen-head:last-child { border-right: none; }
+.sixteen-head .axis {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 6px;
+}
+.sixteen-head .axis-en {
+  font-family: var(--display); font-size: 22px;
+  font-weight: 400; font-style: italic;
+  color: var(--ivory);
+}
+.sixteen-head .axis-cn {
+  font-family: var(--cjk); font-size: 14px;
+  color: var(--gold); margin-top: 4px;
+  letter-spacing: 0.15em;
+}
+.sixteen-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--line);
+  border-top: none;
+}
+.sixteen-cell {
+  padding: 28px 22px;
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  min-height: 160px;
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: background 0.25s;
+}
+.sixteen-cell:nth-child(4n) { border-right: none; }
+.sixteen-cell:nth-child(n+13) { border-bottom: none; }
+.sixteen-cell:hover { background: var(--bg-2); }
+.sixteen-cell .six-idx {
+  position: absolute; top: 12px; right: 14px;
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.2em; color: var(--ivory-faint);
+}
+.sixteen-cell .vision-en {
+  font-family: var(--display); font-size: 19px;
+  font-weight: 400; font-style: italic;
+  color: var(--ivory); line-height: 1.2;
+}
+.sixteen-cell .vision-cn {
+  font-family: var(--cjk); font-size: 14px;
+  color: var(--gold); margin-top: 10px;
+  letter-spacing: 0.14em;
+}
+
+/* ═══════ CODA ═══════ */
+.coda {
+  padding: 180px 48px 120px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(201, 162, 75, 0.06), transparent 70%);
+  border-top: 1px solid var(--line);
+}
+.coda-seal {
+  display: inline-block;
+  width: 100px; height: 100px;
+  border: 2px solid var(--rouge);
+  border-radius: 6px;
+  color: var(--rouge);
+  font-family: var(--cjk); font-weight: 900;
+  font-size: 42px; line-height: 1;
+  padding: 14px;
+  margin-bottom: 40px;
+  transform: rotate(-3deg);
+  letter-spacing: 2px;
+}
+.coda-line {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 54px);
+  font-weight: 300; font-style: italic;
+  color: var(--ivory); line-height: 1.25;
+  max-width: 820px; margin: 0 auto;
+  letter-spacing: -0.02em;
+}
+.coda-line .cn {
+  display: block; font-family: var(--cjk);
+  font-style: normal; font-size: 0.58em;
+  margin-top: 24px; color: var(--gold);
+  letter-spacing: 0.15em;
+}
+.coda-sig {
+  margin-top: 72px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--ivory-faint);
+}
+.coda-sig b {
+  display: block; margin-top: 8px;
+  font-family: var(--display); font-weight: 300;
+  font-style: italic; font-size: 24px;
+  color: var(--gold); letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+/* ═══════ FOOTER ═══════ */
+footer {
+  padding: 48px 48px;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--ivory-faint);
+}
+footer a { color: var(--gold-deep); text-decoration: none; margin-left: 20px; }
+footer a:hover { color: var(--gold); }
+
+/* ═══════ RESPONSIVE ═══════ */
+@media (max-width: 1000px) {
+  section { padding: 80px 24px; }
+  .topbar { padding: 12px 16px; gap: 12px; }
+  .top-nav a { padding: 4px 5px; }
+  .top-nav .n { font-size: 12px; }
+  .section-intro { grid-template-columns: auto 1fr; gap: 24px; margin-bottom: 48px; }
+  .section-num { font-size: 80px; }
+  .section-stamp { display: none; }
+  .two-grid { grid-template-columns: 1fr; }
+  .two-divider { height: 1px; width: 100%; }
+  .two-divider::after { top: 50%; }
+  .two-cell { padding: 40px 28px; }
+  .two-cell .icon { font-size: 76px; }
+  .three-wrap { grid-template-columns: 1fr; gap: 48px; }
+  .four-grid { grid-template-columns: 1fr; }
+  .four-cell:nth-child(odd) { border-right: 1px solid var(--line); }
+  .five-wrap { grid-template-columns: 1fr; gap: 48px; }
+  .five-row { grid-template-columns: 50px 120px 1fr; gap: 14px; }
+  .five-row .el-figures { display: none; }
+  .six-grid { grid-template-columns: 1fr 1fr; }
+  .six-cell { border-right: 1px solid var(--line-soft) !important; }
+  .six-cell:nth-child(2n) { border-right: none !important; }
+  .seven-wrap { padding-left: 44px; }
+  .seven-wrap::before { left: 20px; }
+  .seven-step { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
+  .seven-step::before { left: -24px; top: 38px; }
+  .seven-step .step-num { left: -52px; top: 28px; font-size: 9px; }
+  .matrix12 { grid-template-columns: 110px repeat(3, 1fr); }
+  .m12-corner, .m12-col-head, .m12-row-head, .m12-cell { padding: 16px 10px; }
+  .m12-row-head .lvl-en { font-size: 18px; }
+  .m12-row-head .lvl-cn { font-size: 12px; letter-spacing: 0.15em; }
+  .m12-cell { min-height: 110px; }
+  .m12-cell .p-ch { font-size: 26px; }
+  .m12-cell .p-en { font-size: 13px; }
+  .agi-row { grid-template-columns: 60px 1fr; gap: 12px; padding: 14px 0; }
+  .agi-row .a-method, .agi-row .a-desc { grid-column: 1 / -1; padding-left: 0; }
+  .agi-row .a-object { font-size: 17px; }
+  .agi-domain-head { grid-template-columns: auto 1fr; gap: 16px; }
+  .agi-domain-head .dom-count { grid-column: 1 / -1; font-size: 9px; }
+  .nav13-phase { padding-left: 28px; }
+  .nav13-phase-head { grid-template-columns: auto 1fr; gap: 16px; }
+  .nav13-phase-head .ph-range { grid-column: 1 / -1; font-size: 9px; }
+  .nav13-step { grid-template-columns: 60px 1fr; gap: 16px; padding: 14px 0; }
+  .nav13-step .st-fn { grid-column: 1 / -1; padding-left: 0; }
+  .nav13-step .st-name { font-size: 18px; }
+  .nav13-step::before { display: none; }
+  .culture-grid { grid-template-columns: 1fr; }
+  .culture-card { grid-template-columns: 1fr; gap: 12px; padding: 22px 24px; min-height: 140px; }
+  .culture-card .c-concept { font-size: 24px; }
+  .beliefs-grid { grid-template-columns: repeat(2, 1fr); }
+  .belief-card { padding: 28px 22px; min-height: 240px; }
+  .belief-card .belief-glyph { font-size: 64px; }
+  .hubs-grid { grid-template-columns: repeat(2, 1fr); }
+  .matrix9 { grid-template-columns: 90px repeat(3, 1fr); }
+  .matrix9-corner, .matrix9-col-head, .matrix9-row-head, .matrix9-cell { padding: 16px 10px; }
+  .matrix9-col-head .col-en, .matrix9-row-head .row-en { font-size: 15px; }
+  .matrix9-col-head .col-cn, .matrix9-row-head .row-cn { font-size: 11px; letter-spacing: 0.15em; }
+  .matrix9-cell { min-height: 110px; }
+  .matrix9-cell .cell-ch { font-size: 34px; }
+  .matrix9-cell .cell-en { font-size: 12px; }
+  .level-row { grid-template-columns: 60px 1fr; gap: 14px; }
+  .level-row .lvl-tech, .level-row .lvl-code { grid-column: 2; text-align: left; }
+  .level-row .lvl-code { color: var(--tier-accent); }
+  .tier-head { grid-template-columns: 50px 1fr; }
+  .tier-head .tier-range { grid-column: 2; font-size: 9px; }
+  .sixteen-intro, .sixteen-grid { grid-template-columns: 1fr 1fr; }
+  .sixteen-head:nth-child(2n), .sixteen-cell:nth-child(2n) { border-right: none; }
+  .sixteen-head:nth-child(n+1) { border-right: 1px solid var(--line); }
+  .sixteen-head:nth-child(2n) { border-right: none; }
+  .hero h1 { font-size: 56px; }
+  .hero-bottom { flex-direction: column; gap: 16px; text-align: center; }
+}
+</style>
+<!-- SEO · GEO · psyverse -->
+<link rel="canonical" href="https://psyverse.fun/" />
+<meta property="og:url" content="https://psyverse.fun/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Psyverse" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content="https://psyverse.fun/" />
+<meta name="author" content="Gewenbo" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0908" />
+<link rel="alternate" hreflang="en" href="https://psyverse.fun/" />
+<link rel="alternate" hreflang="zh" href="https://psyverse.fun/" />
+<link rel="alternate" hreflang="x-default" href="https://psyverse.fun/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "One Mission \u2014 \u4e00\u4f7f\u547d \u00b7 The Manifesto of Gewenbo",
+  "description": "A bilingual manifesto in ascending order: One Mission, Two Identities, Three Principles, Four Integrations, Five Elements, Six Domains, Seven-Step Path, Sixteen Visions.",
+  "url": "https://psyverse.fun/",
+  "inLanguage": ["en", "zh-CN"],
+  "author": {
+    "@type": "Person",
+    "name": "Gewenbo",
+    "url": "https://psyverse.fun/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Psyverse",
+    "url": "https://psyverse.fun/"
+  }
+}
+</script>
+<!-- /SEO · GEO -->
+</head>
+<body>
+
+<!-- ═══════ TOP BAR ═══════ -->
+<header class="topbar">
+  <a href="#one" class="brand" aria-label="Back to top">
+    <span class="mark">∞</span>
+    <span>One Mission</span>
+  </a>
+  <nav class="top-nav">
+    <a href="#one"><span class="n">1</span><span class="l">Mission</span></a>
+    <a href="#two"><span class="n">2</span><span class="l">Identity</span></a>
+    <a href="#three"><span class="n">3</span><span class="l">Principles</span></a>
+    <a href="#four"><span class="n">4</span><span class="l">Merge</span></a>
+    <a href="#five"><span class="n">5</span><span class="l">Elements</span></a>
+    <a href="#six"><span class="n">6</span><span class="l">Domains</span></a>
+    <a href="#seven"><span class="n">7</span><span class="l">Path</span></a>
+    <a href="#hubs"><span class="n">8</span><span class="l">Hubs</span></a>
+    <a href="#matrix"><span class="n">9</span><span class="l">Matrix</span></a>
+    <a href="#breakthroughs"><span class="n">10</span><span class="l">Tech</span></a>
+    <a href="#agi"><span class="n">11</span><span class="l">AGI</span></a>
+    <a href="#purposes"><span class="n">12</span><span class="l">Purpose</span></a>
+    <a href="#navigation"><span class="n">13</span><span class="l">Nav</span></a>
+    <a href="#cultures"><span class="n">14</span><span class="l">Culture</span></a>
+    <a href="#beliefs"><span class="n">15</span><span class="l">Belief</span></a>
+    <a href="#sixteen"><span class="n">16</span><span class="l">Visions</span></a>
+  </nav>
+</header>
+
+<!-- ═══════ HERO · ONE ═══════ -->
+<section class="hero" id="one">
+  <div class="hero-top">
+    <span>Manifesto · Edition One</span>
+    <span>2026</span>
+  </div>
+  <div class="hero-center">
+    <div class="hero-monad" aria-hidden="true">
+      <div class="hero-dot"></div>
+      <div class="hero-dot-label">1 · 一</div>
+    </div>
+    <h1>
+      One <em>Mission</em>
+      <span class="cn">一 使 命</span>
+    </h1>
+    <p class="hero-tagline">
+      To become a person who has a significant impact on the world — and to build enterprises that change the world.
+      <span class="cn">立志成为对世界有重大影响之人，构筑足以改变世界之事业。</span>
+    </p>
+  </div>
+  <div class="hero-scroll">2 ↓ 二</div>
+</section>
+
+<!-- ═══════ TWO · IDENTITIES ═══════ -->
+<section id="two">
+  <div class="section-intro">
+    <div class="section-num">02</div>
+    <h2 class="section-title">
+      Two Identities
+      <span class="cn">二 重 身 份</span>
+    </h2>
+    <div class="section-stamp">§ 02 · Creator × Seeker</div>
+  </div>
+  <div class="two-grid">
+    <div class="two-cell creator">
+      <div class="direction">← Outward · 向 外</div>
+      <div class="icon">创</div>
+      <div class="role-label">Identity One</div>
+      <div class="role-title">The Creator</div>
+      <div class="role-title-cn">创 造 者</div>
+      <p class="role-desc">Builds business empires. Accumulates wealth and influence. Shapes the outer world through enterprise and execution.</p>
+      <p class="role-desc-cn">构筑商业帝国，积累财富与影响。以事业与行动改造外在世界。</p>
+    </div>
+    <div class="two-divider" aria-hidden="true"></div>
+    <div class="two-cell seeker">
+      <div class="direction">Inward → · 向 内</div>
+      <div class="icon">求</div>
+      <div class="role-label">Identity Two</div>
+      <div class="role-title">The Seeker</div>
+      <div class="role-title-cn">求 道 者</div>
+      <p class="role-desc">Pursues truth, self-knowledge, and philosophical foundations. Shapes the inner world through inquiry and stillness.</p>
+      <p class="role-desc-cn">追求真理，认识自我，奠定哲学根基。以问道与静观形塑内在世界。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ THREE · PRINCIPLES ═══════ -->
+<section id="three">
+  <div class="section-intro">
+    <div class="section-num">03</div>
+    <h2 class="section-title">
+      Three Core Principles
+      <span class="cn">三 大 原 则</span>
+    </h2>
+    <div class="section-stamp">§ 03 · 真 · 善 · 美</div>
+  </div>
+  <div class="three-wrap">
+    <div class="triangle-diagram">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="glow3" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#c9a24b" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#c9a24b" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="180" fill="url(#glow3)"/>
+        <polygon points="200,40 360,320 40,320" fill="none" stroke="#c9a24b" stroke-width="1" stroke-linejoin="round"/>
+        <polygon points="200,40 360,320 40,320" fill="none" stroke="#c9a24b" stroke-width="0.5" opacity="0.3" transform="rotate(180 200 200)"/>
+        <circle cx="200" cy="40" r="28" fill="#0a0908" stroke="#c9a24b" stroke-width="1"/>
+        <circle cx="360" cy="320" r="28" fill="#0a0908" stroke="#c9a24b" stroke-width="1"/>
+        <circle cx="40" cy="320" r="28" fill="#0a0908" stroke="#c9a24b" stroke-width="1"/>
+        <text x="200" y="49" text-anchor="middle" font-family="Noto Serif SC" font-size="28" font-weight="900" fill="#e6c071">真</text>
+        <text x="360" y="329" text-anchor="middle" font-family="Noto Serif SC" font-size="28" font-weight="900" fill="#e6c071">善</text>
+        <text x="40" y="329" text-anchor="middle" font-family="Noto Serif SC" font-size="28" font-weight="900" fill="#e6c071">美</text>
+        <text x="200" y="22" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#7c6024" letter-spacing="2">TRUTH</text>
+        <text x="372" y="302" text-anchor="start" font-family="JetBrains Mono" font-size="10" fill="#7c6024" letter-spacing="2">GOOD</text>
+        <text x="28" y="302" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#7c6024" letter-spacing="2">BEAUTY</text>
+        <circle cx="200" cy="227" r="6" fill="#c9a24b"/>
+        <text x="200" y="250" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="12" fill="#ece4d3" opacity="0.5">trinitas</text>
+      </svg>
+    </div>
+    <div class="three-list">
+      <div class="three-item">
+        <div class="char">真</div>
+        <div>
+          <div class="name-en">Truth</div>
+          <div class="name-roman">TRUTH · ZHĒN</div>
+          <p class="desc">What is. The real behind appearances. The ground all thought and action must eventually meet.</p>
+        </div>
+      </div>
+      <div class="three-item">
+        <div class="char">善</div>
+        <div>
+          <div class="name-en">Goodness</div>
+          <div class="name-roman">GOODNESS · SHÀN</div>
+          <p class="desc">What ought to be. Right action toward others, the planet, and the long arc of civilisation.</p>
+        </div>
+      </div>
+      <div class="three-item">
+        <div class="char">美</div>
+        <div>
+          <div class="name-en">Beauty</div>
+          <div class="name-roman">BEAUTY · MĚI</div>
+          <p class="desc">What delights. Form that moves. Harmony of thought, thing, and deed. The signature of a life well made.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOUR · INTEGRATIONS ═══════ -->
+<section id="four">
+  <div class="section-intro">
+    <div class="section-num">04</div>
+    <h2 class="section-title">
+      Four Integrations
+      <span class="cn">四 大 融 合</span>
+    </h2>
+    <div class="section-stamp">§ 04 · Dialectics to Dissolve</div>
+  </div>
+  <div class="four-grid">
+    <div class="four-cell">
+      <div class="four-num">04 · 01</div>
+      <div>
+        <div class="four-kind">Institutional</div>
+        <div class="four-formula">Capitalism <span class="x">×</span> Socialism</div>
+        <div class="four-formula-cn">资本主义 <span class="x">×</span> 社会主义</div>
+      </div>
+      <p class="four-note">
+        Neither pole suffices. Enterprise drives efficiency; solidarity drives meaning. Integrate both.
+        <span class="four-note-cn">两极皆不足：效率源于企业，意义源于团结。两者当合。</span>
+      </p>
+    </div>
+    <div class="four-cell">
+      <div class="four-num">04 · 02</div>
+      <div>
+        <div class="four-kind">Consciousness</div>
+        <div class="four-formula">AI <span class="x">×</span> Human</div>
+        <div class="four-formula-cn">机 器 意 识 <span class="x">×</span> 人 类 意 识</div>
+      </div>
+      <p class="four-note">
+        Two kinds of mind now share the stage. The task is not replacement but resonance — a co-evolving field of intelligence.
+        <span class="four-note-cn">机器与人类意识同台。非为取代，乃为共振，共同演化之智能场。</span>
+      </p>
+    </div>
+    <div class="four-cell">
+      <div class="four-num">04 · 03</div>
+      <div>
+        <div class="four-kind">Theoretical</div>
+        <div class="four-formula">Quantum <span class="x">×</span> Relativity</div>
+        <div class="four-formula-cn">量 子 力 学 <span class="x">×</span> 相 对 论</div>
+      </div>
+      <p class="four-note">
+        The physics of the very small and the very vast still quarrel. The long work of the century is to speak them in one grammar.
+        <span class="four-note-cn">至微与至广之物理，仍未合一。百年之工，是令其同归一语。</span>
+      </p>
+    </div>
+    <div class="four-cell">
+      <div class="four-num">04 · 04</div>
+      <div>
+        <div class="four-kind">World</div>
+        <div class="four-formula">Digital <span class="x">×</span> Physical</div>
+        <div class="four-formula-cn">数 字 世 界 <span class="x">×</span> 物 理 世 界</div>
+      </div>
+      <p class="four-note">
+        Bits and atoms bleed into each other. The coming economy belongs to those who build at the seam.
+        <span class="four-note-cn">比特与原子日渐交融。未来之经济，属于善于缝合两者之人。</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FIVE · ELEMENTS ═══════ -->
+<section id="five">
+  <div class="section-intro">
+    <div class="section-num">05</div>
+    <h2 class="section-title">
+      Five Archetypes
+      <span class="cn">五 行 人 格</span>
+    </h2>
+    <div class="section-stamp">§ 05 · Wu Xing · 金木水火土 · 戈苏御风魂</div>
+  </div>
+
+  <!-- Personal five-character mantra -->
+  <div class="five-mantra">
+    <div class="mantra-eyebrow">
+      Personal Signature <span class="cn">五 字 之 号 · 戈 苏 御 风 魂</span>
+    </div>
+    <div class="mantra-chars">
+      <div class="mantra-unit" data-el="metal">
+        <div class="mc">戈</div>
+        <div class="mc-meta">gē · <b>金</b></div>
+      </div>
+      <div class="mantra-unit" data-el="wood">
+        <div class="mc">苏</div>
+        <div class="mc-meta">sū · <b>木</b></div>
+      </div>
+      <div class="mantra-unit" data-el="water">
+        <div class="mc">御</div>
+        <div class="mc-meta">yù · <b>水</b></div>
+      </div>
+      <div class="mantra-unit" data-el="fire">
+        <div class="mc">风</div>
+        <div class="mc-meta">fēng · <b>火</b></div>
+      </div>
+      <div class="mantra-unit" data-el="earth">
+        <div class="mc">魂</div>
+        <div class="mc-meta">hún · <b>土</b></div>
+      </div>
+    </div>
+    <div class="mantra-tag">
+      A five-character mantra distilling the five archetypes into a single breath — one character per element.
+      <span class="cn">五 字 一 息， 每 字 一 行。</span>
+    </div>
+  </div>
+
+  <div class="five-wrap">
+    <div class="pentagram">
+      <svg viewBox="0 0 420 420">
+        <defs>
+          <radialGradient id="glow5" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#c9a24b" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#c9a24b" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="210" cy="210" r="200" fill="url(#glow5)"/>
+        <circle cx="210" cy="210" r="170" fill="none" stroke="#c9a24b" stroke-width="0.5" opacity="0.5"/>
+        <circle cx="210" cy="210" r="120" fill="none" stroke="#c9a24b" stroke-width="0.5" opacity="0.3" stroke-dasharray="2 3"/>
+        <!-- 5 nodes equally spaced starting at top -->
+        <g id="penta">
+          <!-- Metal top -->
+          <g transform="translate(210 40)">
+            <circle r="38" fill="#0a0908" stroke="#c9c4b8" stroke-width="1.2"/>
+            <text text-anchor="middle" y="14" font-family="Noto Serif SC" font-size="40" font-weight="900" fill="#c9c4b8">金</text>
+          </g>
+          <!-- Wood top-right -->
+          <g transform="translate(371 157)">
+            <circle r="38" fill="#0a0908" stroke="#8bb57b" stroke-width="1.2"/>
+            <text text-anchor="middle" y="14" font-family="Noto Serif SC" font-size="40" font-weight="900" fill="#8bb57b">木</text>
+          </g>
+          <!-- Fire bottom-right -->
+          <g transform="translate(310 354)">
+            <circle r="38" fill="#0a0908" stroke="#d66b4a" stroke-width="1.2"/>
+            <text text-anchor="middle" y="14" font-family="Noto Serif SC" font-size="40" font-weight="900" fill="#d66b4a">火</text>
+          </g>
+          <!-- Water bottom-left -->
+          <g transform="translate(110 354)">
+            <circle r="38" fill="#0a0908" stroke="#6fa5c7" stroke-width="1.2"/>
+            <text text-anchor="middle" y="14" font-family="Noto Serif SC" font-size="40" font-weight="900" fill="#6fa5c7">水</text>
+          </g>
+          <!-- Earth top-left -->
+          <g transform="translate(49 157)">
+            <circle r="38" fill="#0a0908" stroke="#caa567" stroke-width="1.2"/>
+            <text text-anchor="middle" y="14" font-family="Noto Serif SC" font-size="40" font-weight="900" fill="#caa567">土</text>
+          </g>
+        </g>
+        <!-- Edges: generation cycle (gold) 金→水→木→火→土→金 approximate on pentagon -->
+        <g stroke="#c9a24b" stroke-width="1" fill="none" opacity="0.55">
+          <line x1="210" y1="78" x2="110" y2="316"/>
+          <line x1="110" y1="316" x2="371" y2="157"/>
+          <line x1="371" y1="157" x2="310" y2="316"/>
+          <line x1="310" y1="316" x2="49" y2="157"/>
+          <line x1="49" y1="157" x2="210" y2="78"/>
+        </g>
+        <circle cx="210" cy="210" r="4" fill="#c9a24b"/>
+        <text x="210" y="236" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="13" fill="#ece4d3" opacity="0.55">wu xing · 五行</text>
+      </svg>
+    </div>
+    <div class="five-list">
+      <div class="five-row" data-el="metal">
+        <div class="el-char">金</div>
+        <div class="el-name">Blade <span class="en2">METAL · JĪN</span></div>
+        <div class="el-quality">Cutting — Sharpness &amp; Rules<div class="el-quality-cn">锋芒与规则（切割世界）</div></div>
+        <div class="el-figures">钢铁侠 <span class="mid">×</span> 乔布斯</div>
+      </div>
+      <div class="five-row" data-el="wood">
+        <div class="el-char">木</div>
+        <div class="el-name">Awakening <span class="en2">WOOD · MÙ</span></div>
+        <div class="el-quality">Growth — Awakening &amp; Understanding<div class="el-quality-cn">觉醒与生长（理解世界）</div></div>
+        <div class="el-figures">爱因斯坦 <span class="mid">×</span> 马斯克</div>
+      </div>
+      <div class="five-row" data-el="water">
+        <div class="el-char">水</div>
+        <div class="el-name">Flow <span class="en2">WATER · SHUǏ</span></div>
+        <div class="el-quality">Control — Adapting &amp; Riding the Trend<div class="el-quality-cn">掌控与流动（操控世界）</div></div>
+        <div class="el-figures">刘邦 <span class="mid">×</span> 路飞</div>
+      </div>
+      <div class="five-row" data-el="fire">
+        <div class="el-char">火</div>
+        <div class="el-name">Wind <span class="en2">FIRE · HUǑ</span></div>
+        <div class="el-quality">Ignition — Rebellion &amp; Activation<div class="el-quality-cn">不羁与点燃（激活世界）</div></div>
+        <div class="el-figures">韦小宝 <span class="mid">×</span> 周星驰</div>
+      </div>
+      <div class="five-row" data-el="earth">
+        <div class="el-char">土</div>
+        <div class="el-name">Soul <span class="en2">EARTH · TǓ</span></div>
+        <div class="el-quality">Bearing — Stability &amp; Transcendence<div class="el-quality-cn">稳定与承载（存在本身）</div></div>
+        <div class="el-figures">老子 <span class="mid">×</span> 尼采</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SIX · DOMAINS ═══════ -->
+<section id="six">
+  <div class="section-intro">
+    <div class="section-num">06</div>
+    <h2 class="section-title">
+      Six Major Domains
+      <span class="cn">六 大 领 域</span>
+    </h2>
+    <div class="section-stamp">§ 06 · Territory of Work</div>
+  </div>
+  <div class="six-grid">
+    <div class="six-cell">
+      <div class="six-glyph">i</div>
+      <div class="six-num">06 · 01</div>
+      <div class="six-name-en">Matter</div>
+      <div class="six-name-cn">物 质</div>
+    </div>
+    <div class="six-cell">
+      <div class="six-glyph">ii</div>
+      <div class="six-num">06 · 02</div>
+      <div class="six-name-en">Energy</div>
+      <div class="six-name-cn">能 量</div>
+    </div>
+    <div class="six-cell">
+      <div class="six-glyph">iii</div>
+      <div class="six-num">06 · 03</div>
+      <div class="six-name-en">Information</div>
+      <div class="six-name-cn">信 息</div>
+    </div>
+    <div class="six-cell">
+      <div class="six-glyph">iv</div>
+      <div class="six-num">06 · 04</div>
+      <div class="six-name-en">Biology</div>
+      <div class="six-name-cn">生 命</div>
+    </div>
+    <div class="six-cell">
+      <div class="six-glyph">v</div>
+      <div class="six-num">06 · 05</div>
+      <div class="six-name-en">Consciousness</div>
+      <div class="six-name-cn">意 识</div>
+    </div>
+    <div class="six-cell">
+      <div class="six-glyph">vi</div>
+      <div class="six-num">06 · 06</div>
+      <div class="six-name-en">Space-Time</div>
+      <div class="six-name-cn">时 空</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SEVEN · PATH ═══════ -->
+<section id="seven">
+  <div class="section-intro">
+    <div class="section-num">07</div>
+    <h2 class="section-title">
+      Seven-Step Path
+      <span class="cn">七 步 之 道</span>
+    </h2>
+    <div class="section-stamp">§ 07 · Anchor to Inheritance</div>
+  </div>
+  <div class="seven-wrap">
+    <div class="seven-step">
+      <div class="step-num">07 · 01</div>
+      <div>
+        <div class="step-title-en">Anchor</div>
+        <div class="step-title-cn">立 锚</div>
+      </div>
+      <div>
+        <p class="step-body">Find a concrete problem you truly understand. Not a field, not a vibe — a problem, specific enough to name.</p>
+        <p class="step-body-cn">寻得你真正理解的一个具体问题。非领域，非情怀，乃是一可以被点名的问题。</p>
+      </div>
+    </div>
+    <div class="seven-step">
+      <div class="step-num">07 · 02</div>
+      <div>
+        <div class="step-title-en">Deepen</div>
+        <div class="step-title-cn">深 耕</div>
+      </div>
+      <div>
+        <p class="step-body">Spend ten years building irreplaceability in that single field. Depth is the currency of the long game.</p>
+        <p class="step-body-cn">在此一域深耕十年，铸造不可替代。深度，乃长期之通货。</p>
+      </div>
+    </div>
+    <div class="seven-step">
+      <div class="step-num">07 · 03</div>
+      <div>
+        <div class="step-title-en">Breakthrough</div>
+        <div class="step-title-cn">破 壁</div>
+      </div>
+      <div>
+        <p class="step-body">Let the results speak. Real outputs attract resources, allies, and talent without your having to ask.</p>
+        <p class="step-body-cn">令成果自语。真正之产出自能招资源、聚同道、纳人才，无须求。</p>
+      </div>
+    </div>
+    <div class="seven-step">
+      <div class="step-num">07 · 04</div>
+      <div>
+        <div class="step-title-en">Momentum</div>
+        <div class="step-title-cn">势 成</div>
+      </div>
+      <div>
+        <p class="step-body">Create the flywheel — wealth, influence, and capability compounding on themselves. The curve bends.</p>
+        <p class="step-body-cn">成其飞轮：财富、影响力、能力互相复利。曲线自此弯折。</p>
+      </div>
+    </div>
+    <div class="seven-step">
+      <div class="step-num">07 · 05</div>
+      <div>
+        <div class="step-title-en">Cross-Domain</div>
+        <div class="step-title-cn">跨 界</div>
+      </div>
+      <div>
+        <p class="step-body">Extend from the anchor field into its adjacent worlds. Expertise in one is a passport to many.</p>
+        <p class="step-body-cn">由原本之锚域跨向毗邻之世界。一域之精通，乃多域之通行证。</p>
+      </div>
+    </div>
+    <div class="seven-step">
+      <div class="step-num">07 · 06</div>
+      <div>
+        <div class="step-title-en">Integration</div>
+        <div class="step-title-cn">融 合</div>
+      </div>
+      <div>
+        <p class="step-body">Drive the four integrations. Leverage the six domains. Make the system itself the point of the work.</p>
+        <p class="step-body-cn">推动四大融合，驾驭六大领域，令体系本身成为工作的意义。</p>
+      </div>
+    </div>
+    <div class="seven-step">
+      <div class="step-num">07 · 07</div>
+      <div>
+        <div class="step-title-en">Inheritance</div>
+        <div class="step-title-cn">传 承</div>
+      </div>
+      <div>
+        <p class="step-body">Build systems and ideas that outlast the personal lifetime. A life rounds into a legacy.</p>
+        <p class="step-body-cn">建构超越个体生命之体系与思想。一生方能化为一脉。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EIGHT · HUBS ═══════ -->
+<section id="hubs">
+  <div class="section-intro">
+    <div class="section-num">08</div>
+    <h2 class="section-title">
+      Eight Major Hubs
+      <span class="cn">八 大 枢 纽</span>
+    </h2>
+    <div class="section-stamp">§ 08 · Cities of Operation</div>
+  </div>
+  <div class="hubs-grid">
+    <div class="hub-card" data-region="asia">
+      <div class="hub-num">08 · 01</div>
+      <div class="hub-coord-glyph">22.5°N / 114.1°E</div>
+      <div class="hub-name-en">Shenzhen</div>
+      <div class="hub-name-cn">深 圳</div>
+      <div class="hub-sep"></div>
+      <div class="hub-role">Hardware &amp; Maker Capital</div>
+      <div class="hub-region">Asia · Greater Bay</div>
+    </div>
+    <div class="hub-card" data-region="asia">
+      <div class="hub-num">08 · 02</div>
+      <div class="hub-coord-glyph">39.9°N / 116.4°E</div>
+      <div class="hub-name-en">Beijing</div>
+      <div class="hub-name-cn">北 京</div>
+      <div class="hub-sep"></div>
+      <div class="hub-role">Policy &amp; Research</div>
+      <div class="hub-region">Asia · PRC</div>
+    </div>
+    <div class="hub-card" data-region="asia">
+      <div class="hub-num">08 · 03</div>
+      <div class="hub-coord-glyph">1.3°N / 103.8°E</div>
+      <div class="hub-name-en">Singapore</div>
+      <div class="hub-name-cn">新 加 坡</div>
+      <div class="hub-sep"></div>
+      <div class="hub-role">Trade &amp; Capital</div>
+      <div class="hub-region">Asia · SEA</div>
+    </div>
+    <div class="hub-card" data-region="mena">
+      <div class="hub-num">08 · 04</div>
+      <div class="hub-coord-glyph">25.2°N / 55.3°E</div>
+      <div class="hub-name-en">Dubai</div>
+      <div class="hub-name-cn">迪 拜</div>
+      <div class="hub-sep"></div>
+      <div class="hub-role">Crossroads of Continents</div>
+      <div class="hub-region">MENA · UAE</div>
+    </div>
+    <div class="hub-card" data-region="europe">
+      <div class="hub-num">08 · 05</div>
+      <div class="hub-coord-glyph">51.5°N / 0.1°W</div>
+      <div class="hub-name-en">London</div>
+      <div class="hub-name-cn">伦 敦</div>
+      <div class="hub-sep"></div>
+      <div class="hub-role">Finance &amp; Law</div>
+      <div class="hub-region">Europe · UK</div>
+    </div>
+    <div class="hub-card" data-region="europe">
+      <div class="hub-num">08 · 06</div>
+      <div class="hub-coord-glyph">48.9°N / 2.3°E</div>
+      <div class="hub-name-en">Paris</div>
+      <div class="hub-name-cn">巴 黎</div>
+      <div class="hub-sep"></div>
+      <div class="hub-role">Culture &amp; Design</div>
+      <div class="hub-region">Europe · France</div>
+    </div>
+    <div class="hub-card" data-region="americas">
+      <div class="hub-num">08 · 07</div>
+      <div class="hub-coord-glyph">40.7°N / 74.0°W</div>
+      <div class="hub-name-en">New York</div>
+      <div class="hub-name-cn">纽 约</div>
+      <div class="hub-sep"></div>
+      <div class="hub-role">Capital &amp; Media</div>
+      <div class="hub-region">Americas · US East</div>
+    </div>
+    <div class="hub-card" data-region="americas">
+      <div class="hub-num">08 · 08</div>
+      <div class="hub-coord-glyph">37.4°N / 122.1°W</div>
+      <div class="hub-name-en">Silicon Valley</div>
+      <div class="hub-name-cn">硅 谷</div>
+      <div class="hub-sep"></div>
+      <div class="hub-role">Frontier Tech</div>
+      <div class="hub-region">Americas · US West</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ NINE · ONTOLOGICAL MATRIX ═══════ -->
+<section id="matrix">
+  <div class="section-intro">
+    <div class="section-num">09</div>
+    <h2 class="section-title">
+      Ontological Matrix
+      <span class="cn">存 在 之 矩 阵</span>
+    </h2>
+    <div class="section-stamp">§ 09 · 3 × 3 = 9</div>
+  </div>
+  <div class="matrix9">
+    <div class="matrix9-corner">3 × 3</div>
+    <div class="matrix9-col-head" data-col="matter"><div class="col-en">Matter</div><div class="col-cn">物 质</div></div>
+    <div class="matrix9-col-head" data-col="info"><div class="col-en">Information</div><div class="col-cn">信 息</div></div>
+    <div class="matrix9-col-head" data-col="energy"><div class="col-en">Energy</div><div class="col-cn">能 量</div></div>
+
+    <div class="matrix9-row-head">
+      <div class="row-en">Existence</div>
+      <div class="row-cn">存 在</div>
+      <div class="row-tag">Row 01 · What Is</div>
+    </div>
+    <div class="matrix9-cell" data-col="matter">
+      <div class="cell-idx">01 · 01</div>
+      <div class="cell-ch">物 质</div>
+      <div class="cell-en">Matter</div>
+    </div>
+    <div class="matrix9-cell" data-col="info">
+      <div class="cell-idx">01 · 02</div>
+      <div class="cell-ch">信 息</div>
+      <div class="cell-en">Information</div>
+    </div>
+    <div class="matrix9-cell" data-col="energy">
+      <div class="cell-idx">01 · 03</div>
+      <div class="cell-ch">能 量</div>
+      <div class="cell-en">Energy</div>
+    </div>
+
+    <div class="matrix9-row-head">
+      <div class="row-en">Structure</div>
+      <div class="row-cn">结 构</div>
+      <div class="row-tag">Row 02 · How It Holds</div>
+    </div>
+    <div class="matrix9-cell" data-col="matter">
+      <div class="cell-idx">02 · 01</div>
+      <div class="cell-ch">引 力</div>
+      <div class="cell-en">Gravity</div>
+    </div>
+    <div class="matrix9-cell" data-col="info">
+      <div class="cell-idx">02 · 02</div>
+      <div class="cell-ch">空 间</div>
+      <div class="cell-en">Space</div>
+    </div>
+    <div class="matrix9-cell" data-col="energy">
+      <div class="cell-idx">02 · 03</div>
+      <div class="cell-ch">时 间</div>
+      <div class="cell-en">Time</div>
+    </div>
+
+    <div class="matrix9-row-head">
+      <div class="row-en">Property</div>
+      <div class="row-cn">性 质</div>
+      <div class="row-tag">Row 03 · How It Behaves</div>
+    </div>
+    <div class="matrix9-cell" data-col="matter">
+      <div class="cell-idx">03 · 01</div>
+      <div class="cell-ch">量 子</div>
+      <div class="cell-en">Quantum</div>
+    </div>
+    <div class="matrix9-cell" data-col="info">
+      <div class="cell-idx">03 · 02</div>
+      <div class="cell-ch">维 度</div>
+      <div class="cell-en">Dimension</div>
+    </div>
+    <div class="matrix9-cell" data-col="energy">
+      <div class="cell-idx">03 · 03</div>
+      <div class="cell-ch">熵</div>
+      <div class="cell-en">Entropy</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TEN · BREAKTHROUGHS ═══════ -->
+<section id="breakthroughs">
+  <div class="section-intro">
+    <div class="section-num">10</div>
+    <h2 class="section-title">
+      Ten Major Breakthroughs
+      <span class="cn">十 大 突 破</span>
+    </h2>
+    <div class="section-stamp">§ 10 · Levels 1 → 5 across 10 frontiers</div>
+  </div>
+
+  <div class="bt-wrap">
+    <div class="bt-table">
+      <!-- Header row -->
+      <div class="bt-corner">Tech ⇣ · Level ⇢</div>
+      <div class="bt-col-head" data-level="1"><span class="lvl">L1</span><span class="lbl">Foundation</span></div>
+      <div class="bt-col-head" data-level="2"><span class="lvl">L2</span><span class="lbl">Assisted</span></div>
+      <div class="bt-col-head" data-level="3"><span class="lvl">L3</span><span class="lbl">Conditional</span></div>
+      <div class="bt-col-head" data-level="4"><span class="lvl">L4</span><span class="lbl">Advanced</span></div>
+      <div class="bt-col-head" data-level="5"><span class="lvl">L5</span><span class="lbl">Mastery</span></div>
+
+      <!-- 01 · Large Models -->
+      <div class="bt-row-head">
+        <div class="t-cn">大 模 型</div>
+        <div class="t-en">Large Models</div>
+        <div class="t-idx">10 · 01</div>
+      </div>
+      <div class="bt-cell" data-level="1">Chat<span class="cell-cn">聊天</span></div>
+      <div class="bt-cell" data-level="2">Reasoning<span class="cell-cn">推理</span></div>
+      <div class="bt-cell" data-level="3">Intelligent Agent<span class="cell-cn">智能体</span></div>
+      <div class="bt-cell" data-level="4">Innovation<span class="cell-cn">创新</span></div>
+      <div class="bt-cell" data-level="5">Organizer<span class="cell-cn">组织者</span></div>
+
+      <!-- 02 · Humanoid Robots -->
+      <div class="bt-row-head">
+        <div class="t-cn">人 形 机 器 人</div>
+        <div class="t-en">Humanoid Robots</div>
+        <div class="t-idx">10 · 02</div>
+      </div>
+      <div class="bt-cell" data-level="1">Basic operation assistance<span class="cell-cn">基础操作辅助</span></div>
+      <div class="bt-cell" data-level="2">Environmental perception &amp; simple interaction<span class="cell-cn">环境感知与简单交互</span></div>
+      <div class="bt-cell" data-level="3">Conditional autonomy &amp; situational understanding<span class="cell-cn">条件自主与情境理解</span></div>
+      <div class="bt-cell" data-level="4">Highly autonomous, complex task execution<span class="cell-cn">高度自主与复杂任务执行</span></div>
+      <div class="bt-cell" data-level="5">Fully autonomous, human-like intelligence<span class="cell-cn">完全自主与类人智能</span></div>
+
+      <!-- 03 · Autonomous Driving -->
+      <div class="bt-row-head">
+        <div class="t-cn">自 动 驾 驶</div>
+        <div class="t-en">Autonomous Driving</div>
+        <div class="t-idx">10 · 03</div>
+      </div>
+      <div class="bt-cell" data-level="1">Driver assistance<span class="cell-cn">驾驶员辅助</span></div>
+      <div class="bt-cell" data-level="2">Partial autonomous driving<span class="cell-cn">部分自动驾驶</span></div>
+      <div class="bt-cell" data-level="3">Conditional autonomous driving<span class="cell-cn">有条件自动驾驶</span></div>
+      <div class="bt-cell" data-level="4">Highly autonomous driving<span class="cell-cn">高度自动驾驶</span></div>
+      <div class="bt-cell" data-level="5">Fully autonomous driving<span class="cell-cn">完全自动驾驶</span></div>
+
+      <!-- 04 · BCI -->
+      <div class="bt-row-head">
+        <div class="t-cn">脑 机 接 口</div>
+        <div class="t-en">Brain–Computer Interface</div>
+        <div class="t-idx">10 · 04</div>
+      </div>
+      <div class="bt-cell" data-level="1">Basic signal acquisition &amp; decoding <em>research stage</em><span class="cell-cn">基础信号采集与解码（科研实验阶段）</span></div>
+      <div class="bt-cell" data-level="2">Simple one-way control <em>cursor · robotic arm</em><span class="cell-cn">简单的单向控制（如移动光标、机械臂）</span></div>
+      <div class="bt-cell" data-level="3">Two-way interaction <em>read + stimulate</em><span class="cell-cn">双向交互（既能读取脑信号，也能通过刺激反馈）</span></div>
+      <div class="bt-cell" data-level="4">Partial clinical applications <em>ALS · paralysis</em><span class="cell-cn">部分临床应用（脑瘫患者、渐冻症患者辅助交流）</span></div>
+      <div class="bt-cell" data-level="5">High-bandwidth, natural human-machine symbiosis<span class="cell-cn">高带宽、自然化的人机共生</span></div>
+
+      <!-- 05 · Web3 -->
+      <div class="bt-row-head">
+        <div class="t-cn">W e b 3</div>
+        <div class="t-en">Web3</div>
+        <div class="t-idx">10 · 05</div>
+      </div>
+      <div class="bt-cell" data-level="1">Decentralized ledger<span class="cell-cn">去中心化的账本</span></div>
+      <div class="bt-cell" data-level="2">Smart contracts<span class="cell-cn">智能合约</span></div>
+      <div class="bt-cell" data-level="3">DAO<span class="cell-cn">DAO</span></div>
+      <div class="bt-cell" data-level="4">Metaverse<span class="cell-cn">元宇宙</span></div>
+      <div class="bt-cell" data-level="5">Automated nation<span class="cell-cn">自动化的国家</span></div>
+
+      <!-- 06 · Longevity -->
+      <div class="bt-row-head">
+        <div class="t-cn">长 生 不 老</div>
+        <div class="t-en">Longevity / Immortality</div>
+        <div class="t-idx">10 · 06</div>
+      </div>
+      <div class="bt-cell" data-level="1">Health optimization <em>lifestyle that slows aging</em><span class="cell-cn">健康优化与可逆轻度干预（"延缓衰老的生活方式"）</span></div>
+      <div class="bt-cell" data-level="2">Organ &amp; system-level repair <em>lifespan engineering</em><span class="cell-cn">器官与系统层级的修复维护（"延寿工程化"）</span></div>
+      <div class="bt-cell" data-level="3">Cellular / molecular periodic reset <em>partial reversal</em><span class="cell-cn">细胞与分子层面的周期性重置（"部分可逆老化"）</span></div>
+      <div class="bt-cell" data-level="4">Continuous damage clearing &amp; modular replacement <em>extreme extension</em><span class="cell-cn">持续的损伤净清零与模块化替换（"实用级极限延寿"）</span></div>
+      <div class="bt-cell" data-level="5">Autonomous maintenance · transferable continuity <em>technical immortality</em><span class="cell-cn">自主维持与可迁移的个体连续性（"强意义上的技术性不老"）</span></div>
+
+      <!-- 07 · Energy -->
+      <div class="bt-row-head">
+        <div class="t-cn">能 源</div>
+        <div class="t-en">Energy</div>
+        <div class="t-idx">10 · 07</div>
+      </div>
+      <div class="bt-cell" data-level="1">Fossil fuels<span class="cell-cn">化石燃料</span></div>
+      <div class="bt-cell" data-level="2">Solar energy<span class="cell-cn">太阳能</span></div>
+      <div class="bt-cell" data-level="3">Nuclear fission<span class="cell-cn">核裂变</span></div>
+      <div class="bt-cell" data-level="4">Controlled nuclear fusion<span class="cell-cn">可控核聚变</span></div>
+      <div class="bt-cell" data-level="5">Dyson sphere<span class="cell-cn">戴森球</span></div>
+
+      <!-- 08 · Materials -->
+      <div class="bt-row-head">
+        <div class="t-cn">物 质</div>
+        <div class="t-en">Materials</div>
+        <div class="t-idx">10 · 08</div>
+      </div>
+      <div class="bt-cell" data-level="1">Smelting<span class="cell-cn">冶炼</span></div>
+      <div class="bt-cell" data-level="2">Precision machining<span class="cell-cn">精密加工</span></div>
+      <div class="bt-cell" data-level="3">3D printing<span class="cell-cn">3D打印</span></div>
+      <div class="bt-cell" data-level="4">Nanotechnology<span class="cell-cn">纳米技术</span></div>
+      <div class="bt-cell" data-level="5">Nano 3D synthesis<span class="cell-cn">纳米3D合成</span></div>
+
+      <!-- 09 · VR -->
+      <div class="bt-row-head">
+        <div class="t-cn">虚 拟 现 实</div>
+        <div class="t-en">Virtual Reality</div>
+        <div class="t-idx">10 · 09</div>
+      </div>
+      <div class="bt-cell" data-level="1">Video games<span class="cell-cn">电子游戏</span></div>
+      <div class="bt-cell" data-level="2">Electronic games with economic ecosystems<span class="cell-cn">带经济生态的电子游戏</span></div>
+      <div class="bt-cell" data-level="3">Open world games<span class="cell-cn">开放世界游戏</span></div>
+      <div class="bt-cell" data-level="4">Self-running open worlds<span class="cell-cn">自运行的开放世界游戏</span></div>
+      <div class="bt-cell" data-level="5">Metaverse<span class="cell-cn">元宇宙</span></div>
+
+      <!-- 10 · Space -->
+      <div class="bt-row-head">
+        <div class="t-cn">空 间 移 动</div>
+        <div class="t-en">Space Travel</div>
+        <div class="t-idx">10 · 10</div>
+      </div>
+      <div class="bt-cell" data-level="1">Automobiles<span class="cell-cn">汽车级</span></div>
+      <div class="bt-cell" data-level="2">Aircraft<span class="cell-cn">飞机级</span></div>
+      <div class="bt-cell" data-level="3">Rockets<span class="cell-cn">火箭级</span></div>
+      <div class="bt-cell" data-level="4">Space elevator<span class="cell-cn">飞船级</span></div>
+      <div class="bt-cell" data-level="5">Curvature drive<span class="cell-cn">曲率引擎</span></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ELEVEN · AGI PATHS ═══════ -->
+<section id="agi">
+  <div class="section-intro">
+    <div class="section-num">11</div>
+    <h2 class="section-title">
+      Eleven Approaches to AGI
+      <span class="cn">十 一 种 通 往 A G I 之 路</span>
+    </h2>
+    <div class="section-stamp">§ 11 · 5 Domains · 2 Open Frontiers</div>
+  </div>
+
+  <div class="agi-wrap">
+
+    <!-- Domain 1 · Mathematics -->
+    <div class="agi-domain" data-domain="1">
+      <div class="agi-domain-head">
+        <div class="dom-num">Ⅰ</div>
+        <div class="dom-name">Mathematics<span class="cn">数 学</span></div>
+        <div class="dom-count">01 approach</div>
+      </div>
+      <div class="agi-row">
+        <div class="a-num">11 · 01</div>
+        <div class="a-object">Fractal Geometry<span class="cn">分 形 几 何</span></div>
+        <div class="a-method">Fractal Generative Models<span class="cn">分 形 生 成 模 型</span></div>
+        <div class="a-desc">Pixel-by-pixel image generation from fractal self-similarity.</div>
+      </div>
+    </div>
+
+    <!-- Domain 2 · Physics -->
+    <div class="agi-domain" data-domain="2">
+      <div class="agi-domain-head">
+        <div class="dom-num">Ⅱ</div>
+        <div class="dom-name">Physics<span class="cn">物 理</span></div>
+        <div class="dom-count">01 approach</div>
+      </div>
+      <div class="agi-row">
+        <div class="a-num">11 · 02</div>
+        <div class="a-object">Entropy Increase<span class="cn">熵 增</span></div>
+        <div class="a-method">Diffusion Models &amp; Boltzmann Machines<span class="cn">扩 散 模 型 · 玻 尔 兹 曼 机</span></div>
+        <div class="a-desc">Generating images by increasing system randomness, then denoising.</div>
+      </div>
+    </div>
+
+    <!-- Domain 3 · Biology -->
+    <div class="agi-domain" data-domain="3">
+      <div class="agi-domain-head">
+        <div class="dom-num">Ⅲ</div>
+        <div class="dom-name">Biology<span class="cn">生 物 学</span></div>
+        <div class="dom-count">01 approach</div>
+      </div>
+      <div class="agi-row">
+        <div class="a-num">11 · 03</div>
+        <div class="a-object">Evolution<span class="cn">进 化</span></div>
+        <div class="a-method">Genetic Algorithms<span class="cn">遗 传 算 法</span></div>
+        <div class="a-desc">Optimisation through selection &amp; mutation — biology on metal.</div>
+      </div>
+    </div>
+
+    <!-- Domain 4 · Brain Structure -->
+    <div class="agi-domain" data-domain="4">
+      <div class="agi-domain-head">
+        <div class="dom-num">Ⅳ</div>
+        <div class="dom-name">Brain Structure<span class="cn">脑 结 构</span></div>
+        <div class="dom-count">01 approach</div>
+      </div>
+      <div class="agi-row">
+        <div class="a-num">11 · 04</div>
+        <div class="a-object">Brain<span class="cn">大 脑</span></div>
+        <div class="a-method">Neural Networks<span class="cn">神 经 网 络</span></div>
+        <div class="a-desc">Imitation of biological neurons and their connectivity patterns.</div>
+      </div>
+    </div>
+
+    <!-- Domain 5 · Brain Thinking Methods -->
+    <div class="agi-domain" data-domain="5">
+      <div class="agi-domain-head">
+        <div class="dom-num">Ⅴ</div>
+        <div class="dom-name">Brain Thinking Methods<span class="cn">脑 思 维 方 法</span></div>
+        <div class="dom-count">07 approaches · 2 missing</div>
+      </div>
+      <div class="agi-row">
+        <div class="a-num">11 · 05</div>
+        <div class="a-object">Empiricism — Historical Knowledge<span class="cn">经 验 主 义 · 历 史 知 识</span></div>
+        <div class="a-method">Pre-training · Fine-tuning · Distillation · CoT<span class="cn">预 训 练 · 微 调 · 蒸 馏 · 思 维 链</span></div>
+        <div class="a-desc">Learning limited rules from large volumes of data.</div>
+      </div>
+      <div class="agi-row">
+        <div class="a-num">11 · 06</div>
+        <div class="a-object">Empiricism — Reward &amp; Punishment<span class="cn">经 验 主 义 · 奖 惩</span></div>
+        <div class="a-method">Reinforcement Learning<span class="cn">强 化 学 习</span></div>
+        <div class="a-desc">Modelling interaction with the real world through feedback loops.</div>
+      </div>
+      <div class="agi-row">
+        <div class="a-num">11 · 07</div>
+        <div class="a-object">Rationalist Symbolic School<span class="cn">理 性 主 义 · 符 号 学 派</span></div>
+        <div class="a-method">Reasoning<span class="cn">推 理</span></div>
+        <div class="a-desc">Generating infinite language from a finite set of rules.</div>
+      </div>
+      <div class="agi-row">
+        <div class="a-num">11 · 08</div>
+        <div class="a-object">Analogical School<span class="cn">类 比 学 派</span></div>
+        <div class="a-method">Transformer<span class="cn">变 换 器</span></div>
+        <div class="a-desc">Similarity computation across vectors — the current frontier.</div>
+      </div>
+      <div class="agi-row">
+        <div class="a-num">11 · 09</div>
+        <div class="a-object">Bayesian Method<span class="cn">贝 叶 斯 方 法</span></div>
+        <div class="a-method">Probabilistic Prediction<span class="cn">概 率 预 测</span></div>
+        <div class="a-desc">Updating probability estimates against observed data.</div>
+      </div>
+      <div class="agi-row missing">
+        <div class="a-num">11 · 10</div>
+        <div class="a-object">Einsteinian Thinking<span class="cn">爱 因 斯 坦 式 思 维</span></div>
+        <div class="a-method">missing<span class="cn">尚 未 实 现</span></div>
+        <div class="a-desc">Deducing complex theories through pure imagination — no paradigm today captures this.</div>
+      </div>
+      <div class="agi-row missing">
+        <div class="a-num">11 · 11</div>
+        <div class="a-object">Emotion<span class="cn">情 感</span></div>
+        <div class="a-method">missing<span class="cn">尚 未 实 现</span></div>
+        <div class="a-desc">Emotion-controlled thinking and behaviour — no paradigm today captures this.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ TWELVE · PURPOSES ═══════ -->
+<section id="purposes">
+  <div class="section-intro">
+    <div class="section-num">12</div>
+    <h2 class="section-title">
+      Twelve Organizational Purposes
+      <span class="cn">十 二 组 织 宗 旨</span>
+    </h2>
+    <div class="section-stamp">§ 12 · 4 Scales × 3 Purposes</div>
+  </div>
+
+  <div class="matrix12">
+    <!-- Header row -->
+    <div class="m12-corner">Scale ⇣ · Purpose ⇢</div>
+    <div class="m12-col-head">
+      <div class="col-num">Purpose 01</div>
+      <div class="col-en">Purpose 1</div>
+    </div>
+    <div class="m12-col-head">
+      <div class="col-num">Purpose 02</div>
+      <div class="col-en">Purpose 2</div>
+    </div>
+    <div class="m12-col-head">
+      <div class="col-num">Purpose 03</div>
+      <div class="col-en">Purpose 3</div>
+    </div>
+
+    <!-- Nation -->
+    <div class="m12-row-head" style="--level-accent: #b14d42;">
+      <div class="lvl-num">12 · Ⅰ</div>
+      <div class="lvl-en">Nation</div>
+      <div class="lvl-cn">国 家</div>
+    </div>
+    <div class="m12-cell" style="--level-accent: #b14d42;">
+      <div class="p-idx">12 · 01</div>
+      <div class="p-ch">民 主</div>
+      <div class="p-en">Democracy</div>
+    </div>
+    <div class="m12-cell" style="--level-accent: #b14d42;">
+      <div class="p-idx">12 · 02</div>
+      <div class="p-ch">法 治</div>
+      <div class="p-en">Rule of Law</div>
+    </div>
+    <div class="m12-cell" style="--level-accent: #b14d42;">
+      <div class="p-idx">12 · 03</div>
+      <div class="p-ch">人 权</div>
+      <div class="p-en">Human Rights</div>
+    </div>
+
+    <!-- Society -->
+    <div class="m12-row-head" style="--level-accent: #e6c071;">
+      <div class="lvl-num">12 · Ⅱ</div>
+      <div class="lvl-en">Society</div>
+      <div class="lvl-cn">社 会</div>
+    </div>
+    <div class="m12-cell" style="--level-accent: #e6c071;">
+      <div class="p-idx">12 · 04</div>
+      <div class="p-ch">自 由</div>
+      <div class="p-en">Freedom</div>
+    </div>
+    <div class="m12-cell" style="--level-accent: #e6c071;">
+      <div class="p-idx">12 · 05</div>
+      <div class="p-ch">平 等</div>
+      <div class="p-en">Equality</div>
+    </div>
+    <div class="m12-cell" style="--level-accent: #e6c071;">
+      <div class="p-idx">12 · 06</div>
+      <div class="p-ch">博 爱</div>
+      <div class="p-en">Fraternity</div>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="m12-row-head" style="--level-accent: #5a8f73;">
+      <div class="lvl-num">12 · Ⅲ</div>
+      <div class="lvl-en">Enterprise</div>
+      <div class="lvl-cn">企 业</div>
+    </div>
+    <div class="m12-cell" style="--level-accent: #5a8f73;">
+      <div class="p-idx">12 · 07</div>
+      <div class="p-ch">产 品</div>
+      <div class="p-en">Product</div>
+    </div>
+    <div class="m12-cell" style="--level-accent: #5a8f73;">
+      <div class="p-idx">12 · 08</div>
+      <div class="p-ch">需 求</div>
+      <div class="p-en">Demand</div>
+    </div>
+    <div class="m12-cell" style="--level-accent: #5a8f73;">
+      <div class="p-idx">12 · 09</div>
+      <div class="p-ch">趋 势</div>
+      <div class="p-en">Trend</div>
+    </div>
+
+    <!-- Individual -->
+    <div class="m12-row-head" style="--level-accent: #6fa5c7;">
+      <div class="lvl-num">12 · Ⅳ</div>
+      <div class="lvl-en">Individual</div>
+      <div class="lvl-cn">个 人</div>
+    </div>
+    <div class="m12-cell" style="--level-accent: #6fa5c7;">
+      <div class="p-idx">12 · 10</div>
+      <div class="p-ch">财 富</div>
+      <div class="p-en">Wealth</div>
+    </div>
+    <div class="m12-cell" style="--level-accent: #6fa5c7;">
+      <div class="p-idx">12 · 11</div>
+      <div class="p-ch">健 康</div>
+      <div class="p-en">Health</div>
+    </div>
+    <div class="m12-cell" style="--level-accent: #6fa5c7;">
+      <div class="p-idx">12 · 12</div>
+      <div class="p-ch">幸 福</div>
+      <div class="p-en">Happiness</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ THIRTEEN · NAVIGATION ═══════ -->
+<section id="navigation">
+  <div class="section-intro">
+    <div class="section-num">13</div>
+    <h2 class="section-title">
+      Thirteen-Step Navigation
+      <span class="cn">十 三 步 导 航</span>
+    </h2>
+    <div class="section-stamp">§ 13 · 4 phases · a closed loop</div>
+  </div>
+
+  <div class="nav13-wrap">
+
+    <!-- Phase 1 -->
+    <div class="nav13-phase" data-phase="1">
+      <div class="nav13-phase-head">
+        <div class="ph-num">Ⅰ</div>
+        <div class="ph-title">Construction of Inner World<span class="cn">内 在 世 界 之 构 筑</span></div>
+        <div class="ph-range">Steps 01 — 03</div>
+      </div>
+      <div class="nav13-step">
+        <div class="st-num">13 · 01</div>
+        <div class="st-name">Mission<span class="cn">使 命</span></div>
+        <div class="st-fn">Destination<span class="cn">终 点</span></div>
+      </div>
+      <div class="nav13-step">
+        <div class="st-num">13 · 02</div>
+        <div class="st-name">Positioning<span class="cn">定 位</span></div>
+        <div class="st-fn">Starting Point<span class="cn">起 点</span></div>
+      </div>
+      <div class="nav13-step">
+        <div class="st-num">13 · 03</div>
+        <div class="st-name">Self-Suggestion<span class="cn">自 我 暗 示</span></div>
+        <div class="st-fn">Turbocharger<span class="cn">加 速 器</span></div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="nav13-phase" data-phase="2">
+      <div class="nav13-phase-head">
+        <div class="ph-num">Ⅱ</div>
+        <div class="ph-title">Interaction with the Real World<span class="cn">与 现 实 世 界 互 动</span></div>
+        <div class="ph-range">Steps 04 — 08</div>
+      </div>
+      <div class="nav13-step">
+        <div class="st-num">13 · 04</div>
+        <div class="st-name">First Principles Thinking<span class="cn">第 一 性 原 理</span></div>
+        <div class="st-fn">Methodology<span class="cn">方 法 论</span></div>
+      </div>
+      <div class="nav13-step">
+        <div class="st-num">13 · 05</div>
+        <div class="st-name">Action<span class="cn">行 动</span></div>
+        <div class="st-fn">Practice<span class="cn">实 践</span></div>
+      </div>
+      <div class="nav13-step">
+        <div class="st-num">13 · 06</div>
+        <div class="st-name">Feedback<span class="cn">反 馈</span></div>
+        <div class="st-fn">Correction<span class="cn">校 正</span></div>
+      </div>
+      <div class="nav13-step">
+        <div class="st-num">13 · 07</div>
+        <div class="st-name">Re-action<span class="cn">再 行 动</span></div>
+        <div class="st-fn">Practice<span class="cn">再 实 践</span></div>
+      </div>
+      <div class="nav13-step">
+        <div class="st-num">13 · 08</div>
+        <div class="st-name">Flow<span class="cn">心 流</span></div>
+        <div class="st-fn">Focus<span class="cn">专 注</span></div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="nav13-phase" data-phase="3">
+      <div class="nav13-phase-head">
+        <div class="ph-num">Ⅲ</div>
+        <div class="ph-title">Shaping &amp; Amplifying Influence<span class="cn">塑 造 并 放 大 影 响 力</span></div>
+        <div class="ph-range">Steps 09 — 11</div>
+      </div>
+      <div class="nav13-step">
+        <div class="st-num">13 · 09</div>
+        <div class="st-name">Innovation<span class="cn">创 新</span></div>
+        <div class="st-fn">Transformation<span class="cn">转 化</span></div>
+      </div>
+      <div class="nav13-step">
+        <div class="st-num">13 · 10</div>
+        <div class="st-name">Narrative<span class="cn">叙 事</span></div>
+        <div class="st-fn">Community of Belief<span class="cn">信 仰 社 群</span></div>
+      </div>
+      <div class="nav13-step">
+        <div class="st-num">13 · 11</div>
+        <div class="st-name">Leverage<span class="cn">杠 杆</span></div>
+        <div class="st-fn">Compound Effect<span class="cn">复 利</span></div>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="nav13-phase" data-phase="4">
+      <div class="nav13-phase-head">
+        <div class="ph-num">Ⅳ</div>
+        <div class="ph-title">Refinement &amp; Rebirth<span class="cn">淬 炼 与 重 生</span></div>
+        <div class="ph-range">Steps 12 — 13</div>
+      </div>
+      <div class="nav13-step">
+        <div class="st-num">13 · 12</div>
+        <div class="st-name">Adversity<span class="cn">逆 境</span></div>
+        <div class="st-fn">Overcoming<span class="cn">穿 越</span></div>
+      </div>
+      <div class="nav13-step loop-step">
+        <div class="st-num">13 · 13</div>
+        <div class="st-name">↻ New Positioning<span class="cn">新 定 位</span></div>
+        <div class="st-fn">New Destination<span class="cn">新 目 的</span></div>
+      </div>
+    </div>
+
+    <div class="nav13-loop-note">
+      <div class="loop-arrow">↻</div>
+      <span class="loop-en">Step 13 returns to Step 02 — the navigation is a cycle, not a finish line.</span>
+      <span class="loop-cn">第 十 三 步 归 于 第 二 步 — 此 乃 循 环，非 终 点。</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ FOURTEEN · CULTURES ═══════ -->
+<section id="cultures">
+  <div class="section-intro">
+    <div class="section-num">14</div>
+    <h2 class="section-title">
+      Fourteen Cultural Concepts
+      <span class="cn">十 四 文 化 观</span>
+    </h2>
+    <div class="section-stamp">§ 14 · The Untranslatables</div>
+  </div>
+  <div class="culture-grid">
+
+    <div class="culture-card" data-region="south-asia">
+      <div class="c-num">14 · 01</div>
+      <div>
+        <div class="c-country-en">India</div>
+        <div class="c-country-cn">印 度</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">Jugaad</div>
+        <div class="c-concept-small">HI · जुगाड़</div>
+        <div class="c-gloss">Frugal, inventive workaround.</div>
+        <div class="c-gloss-cn">巧 · 权变 · 因陋就简</div>
+      </div>
+    </div>
+
+    <div class="culture-card" data-region="nordic">
+      <div class="c-num">14 · 02</div>
+      <div>
+        <div class="c-country-en">Finland</div>
+        <div class="c-country-cn">芬 兰</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">Sisu</div>
+        <div class="c-concept-small">FI · /ˈsi.su/</div>
+        <div class="c-gloss">Persevering grit; resilience under duress.</div>
+        <div class="c-gloss-cn">坚 毅 · 西 苏</div>
+      </div>
+    </div>
+
+    <div class="culture-card" data-region="nordic">
+      <div class="c-num">14 · 03</div>
+      <div>
+        <div class="c-country-en">Denmark</div>
+        <div class="c-country-cn">丹 麦</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">Hygge</div>
+        <div class="c-concept-small">DK · /ˈhuː.ɡə/</div>
+        <div class="c-gloss">Cosy, convivial contentment.</div>
+        <div class="c-gloss-cn">舒 适 · 温 馨</div>
+      </div>
+    </div>
+
+    <div class="culture-card" data-region="nordic">
+      <div class="c-num">14 · 04</div>
+      <div>
+        <div class="c-country-en">Sweden</div>
+        <div class="c-country-cn">瑞 典</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">Lagom</div>
+        <div class="c-concept-small">SE · /ˈlɑː.ɡɔm/</div>
+        <div class="c-gloss">Just the right amount, neither more nor less.</div>
+        <div class="c-gloss-cn">适 度 · 恰 好</div>
+      </div>
+    </div>
+
+    <div class="culture-card" data-region="diaspora">
+      <div class="c-num">14 · 05</div>
+      <div>
+        <div class="c-country-en">Jewish</div>
+        <div class="c-country-cn">犹 太</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">Chutzpah</div>
+        <div class="c-concept-small">YI · חוצפה</div>
+        <div class="c-gloss">Brazen audacity; nerve past propriety.</div>
+        <div class="c-gloss-cn">胆 识 · 放 胆</div>
+      </div>
+    </div>
+
+    <div class="culture-card" data-region="east-asia">
+      <div class="c-num">14 · 06</div>
+      <div>
+        <div class="c-country-en">China</div>
+        <div class="c-country-cn">中 国</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">和 · Hé</div>
+        <div class="c-concept-small">CN · harmony</div>
+        <div class="c-gloss">Harmony — the many gathered into one.</div>
+        <div class="c-gloss-cn">和 · 和 谐</div>
+      </div>
+    </div>
+
+    <div class="culture-card" data-region="east-asia">
+      <div class="c-num">14 · 07</div>
+      <div>
+        <div class="c-country-en">Japan</div>
+        <div class="c-country-cn">日 本</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">Wa · 和</div>
+        <div class="c-concept-small">JP · わ</div>
+        <div class="c-gloss">Social harmony as the highest good.</div>
+        <div class="c-gloss-cn">和 · 同 心</div>
+      </div>
+    </div>
+
+    <div class="culture-card" data-region="east-asia">
+      <div class="c-num">14 · 08</div>
+      <div>
+        <div class="c-country-en">South Korea</div>
+        <div class="c-country-cn">韩 国</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">Jeong · 정</div>
+        <div class="c-concept-small">KR · 情</div>
+        <div class="c-gloss">Deep, accumulated affection beyond words.</div>
+        <div class="c-gloss-cn">情 · 情 义</div>
+      </div>
+    </div>
+
+    <div class="culture-card" data-region="americas">
+      <div class="c-num">14 · 09</div>
+      <div>
+        <div class="c-country-en">United States</div>
+        <div class="c-country-cn">美 国</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">Freedom</div>
+        <div class="c-concept-small">US · liberty</div>
+        <div class="c-gloss">Personal liberty as founding myth.</div>
+        <div class="c-gloss-cn">自 由</div>
+      </div>
+    </div>
+
+    <div class="culture-card" data-region="w-europe">
+      <div class="c-num">14 · 10</div>
+      <div>
+        <div class="c-country-en">United Kingdom</div>
+        <div class="c-country-cn">英 国</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">Stiff upper lip</div>
+        <div class="c-concept-small">UK · stoicism</div>
+        <div class="c-gloss">Composure under duress; no fuss.</div>
+        <div class="c-gloss-cn">沉 着 · 坚 忍</div>
+      </div>
+    </div>
+
+    <div class="culture-card" data-region="w-europe">
+      <div class="c-num">14 · 11</div>
+      <div>
+        <div class="c-country-en">France</div>
+        <div class="c-country-cn">法 国</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">Joie de vivre</div>
+        <div class="c-concept-small">FR · /ʒwa.də.vivʁ/</div>
+        <div class="c-gloss">The joy of simply being alive.</div>
+        <div class="c-gloss-cn">生 活 之 乐</div>
+      </div>
+    </div>
+
+    <div class="culture-card" data-region="w-europe">
+      <div class="c-num">14 · 12</div>
+      <div>
+        <div class="c-country-en">Germany</div>
+        <div class="c-country-cn">德 国</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">Ordnung</div>
+        <div class="c-concept-small">DE · /ˈɔʁdnʊŋ/</div>
+        <div class="c-gloss">Order — everything in its place.</div>
+        <div class="c-gloss-cn">秩 序</div>
+      </div>
+    </div>
+
+    <div class="culture-card" data-region="w-europe">
+      <div class="c-num">14 · 13</div>
+      <div>
+        <div class="c-country-en">Italy</div>
+        <div class="c-country-cn">意 大 利</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">Dolce Vita</div>
+        <div class="c-concept-small">IT · /ˈdoltʃe ˈvita/</div>
+        <div class="c-gloss">The sweet, unhurried life.</div>
+        <div class="c-gloss-cn">甜 蜜 生 活</div>
+      </div>
+    </div>
+
+    <div class="culture-card" data-region="africa">
+      <div class="c-num">14 · 14</div>
+      <div>
+        <div class="c-country-en">Africa</div>
+        <div class="c-country-cn">非 洲</div>
+        <div class="c-divider">→</div>
+      </div>
+      <div>
+        <div class="c-concept">Ubuntu</div>
+        <div class="c-concept-small">NGUNI · humanity</div>
+        <div class="c-gloss">I am because we are.</div>
+        <div class="c-gloss-cn">人 之 为 人 · 众 我</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ FIFTEEN · BELIEFS ═══════ -->
+<section id="beliefs">
+  <div class="section-intro">
+    <div class="section-num">15</div>
+    <h2 class="section-title">
+      Fifteen Belief Aggregations
+      <span class="cn">十 五 信 仰 集 合</span>
+    </h2>
+    <div class="section-stamp">§ 15 · Supreme Deities &amp; Ultimate Principles</div>
+  </div>
+  <div class="beliefs-grid">
+
+    <div class="belief-card" data-kind="ideology">
+      <div class="belief-num">15 · 01</div>
+      <div class="belief-category">Ideology</div>
+      <div class="belief-glyph">人</div>
+      <div class="belief-name">Communism<div class="belief-name-cn">共 产 主 义</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">The People<div class="belief-deity-cn">人 民</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="abrahamic">
+      <div class="belief-num">15 · 02</div>
+      <div class="belief-category">Abrahamic</div>
+      <div class="belief-glyph">神</div>
+      <div class="belief-name">Christianity<div class="belief-name-cn">基 督 教</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">God<div class="belief-deity-cn">上 帝</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="abrahamic">
+      <div class="belief-num">15 · 03</div>
+      <div class="belief-category">Abrahamic</div>
+      <div class="belief-glyph">יהוה</div>
+      <div class="belief-name">Judaism<div class="belief-name-cn">犹 太 教</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">Yahweh<div class="belief-deity-cn">耶 和 华</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="abrahamic">
+      <div class="belief-num">15 · 04</div>
+      <div class="belief-category">Abrahamic</div>
+      <div class="belief-glyph">真</div>
+      <div class="belief-name">Islam<div class="belief-name-cn">伊 斯 兰 教</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">Allah<div class="belief-deity-cn">安 拉</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="eastern">
+      <div class="belief-num">15 · 05</div>
+      <div class="belief-category">Eastern</div>
+      <div class="belief-glyph">道</div>
+      <div class="belief-name">Taoism<div class="belief-name-cn">道 教</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">Nature · Dao<div class="belief-deity-cn">自 然 · 道</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="eastern">
+      <div class="belief-num">15 · 06</div>
+      <div class="belief-category">Eastern</div>
+      <div class="belief-glyph">佛</div>
+      <div class="belief-name">Buddhism<div class="belief-name-cn">佛 教</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">Buddha<div class="belief-deity-cn">佛 陀</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="modern">
+      <div class="belief-num">15 · 07</div>
+      <div class="belief-category">Inquiry</div>
+      <div class="belief-glyph">念</div>
+      <div class="belief-name">Philosophy<div class="belief-name-cn">哲 学</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">Absolute Idea<div class="belief-deity-cn">绝 对 理 念</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="modern">
+      <div class="belief-num">15 · 08</div>
+      <div class="belief-category">Inquiry</div>
+      <div class="belief-glyph">理</div>
+      <div class="belief-name">Science<div class="belief-name-cn">科 学</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">Ultimate Truth<div class="belief-deity-cn">终 极 真 理</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="modern">
+      <div class="belief-num">15 · 09</div>
+      <div class="belief-category">Modern</div>
+      <div class="belief-glyph">算</div>
+      <div class="belief-name">Artificial Intelligence<div class="belief-name-cn">人 工 智 能</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">Ultimate Algorithm<div class="belief-deity-cn">终 极 算 法</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="pop">
+      <div class="belief-num">15 · 10</div>
+      <div class="belief-category">Pop · Mythos</div>
+      <div class="belief-glyph">∞</div>
+      <div class="belief-name">Marvel<div class="belief-name-cn">漫 威</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">One Above All <span style="font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--gold-deep);">(OAA)</span><div class="belief-deity-cn">至 高 无 上</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="primal">
+      <div class="belief-num">15 · 11</div>
+      <div class="belief-category">Primal</div>
+      <div class="belief-glyph">泛</div>
+      <div class="belief-name">Pantheism<div class="belief-name-cn">泛 神 论</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">God (as all)<div class="belief-deity-cn">万 物 之 神</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="primal">
+      <div class="belief-num">15 · 12</div>
+      <div class="belief-category">Primal</div>
+      <div class="belief-glyph">灵</div>
+      <div class="belief-name">Animism<div class="belief-name-cn">万 物 有 灵</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">Spirit<div class="belief-deity-cn">灵</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="abrahamic">
+      <div class="belief-num">15 · 13</div>
+      <div class="belief-category">Framework</div>
+      <div class="belief-glyph">一</div>
+      <div class="belief-name">Monotheism<div class="belief-name-cn">一 神 论</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">Creator<div class="belief-deity-cn">造 物 主</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="eastern">
+      <div class="belief-num">15 · 14</div>
+      <div class="belief-category">Eastern</div>
+      <div class="belief-glyph">照</div>
+      <div class="belief-name">Shinto<div class="belief-name-cn">神 道</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">Amaterasu<div class="belief-deity-cn">天 照 大 神</div></div>
+    </div>
+
+    <div class="belief-card" data-kind="primal">
+      <div class="belief-num">15 · 15</div>
+      <div class="belief-category">Primal</div>
+      <div class="belief-glyph">天</div>
+      <div class="belief-name">Shamanism<div class="belief-name-cn">萨 满 教</div></div>
+      <div class="belief-arrow">→ supreme</div>
+      <div class="belief-deity">Heaven · Sky<div class="belief-deity-cn">长 生 天</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ SIXTEEN · UNIFIED (LEVELS + VISIONS) ═══════ -->
+<section id="sixteen">
+  <div class="section-intro">
+    <div class="section-num">16</div>
+    <h2 class="section-title">
+      Sixteen Visions
+      <span class="cn">十 六 愿 景</span>
+    </h2>
+    <div class="section-stamp">§ 16 · The Ladder &amp; The Axes</div>
+  </div>
+
+  <!-- Part A · The Ladder (16 Levels) -->
+  <div class="subsection-head" id="fourteen">
+    <div class="sub-letter">A</div>
+    <div class="sub-title-block">
+      <div class="sub-title">
+        The Ladder of Emerging Tech
+        <span class="cn">十 六 阶 · 天 梯</span>
+      </div>
+      <div class="sub-desc">
+        The ascending ladder of emerging technology across three tiers — Universe Attributes (6), Matter (7), Brain Products (3). What to build.
+      </div>
+    </div>
+  </div>
+
+  <div class="fourteen-wrap">
+
+    <!-- TIER I · UNIVERSE ATTRIBUTES (6) -->
+    <div class="tier" data-tier="1">
+      <div class="tier-head">
+        <div class="tier-num">01</div>
+        <div class="tier-name">Universe Attributes <span class="cn">宇 宙 属 性</span></div>
+        <div class="tier-range">Levels 01 — 06</div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 01</div>
+        <div class="lvl-basis">Dimension<span class="cn">维 度</span></div>
+        <div class="lvl-tech">Dimensional traversal<span class="sub">Perception · 与天人合一</span></div>
+        <div class="lvl-code">Multiverse<span class="cn">多 元 宇 宙</span></div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 02</div>
+        <div class="lvl-basis">Space<span class="cn">空 间</span></div>
+        <div class="lvl-tech">Space migration<span class="sub">Exploration · 行星运作</span></div>
+        <div class="lvl-code">Eternal Cosmos<span class="cn">永 恒 宇 宙</span></div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 03</div>
+        <div class="lvl-basis">Time<span class="cn">时 间</span></div>
+        <div class="lvl-tech">Time travel<span class="sub">Eternity · 创造历史</span></div>
+        <div class="lvl-code">Primordial Universe<span class="cn">鸿 蒙 宇 宙</span></div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 04</div>
+        <div class="lvl-basis">Entropy<span class="cn">熵</span></div>
+        <div class="lvl-tech">Longevity &amp; anti-aging<span class="sub">Order · 改善生活</span></div>
+        <div class="lvl-code">Infinite Operations<span class="cn">无 限 运 作</span></div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 05</div>
+        <div class="lvl-basis">Graviton<span class="cn">引 力 子</span></div>
+        <div class="lvl-tech">Curvature engine<span class="sub">Motion · 探索未知</span></div>
+        <div class="lvl-code">Curvature Navigation<span class="cn">曲 率 航 行</span></div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 06</div>
+        <div class="lvl-basis">Quantum<span class="cn">量 子</span></div>
+        <div class="lvl-tech">Quantum computing<span class="sub">Science · 求得真理</span></div>
+        <div class="lvl-code">Quantum Dynamics<span class="cn">量 子 动 力</span></div>
+      </div>
+    </div>
+
+    <!-- TIER II · MATTER (7) -->
+    <div class="tier" data-tier="2">
+      <div class="tier-head">
+        <div class="tier-num">02</div>
+        <div class="tier-name">Matter <span class="cn">物 质</span></div>
+        <div class="tier-range">Levels 07 — 13</div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 07</div>
+        <div class="lvl-basis">Photon<span class="cn">光 子</span></div>
+        <div class="lvl-tech">Solar energy<span class="sub">Energy · 成为明灯</span></div>
+        <div class="lvl-code">Singularity Energy<span class="cn">奇 点 能 源</span></div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 08</div>
+        <div class="lvl-basis">Electron<span class="cn">电 子</span></div>
+        <div class="lvl-tech">Chip technology<span class="sub">Information · 万物皆数</span></div>
+        <div class="lvl-code">Top-Level Driving Force<span class="cn">顶 层 驱 动 力</span></div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 09</div>
+        <div class="lvl-basis">Atomic Nucleus<span class="cn">原 子 核</span></div>
+        <div class="lvl-tech">Controlled nuclear fusion<span class="sub">Power · 拯救地球</span></div>
+        <div class="lvl-code">Proton Energy<span class="cn">质 子 能 源</span></div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 10</div>
+        <div class="lvl-basis">Atom<span class="cn">原 子</span></div>
+        <div class="lvl-tech">Nanotechnology<span class="sub">Material · 重塑世界</span></div>
+        <div class="lvl-code">Joy Element<span class="cn">欢 愉 元 素</span></div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 11</div>
+        <div class="lvl-basis">Molecule<span class="cn">分 子</span></div>
+        <div class="lvl-tech">Gene editing<span class="sub">Life · 改变生命</span></div>
+        <div class="lvl-code">Skin &amp; Organ Genes<span class="cn">皮 肤 器 官 基 因</span></div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 12</div>
+        <div class="lvl-basis">Neuron<span class="cn">神 经 元</span></div>
+        <div class="lvl-tech">Artificial intelligence<span class="sub">Intelligence · 解放人类</span></div>
+        <div class="lvl-code">Autonomous Thinking<span class="cn">自 主 思 维</span></div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 13</div>
+        <div class="lvl-basis">Brain<span class="cn">大 脑</span></div>
+        <div class="lvl-tech">Brain–computer interface<span class="sub">Connection · 人机融合</span></div>
+        <div class="lvl-code">Neural Network<span class="cn">神 经 网 络</span></div>
+      </div>
+    </div>
+
+    <!-- TIER III · BRAIN PRODUCTS (3) -->
+    <div class="tier" data-tier="3">
+      <div class="tier-head">
+        <div class="tier-num">03</div>
+        <div class="tier-name">Brain Products <span class="cn">脑 力 产 物</span></div>
+        <div class="tier-range">Levels 14 — 16</div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 14</div>
+        <div class="lvl-basis">Finance<span class="cn">金 融</span></div>
+        <div class="lvl-tech">Digital currency<span class="sub">Transaction · 普世繁荣</span></div>
+        <div class="lvl-code">Huashuo Finance<span class="cn">华 说 金 融</span></div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 15</div>
+        <div class="lvl-basis">Culture<span class="cn">文 化</span></div>
+        <div class="lvl-tech">Content &amp; media<span class="sub">Expression · 传扬文明</span></div>
+        <div class="lvl-code">Civilisational Echo<span class="cn">文 明 回 响</span></div>
+      </div>
+      <div class="level-row">
+        <div class="lvl-num">16 · 16</div>
+        <div class="lvl-basis">Design<span class="cn">设 计</span></div>
+        <div class="lvl-tech">3D printing<span class="sub">Creation · 服务众生</span></div>
+        <div class="lvl-code">Wormhole Trade<span class="cn">虫 洞 贸 易</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Part B · The Axes (16 Visions) -->
+  <div class="subsection-head">
+    <div class="sub-letter">B</div>
+    <div class="sub-title-block">
+      <div class="sub-title">
+        The Four Axes of Vision
+        <span class="cn">四 轴 · 十 六 愿 景</span>
+      </div>
+      <div class="sub-desc">
+        Four dimensions of purpose — Truth-Seeking, Benevolence, Beauty-Creation, World Utility — each expressed through four specific visions. What to achieve.
+      </div>
+    </div>
+  </div>
+
+  <div class="sixteen-intro">
+    <div class="sixteen-head">
+      <div class="axis">Axis 1</div>
+      <div class="axis-en">Truth-Seeking</div>
+      <div class="axis-cn">求 真</div>
+    </div>
+    <div class="sixteen-head">
+      <div class="axis">Axis 2</div>
+      <div class="axis-en">Benevolence</div>
+      <div class="axis-cn">行 善</div>
+    </div>
+    <div class="sixteen-head">
+      <div class="axis">Axis 3</div>
+      <div class="axis-en">Beauty-Creation</div>
+      <div class="axis-cn">造 美</div>
+    </div>
+    <div class="sixteen-head">
+      <div class="axis">Axis 4</div>
+      <div class="axis-en">World Utility</div>
+      <div class="axis-cn">致 用</div>
+    </div>
+  </div>
+  <div class="sixteen-grid">
+    <!-- Row 1: Truth-seeking -->
+    <div class="sixteen-cell">
+      <div class="six-idx">01</div>
+      <div><div class="vision-en">Attain truth</div><div class="vision-cn">求 得 真 理</div></div>
+    </div>
+    <div class="sixteen-cell">
+      <div class="six-idx">02</div>
+      <div><div class="vision-en">Serve the people</div><div class="vision-cn">服 务 众 生</div></div>
+    </div>
+    <div class="sixteen-cell">
+      <div class="six-idx">03</div>
+      <div><div class="vision-en">Create history</div><div class="vision-cn">创 造 历 史</div></div>
+    </div>
+    <div class="sixteen-cell">
+      <div class="six-idx">04</div>
+      <div><div class="vision-en">Improve life</div><div class="vision-cn">改 善 生 活</div></div>
+    </div>
+
+    <div class="sixteen-cell">
+      <div class="six-idx">05</div>
+      <div><div class="vision-en">Understand the self</div><div class="vision-cn">认 识 自 我</div></div>
+    </div>
+    <div class="sixteen-cell">
+      <div class="six-idx">06</div>
+      <div><div class="vision-en">Save all beings</div><div class="vision-cn">普 度 众 生</div></div>
+    </div>
+    <div class="sixteen-cell">
+      <div class="six-idx">07</div>
+      <div><div class="vision-en">Spread civilisation</div><div class="vision-cn">传 扬 文 明</div></div>
+    </div>
+    <div class="sixteen-cell">
+      <div class="six-idx">08</div>
+      <div><div class="vision-en">Transform life</div><div class="vision-cn">改 变 生 命</div></div>
+    </div>
+
+    <div class="sixteen-cell">
+      <div class="six-idx">09</div>
+      <div><div class="vision-en">Explore the unknown</div><div class="vision-cn">探 索 未 知</div></div>
+    </div>
+    <div class="sixteen-cell">
+      <div class="six-idx">10</div>
+      <div><div class="vision-en">Heal the planet</div><div class="vision-cn">疗 愈 地 球</div></div>
+    </div>
+    <div class="sixteen-cell">
+      <div class="six-idx">11</div>
+      <div><div class="vision-en">Become a bringer of light</div><div class="vision-cn">成 为 明 灯</div></div>
+    </div>
+    <div class="sixteen-cell">
+      <div class="six-idx">12</div>
+      <div><div class="vision-en">Reshape the world</div><div class="vision-cn">重 塑 世 界</div></div>
+    </div>
+
+    <div class="sixteen-cell">
+      <div class="six-idx">13</div>
+      <div><div class="vision-en">Everything is mathematics</div><div class="vision-cn">万 物 皆 数</div></div>
+    </div>
+    <div class="sixteen-cell">
+      <div class="six-idx">14</div>
+      <div><div class="vision-en">Liberate humanity</div><div class="vision-cn">解 放 人 类</div></div>
+    </div>
+    <div class="sixteen-cell">
+      <div class="six-idx">15</div>
+      <div><div class="vision-en">Harmony of heaven &amp; humanity</div><div class="vision-cn">天 人 合 一</div></div>
+    </div>
+    <div class="sixteen-cell">
+      <div class="six-idx">16</div>
+      <div><div class="vision-en">Planetary-scale operation</div><div class="vision-cn">行 星 尺 度</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CODA ═══════ -->
+<section class="coda">
+  <div class="coda-seal">戈 文 波</div>
+  <div class="coda-line">
+    A single dot becomes a path; a path becomes a life; a life becomes an inheritance.
+    <span class="cn">一 点 成 道， 道 成 一 生， 一 生 成 一 脉。</span>
+  </div>
+  <div class="coda-sig">
+    Edition One · 甲辰 · 2026
+    <b>— Gewenbo</b>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div>© 2026 · psyverse.fun · 一使命</div>
+  <div>
+    <a href="https://github.com/gewenbo888/gewenbo-manifesto" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://hub.psyverse.fun" target="_blank" rel="noopener">Hub</a>
+    <a href="https://links.psyverse.fun" target="_blank" rel="noopener">Links</a>
+    <a href="https://blog.psyverse.fun" target="_blank" rel="noopener">Blog</a>
+  </div>
+</footer>
+
+<script>
+// Subtle scroll-reveal
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = 1;
+      e.target.style.transform = 'translateY(0)';
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('section').forEach(s => {
+  s.style.opacity = 0;
+  s.style.transform = 'translateY(20px)';
+  s.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
+  io.observe(s);
+});
+// Hero is immediately visible
+document.querySelector('.hero').style.opacity = 1;
+document.querySelector('.hero').style.transform = 'none';
+</script>
+</body>
+</html>
