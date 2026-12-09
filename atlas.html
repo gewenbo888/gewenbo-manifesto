@@ -761,6 +761,7 @@ const PSYVERSE_MAP = {
   'policypulse.psyverse.fun': 'policypulse-x402',
   'skillguard.psyverse.fun': 'skillguard-x402',
   'namescope.psyverse.fun': 'namescope-x402',
+  'depguard.psyverse.fun': 'depguard-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -960,6 +961,7 @@ const TITLE_OVERRIDES = {
   'policypulse-x402': 'PolicyPulse x402 · Stripe/Paddle 商户合规体检',
   'skillguard-x402': 'SkillGuard x402 · AI Skill 与 CLAUDE.md 投毒审计',
   'namescope-x402': 'NameScope x402 · 域名 RDAP 与包名品牌查重',
+  'depguard-x402': 'DepGuard x402 · AI 依赖投毒/OSV漏洞与协议审计',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
