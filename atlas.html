@@ -772,6 +772,8 @@ const PSYVERSE_MAP = {
   'filingpulse.psyverse.fun': 'filingpulse-x402',
   'chargeback.psyverse.fun': 'chargeback-shield-x402',
   'taxnexus.psyverse.fun': 'taxnexus-x402',
+  'leadpulse.psyverse.fun': 'leadpulse-x402',
+  'rivalwatch.psyverse.fun': 'rivalwatch-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -982,6 +984,8 @@ const TITLE_OVERRIDES = {
   'filingpulse-x402': 'FilingPulse x402 · 实时SEC EDGAR XBRL财报、Form 4内幕交易与GLEIF LEI企业KYB',
   'chargeback-shield-x402': 'ChargebackShield x402 · Visa CE3.0与Stripe拒付抗辩PDF引擎及10项合规扫描',
   'taxnexus-x402': 'TaxNexus x402 · 美国51州经济联结、全球VAT阈值与Stripe Tax/MoR盈亏平衡引擎',
+  'leadpulse-x402': 'LeadPulse x402 · 零API Key B2B域名背景调查、28项技术栈/ATS招聘雷达与外联套件',
+  'rivalwatch-x402': 'RivalWatch x402 · 多竞品实时定价对比、定位差异与B2B销售战卡引擎',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
