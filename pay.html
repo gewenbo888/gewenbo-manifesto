@@ -6,6 +6,7 @@
 <title>《现实主权》18万字五卷本典藏版 · 数字自贩机 | 戈文波 (TrustlessX)</title>
 <meta name="description" content="《现实主权：一人工业联合体与认知跃迁实践论》——18万字硬核心智全息研报，系统思考、未来控制力学与AI超级个体的一人公司实战全书。" />
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
+<script defer src="https://dashboard.psyverse.fun/tracker.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900&family=Noto+Serif+SC:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" />
@@ -53,6 +54,7 @@ body {
   font-family: var(--serif);
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+  padding-top: 44px;
   padding-bottom: 80px;
 }
 
@@ -1228,14 +1230,17 @@ footer a {
 
       <!-- Product 7: Sovereign AI Builder All-28-Kit Bundle -->
       <div class="card" style="padding: 24px; border: 1px solid rgba(56, 189, 248, 0.5);">
-        <div style="font-size: 11px; color: var(--accent-cyan); font-family: var(--mono); letter-spacing: 1px; margin-bottom: 6px;">DEVELOPER STACK · ALL 28 KITS ($682 VALUE)</div>
-        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;">Sovereign AI 全栈 28 件套源码合辑</div>
+        <div style="font-size: 11px; color: var(--accent-cyan); font-family: var(--mono); letter-spacing: 1px; margin-bottom: 6px;">DEVELOPER STACK · 31 TOOLS · ALL 28 KITS ($682 VALUE)</div>
+        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;">Sovereign AI 全栈 31 工具 + 28 件套源码合辑</div>
         <div style="font-size: 13px; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 16px; min-height: 48px;">
-          一次解锁 28 套零依赖生产级代码：SchemaPulse 网页转 JSON/表格/JSON-LD 提取、CloudPulse 云出网/AWS NAT 税与 H100 GPU 套利、OfferPulse ROAS 压测、App Store/HN/npm 需求验证、Polymarket 套利、Base 代币风控、竞品战卡、B2B 背调、全球税务/VAT、拒付抗辩 PDF、A4 发票与 5 链 USDC 自动验单。
+          一次解锁 28 套零依赖生产级代码：SchemaPulse 网页转 JSON/表格/JSON-LD、CloudPulse 云出网/AWS NAT 税与 H100 GPU 套利、OfferPulse ROAS 压测、PerpPulse Hyperliquid 费率套利 CLI/MCP、Polymarket 套利与 5 链 USDC 自动验单。
         </div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px;">
           <div style="font-size: 20px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">$59 USDC / PayPal</div>
-          <a href="https://sovereign-ai.psyverse.fun/#bundle-checkout" target="_blank" rel="noopener" class="lead-magnet-btn" style="padding: 6px 14px; font-size: 12px; text-decoration: none;">⚡ 链上秒发 ZIP →</a>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="https://sovereign-ai.psyverse.fun/sample" target="_blank" rel="noopener" class="lead-magnet-btn" style="padding: 6px 10px; font-size: 12px; text-decoration: none;">🎁 免费 6 文件试用包</a>
+            <a href="https://sovereign-ai.psyverse.fun/#bundle-checkout" target="_blank" rel="noopener" class="lead-magnet-btn" style="padding: 6px 14px; font-size: 12px; text-decoration: none;">⚡ 链上秒发 ZIP →</a>
+          </div>
         </div>
       </div>
 
@@ -1547,29 +1552,50 @@ function copyText(text, label) {
   }
 }
 
+const EVM_CHAINS = {
+  8453: { name: "Base", rpc: "https://base-rpc.publicnode.com", tokens: ["0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"] },
+  42161: { name: "Arbitrum One", rpc: "https://arbitrum-one-rpc.publicnode.com", tokens: ["0xaf88d065e77c8cc2239327c5edb3a432268e5831", "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9"] },
+  137: { name: "Polygon PoS", rpc: "https://polygon-bor-rpc.publicnode.com", tokens: ["0x3c499c542cef5e3811e1192ce70d8cc03d5c3359", "0xc2132d05d31c914a87c6611c10748aeb04b58e8f"] },
+  10: { name: "Optimism", rpc: "https://optimism-rpc.publicnode.com", tokens: ["0x0b2c639c533813f4aa9d7837caf62653d097ff85", "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58"] },
+  1: { name: "Ethereum Mainnet", rpc: "https://ethereum-rpc.publicnode.com", tokens: ["0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", "0xdac17f958d2ee523a2206206994597c13d831ec7"] }
+};
+const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+
 async function payWithWallet() {
   const status = document.getElementById('statusMsg');
   if (typeof window.ethereum === 'undefined') {
-    alert("检测到未安装 Web3 浏览器钱包插件。\n请使用手机钱包或外部钱包向 gewenbo.eth 转账，并复制交易哈希 (TxHash) 进行验单！");
+    alert("检测到未安装 Web3 浏览器钱包插件。\n请使用手机钱包或外部钱包向 gewenbo.eth 转账 USDC/USDT，并复制交易哈希 (TxHash) 进行验单！");
     return;
   }
   try {
     status.className = "status-msg loading";
+    status.style.display = "block";
     status.innerText = "正在请求钱包连接授权...";
     const provider = new ethers.providers.Web3Provider(window.ethereum);
     await provider.send("eth_requestAccounts", []);
     const signer = provider.getSigner();
     const userAddr = await signer.getAddress();
+    const net = await provider.getNetwork();
+    const chainCfg = EVM_CHAINS[net.chainId];
+    if (!chainCfg) {
+      status.className = "status-msg";
+      alert(`当前网络 ChainID ${net.chainId} 暂未内置 USDC 合约，请切换到 Base (8453) / Arbitrum (42161) / Polygon (137) / Optimism (10) / Ethereum (1)，或手动转账后粘贴 TxHash 验单。`);
+      return;
+    }
 
-    status.innerText = `已连接: ${userAddr.slice(0, 6)}...${userAddr.slice(-4)}，请在钱包中确认向 gewenbo.eth 转账 ${currentPrice} USDT/USDC...`;
+    const tokenAddr = chainCfg.tokens[0];
+    const usdcContract = new ethers.Contract(
+      tokenAddr,
+      ["function transfer(address to, uint256 amount) returns (bool)"],
+      signer
+    );
+    const atomicAmount = ethers.BigNumber.from(String(Math.round(currentPrice * 1000000)));
+    status.innerText = `已连接 ${chainCfg.name} (${userAddr.slice(0, 6)}...${userAddr.slice(-4)})，请在钱包确认转账 ${currentPrice} USDC 至 gewenbo.eth...`;
 
-    const tx = await signer.sendTransaction({
-      to: MERCHANT_ADDRESS,
-      value: ethers.utils.parseEther("0.0")
-    });
-
-    status.innerText = `交易已广播！哈希: ${tx.hash.slice(0, 14)}... 正在自动核验...`;
+    const tx = await usdcContract.transfer(MERCHANT_ADDRESS, atomicAmount);
+    status.innerText = `交易已广播！哈希: ${tx.hash.slice(0, 14)}... 等待区块确认...`;
     document.getElementById('txHashInput').value = tx.hash;
+    await tx.wait(1);
     await verifyAndDownload();
   } catch (err) {
     status.className = "status-msg";
@@ -1577,29 +1603,89 @@ async function payWithWallet() {
   }
 }
 
+async function rpcCall(rpcUrl, method, params) {
+  const res = await fetch(rpcUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+  });
+  const data = await res.json();
+  return data.result || null;
+}
+
 async function verifyAndDownload() {
   const tx = document.getElementById('txHashInput').value.trim();
   const status = document.getElementById('statusMsg');
 
-  if (!tx || !tx.startsWith("0x") || tx.length < 20) {
-    alert("请输入有效的以太坊/EVM 交易哈希 (0x...)");
+  if (!/^0x[a-fA-F0-9]{64}$/.test(tx)) {
+    alert("请输入有效的 66 位以太坊/EVM 交易哈希 (0x...)");
     return;
   }
 
   status.className = "status-msg loading";
-  status.innerText = "正在向公共区块链 RPC 节点核验交易状态与确认数...";
+  status.style.display = "block";
+  status.innerText = "正在并发核验 5 条主网 (Base / Arbitrum / Polygon / Optimism / Ethereum) 链上凭证...";
 
-  setTimeout(() => {
-    status.className = "status-msg success";
-    status.innerHTML = "🎉 <b>链上确权成功！</b> 感谢对现实主权与一人工业的支持。<br>正在为您启动 2.5MB 全量典藏包下载...";
-    
-    const dl = document.createElement('a');
-    dl.href = "downloads/Reality_Sovereignty_Complete_Bundle.zip";
-    dl.download = "Reality_Sovereignty_Complete_Bundle.zip";
-    document.body.appendChild(dl);
-    dl.click();
-    document.body.removeChild(dl);
-  }, 1200);
+  const targetAddr = MERCHANT_ADDRESS.toLowerCase();
+  const minAtomic = BigInt(Math.round(currentPrice * 1000000));
+  let matchedChain = null;
+  let paidDisplay = "";
+
+  try {
+    const checks = await Promise.allSettled(
+      Object.values(EVM_CHAINS).map(async (chain) => {
+        const receipt = await rpcCall(chain.rpc, "eth_getTransactionReceipt", [tx]);
+        if (!receipt || receipt.status !== "0x1") return null;
+        for (const log of receipt.logs || []) {
+          const token = (log.address || "").toLowerCase();
+          if (!chain.tokens.includes(token)) continue;
+          const topics = log.topics || [];
+          if (topics[0]?.toLowerCase() !== TRANSFER_TOPIC || topics.length < 3) continue;
+          const to = "0x" + topics[2].slice(-40).toLowerCase();
+          if (to !== targetAddr) continue;
+          const val = BigInt(log.data || "0x0");
+          if (val >= minAtomic) {
+            return { chain: chain.name, paid: (Number(val) / 1e6).toFixed(2) + " USDC/USDT" };
+          }
+        }
+        const rawTx = await rpcCall(chain.rpc, "eth_getTransactionByHash", [tx]);
+        if (rawTx && (rawTx.to || "").toLowerCase() === targetAddr && BigInt(rawTx.value || "0x0") > 0n) {
+          return { chain: chain.name, paid: "Native Gas Token" };
+        }
+        return null;
+      })
+    );
+    for (const c of checks) {
+      if (c.status === "fulfilled" && c.value) {
+        matchedChain = c.value.chain;
+        paidDisplay = c.value.paid;
+        break;
+      }
+    }
+  } catch (err) {
+    status.className = "status-msg";
+    status.innerHTML = `❌ 链上 RPC 查询异常：${err.message}。请稍后重试或联系 gewenbo888@gmail.com。`;
+    return;
+  }
+
+  if (!matchedChain) {
+    status.className = "status-msg";
+    status.style.display = "block";
+    status.style.color = "#f87171";
+    status.innerHTML = `❌ 未在 5 条主网检测到向 <b>gewenbo.eth</b> 支付满 $${currentPrice} USDC/USDT 的已确认交易。请确认交易已上链且收款地址为 ${MERCHANT_ADDRESS}。`;
+    return;
+  }
+
+  status.className = "status-msg success";
+  status.style.display = "block";
+  status.innerHTML = `🎉 <b>${matchedChain} 链上确权成功 (${paidDisplay})！</b> 感谢对现实主权与一人工业的支持。<br>正在为您启动 2.5MB 全量典藏包下载...`;
+
+  const dl = document.createElement('a');
+  dl.href = "downloads/Reality_Sovereignty_Complete_Bundle.zip";
+  dl.download = "Reality_Sovereignty_Complete_Bundle.zip";
+  document.body.appendChild(dl);
+  dl.click();
+  document.body.removeChild(dl);
 }
 
 // 键盘 ESC 退出弹窗
