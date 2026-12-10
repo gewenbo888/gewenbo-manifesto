@@ -777,6 +777,7 @@ const PSYVERSE_MAP = {
   'tokenrisk.psyverse.fun': 'tokenrisk-x402',
   'oddspulse.psyverse.fun': 'oddspulse-x402',
   'nichepulse.psyverse.fun': 'nichepulse-x402',
+  'offerpulse.psyverse.fun': 'offerpulse-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -992,6 +993,7 @@ const TITLE_OVERRIDES = {
   'tokenrisk-x402': 'TokenRisk x402 · 多预言机 Base/EVM 代币貔貅盘、隐形滑点与池子风险审计引擎',
   'oddspulse-x402': 'OddsPulse x402 · Polymarket CLOB 真实滑点、多结果荷兰书套利与高胜率债券 APY 引擎',
   'nichepulse-x402': 'NichePulse x402 · App Store 评分密度、HN 讨论热度与 npm 开源供给实时需求验证引擎',
+  'offerpulse-x402': 'OfferPulse x402 · 单位经济效益、盈亏平衡 ROAS、价值堆叠组合包与转化文案门控引擎',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
