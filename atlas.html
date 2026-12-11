@@ -787,6 +787,7 @@ const PSYVERSE_MAP = {
   'router.psyverse.fun': 'routerpulse-x402',
   'promptgate.psyverse.fun': 'promptgate-x402',
   'market.psyverse.fun': 'marketpulse-x402',
+  'steam.psyverse.fun': 'steampulse-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -1010,6 +1011,7 @@ const TITLE_OVERRIDES = {
   'routerpulse-x402': 'RouterPulse x402 · 大模型涨价 10x 自动路由平替、LiteLLM/OpenRouter 容灾编译与代理套件',
   'promptgate-x402': 'PromptGate x402 · 14项间接提示词注入防火墙与 GitLab/GitHub Issue/Markdown 净化网关',
   'marketpulse-x402': 'MarketPulse x402 · 零密钥加密货币现货、7日恐慌贪婪指数、新闻情绪与160+法币外汇预言机',
+  'steampulse-x402': 'SteamPulse x402 · 零密钥 Steam 游戏目录检索、实时在线 CCU、特惠榜与多区定价平价预言机',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
