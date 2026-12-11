@@ -784,6 +784,7 @@ const PSYVERSE_MAP = {
   'asc.psyverse.fun': 'asc-config-x402',
   'error.psyverse.fun': 'errorpulse-x402',
   'triage.psyverse.fun': 'triagepulse-x402',
+  'router.psyverse.fun': 'routerpulse-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -1004,6 +1005,7 @@ const TITLE_OVERRIDES = {
   'asc-config-x402': 'StoreKit & ASC Config x402 · App Store Connect IAP/订阅与 Xcode .storekit v4 自动化编译器',
   'errorpulse-x402': 'ErrorPulse x402 · 2KB Sentry 平替、JS/Node 堆栈指纹归因与自托管错误采集套件',
   'triagepulse-x402': 'TriagePulse x402 · 零席位税 Canny 平替、用户反馈/GitHub Issue 智能聚类与 RICE 优先级引擎',
+  'routerpulse-x402': 'RouterPulse x402 · 大模型涨价 10x 自动路由平替、LiteLLM/OpenRouter 容灾编译与代理套件',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
