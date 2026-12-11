@@ -781,6 +781,7 @@ const PSYVERSE_MAP = {
   'cloudpulse.psyverse.fun': 'cloudpulse-x402',
   'schemapulse.psyverse.fun': 'schemapulse-x402',
   'perppulse.psyverse.fun': 'perppulse-x402',
+  'asc.psyverse.fun': 'asc-config-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -998,6 +999,7 @@ const TITLE_OVERRIDES = {
   'nichepulse-x402': 'NichePulse x402 · App Store 评分密度、HN 讨论热度与 npm 开源供给实时需求验证引擎',
   'offerpulse-x402': 'OfferPulse x402 · 单位经济效益、盈亏平衡 ROAS、价值堆叠组合包与转化文案门控引擎',
   'cloudpulse-x402': 'CloudPulse x402 · 10大云厂商带宽出网账单、AWS NAT税与 H100/A100 GPU 算力套利预言机',
+  'asc-config-x402': 'StoreKit & ASC Config x402 · App Store Connect IAP/订阅与 Xcode .storekit v4 自动化编译器',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
