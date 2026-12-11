@@ -790,6 +790,7 @@ const PSYVERSE_MAP = {
   'steam.psyverse.fun': 'steampulse-x402',
   'bounty.psyverse.fun': 'bountypulse-x402',
   'receipt.psyverse.fun': 'receiptproof-x402',
+  'consent.psyverse.fun': 'consentpulse-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -1016,6 +1017,7 @@ const TITLE_OVERRIDES = {
   'steampulse-x402': 'SteamPulse x402 · 零密钥 Steam 游戏目录检索、实时在线 CCU、特惠榜与多区定价平价预言机',
   'bountypulse-x402': 'BountyPulse x402 · 零密钥开源悬赏、Web3 Grant 与防刷水饱和度雷达',
   'receiptproof-x402': 'ReceiptProof x402 · 零密钥 5 链 USDC/USDT 转账凭据存证、批量对账与终局性预言机',
+  'consentpulse-x402': 'ConsentPulse x402 · 零密钥网站追踪像素、预同意 Cookie 泄露与 Google Consent Mode v2 合规审计官',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
