@@ -795,6 +795,7 @@ const PSYVERSE_MAP = {
   'diet.psyverse.fun': 'contextdiet-x402',
   'canary.psyverse.fun': 'canaryhook-x402',
   'gaspulse.psyverse.fun': 'gaspulse-x402',
+  'solpulse.psyverse.fun': 'solpulse-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -1026,6 +1027,7 @@ const TITLE_OVERRIDES = {
   'contextdiet-x402': 'ContextDiet x402 · 零密钥 JSON 列式压缩、RAG/日志去重与网页 Markdown/BM25 蒸馏预言机',
   'canaryhook-x402': 'CanaryHook x402 · $0.001 x402 结算金丝雀、多平台 Webhook 验签调试与 GitHub 供应链蜜罐雷达',
   'gaspulse-x402': 'GasPulse x402 · Base L2 费率分位预言机、5 链 Tx 美元精算与零密钥 ERC-20 余额扫描',
+  'solpulse-x402': 'SolPulse x402 · 零密钥 Solana 优先费分位预言机、Jito 小费地板与 SPL Mint 貔貅审计',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
