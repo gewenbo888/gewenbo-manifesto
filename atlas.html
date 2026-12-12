@@ -803,6 +803,7 @@ const PSYVERSE_MAP = {
   'swappulse.psyverse.fun': 'swappulse-x402',
   'quantpulse.psyverse.fun': 'quantpulse-x402',
   'bridgepulse.psyverse.fun': 'bridgepulse-x402',
+  'sanctionpulse.psyverse.fun': 'sanctionpulse-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -1042,6 +1043,7 @@ const TITLE_OVERRIDES = {
   'swappulse-x402': 'SwapPulse x402 · 零密钥 Base/EVM DEX 聚合报价与可执行 Calldata、ERC-20/721 totalSupply 探针与池深度滑点预言机',
   'quantpulse-x402': 'QuantPulse x402 · 零密钥 BTC/ETH/SOL 60分钟概率预测、RSI/EMA/ATR 量化信号与恐慌贪婪/稳定币宏观周期预言机',
   'bridgepulse-x402': 'BridgePulse x402 · 零密钥跨链桥聚合比价与 Calldata (Relay/DLN/LI.FI)、稳定币脱锚雷达与收益搬砖回本计算器',
+  'sanctionpulse-x402': 'SanctionPulse x402 · 零密钥美国财政部 OFAC SDN 加密钱包/实体制裁筛查、25 目标批量 AML 与转账前合规存证 ($0.005 Base USDC)',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
