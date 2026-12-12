@@ -799,6 +799,7 @@ const PSYVERSE_MAP = {
   'entity.psyverse.fun': 'entitypulse-x402',
   'ippulse.psyverse.fun': 'ippulse-x402',
   'places.psyverse.fun': 'placepulse-x402',
+  'coinchart.psyverse.fun': 'coinchart-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -1034,6 +1035,7 @@ const TITLE_OVERRIDES = {
   'entitypulse-x402': 'EntityPulse x402 · 零密钥巴西 CNPJ 商事核验、全球 GLEIF LEI 与供应商 KYB 域名可信审计官',
   'ippulse-x402': 'IpPulse x402 · 零密钥 IP 地理定位、ASN/BGP、云厂商 CIDR、Tor/Spamhaus 欺诈风控预言机',
   'placepulse-x402': 'PlacePulse x402 · 零密钥 OSM 商家与 POI 搜索、Open-Meteo 全球天气/AQI 与 Haversine 地理距离矩阵',
+  'coinchart-x402': 'CoinChart x402 · 零密钥代币市值/供应量、DefiLlama 历史价格图表/% 涨跌与 4 所永续资金费率/OI 预言机',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
