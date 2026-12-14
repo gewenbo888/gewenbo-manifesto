@@ -249,6 +249,8 @@ main { max-width: 1400px; margin: 0 auto; padding: 120px 32px 80px; }
   text-transform: uppercase;
   transition: color 0.2s;
 }
+#atlas-notice { color: var(--ivory-dim); font-size: 14px; }
+#atlas-retry { font: inherit; color: var(--gold); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .sort button:hover { color: var(--ivory); }
 .sort button.active { color: var(--gold); }
 .sort button + button::before {
@@ -513,6 +515,11 @@ footer a:hover { color: var(--gold); }
 
   <div class="chips" id="chips"></div>
 
+  <p id="atlas-notice" role="status" hidden>
+    <span class="cn">访问统计暂不可用，当前显示已登记的项目。</span>
+    <span class="en">Showing registered sites while traffic data is unavailable.</span>
+    <button type="button" id="atlas-retry"><span class="cn">重试</span><span class="en">Retry</span></button>
+  </p>
   <p id="atlas-result-count" role="status" aria-live="polite" aria-atomic="true"></p>
   <div id="content">
     <div class="loading"><span class="cn">正在加载项目…</span><span class="en">Loading the atlas…</span></div>
@@ -533,6 +540,7 @@ footer a:hover { color: var(--gold); }
 // ═══════ subdomain ↔ canonical key map (from analytics-dashboard collect.js) ═══════
 const SUBDOMAIN_BY_KEY = {};
 const PSYVERSE_MAP = {
+  'litho.psyverse.fun': 'litho-psyverse',
   'grand-unification.psyverse.fun': 'grand-unification',
   'protocol.psyverse.fun': 'hypothesis-protocol',
   'minds-eye.psyverse.fun': 'minds-eye',
@@ -825,6 +833,7 @@ const STARTUP_LAB = new Set([
   'intelligence-network', 'synthetic-history',
 ]);
 const CIVTECH = new Set([
+  'litho-psyverse',
   'civtech', 'ai-scientist-lab', 'chip-war-atlas',
   'civilization-tech-tree', 'quantum-computing-visualizer',
   'autonomous-software-civilization', 'future-energy-dashboard',
@@ -852,6 +861,7 @@ function groupOf(key) {
 
 // ═══════ title humanization ═══════
 const TITLE_OVERRIDES = {
+  'litho-psyverse': 'Lithography Workbench · 光刻协作台',
   'anime-ages': 'FrameByAge · 全年龄段动画片指南',
   'fenghun': 'Wind Soul Quiz · 戈苏御 · 风魂人格测试',
   'psyverse-platforms': 'Psyverse Platforms · 100 全通平台大盘与母语分发矩阵',
@@ -1093,7 +1103,7 @@ function render() {
         || p.group.toLowerCase().includes(q);
   });
 
-  if (activeSort === 'views') filtered.sort((a, b) => b.total - a.total);
+  if (activeSort === 'views') filtered.sort((a, b) => (b.total ?? -1) - (a.total ?? -1));
   else if (activeSort === 'alpha') filtered.sort((a, b) => a.title.localeCompare(b.title));
   else if (activeSort === 'trend') filtered.sort((a, b) => trendScore(b) - trendScore(a));
 
@@ -1122,10 +1132,10 @@ function render() {
         </div>
         <div class="card-title">${p.title}</div>
         <div class="card-group">${p.group}</div>
-        <div class="card-stats">
+        ${p.total == null ? '' : `<div class="card-stats">
           <div class="card-views"><b>${p.total.toLocaleString()}</b> views<span class="today">today · ${p.today}</span></div>
           ${sparkline(p.last7)}
-        </div>
+        </div>`}
       </div>
     </a>`;
   }).join('');
@@ -1156,31 +1166,46 @@ function renderChips() {
 }
 
 async function load() {
+  const retry = document.getElementById('atlas-retry');
+  retry.disabled = true;
+  let rows;
   try {
     const res = await fetch('https://dashboard.psyverse.fun/api/stats', { cache: 'no-store' });
-    if (!res.ok) throw new Error(`stats ${res.status}`);
-    const data = await res.json();
-    projects = (data.projects || []).map(p => ({
-      ...p,
-      title: titleOf(p.project),
-      group: groupOf(p.project),
-      subdomain: SUBDOMAIN_BY_KEY[p.project] || null,
-    }));
-
-    const totalViews = projects.reduce((s, p) => s + p.total, 0);
-    const todayViews = projects.reduce((s, p) => s + p.today, 0);
-    document.getElementById('stat-projects').textContent = projects.length;
-    document.getElementById('stat-views').textContent = totalViews.toLocaleString();
-    document.getElementById('stat-today').textContent = todayViews.toLocaleString();
-
-    renderChips();
-    render();
-  } catch (err) {
-    document.getElementById('content').innerHTML =
-      `<div class="empty"><p><span class="cn">暂时无法加载项目数据。</span><span class="en">Project data is temporarily unavailable.</span></p><button type="button" id="atlas-retry"><span class="cn">重新加载</span><span class="en">Try again</span></button></div>`;
-    document.getElementById('atlas-retry').addEventListener('click', () => { document.getElementById('content').innerHTML = '<div class="loading"><span class="cn">正在加载…</span><span class="en">Loading…</span></div>'; load(); });
+    if (res.ok) rows = (await res.json()).projects;
+  } catch {
+    // The public directory stays searchable even when analytics is offline.
   }
+  const live = Array.isArray(rows) && rows.length > 0;
+  if (!live) {
+    rows = Object.keys(SUBDOMAIN_BY_KEY).map(project => ({ project }));
+  } else if (!rows.some(p => p.project === 'litho-psyverse')) {
+    // Keep the new site listed until the first pageview is recorded.
+    rows.push({ project: 'litho-psyverse' });
+  }
+  projects = rows.map(p => ({
+    ...p,
+    title: titleOf(p.project),
+    group: groupOf(p.project),
+    subdomain: SUBDOMAIN_BY_KEY[p.project] || null,
+  }));
+  document.getElementById('atlas-notice').hidden = live;
+  document.getElementById('stat-projects').textContent = projects.length;
+  for (const [id, field] of [['stat-views', 'total'], ['stat-today', 'today']]) {
+    document.getElementById(id).textContent = live
+      ? projects.reduce((sum, p) => sum + (p[field] ?? 0), 0).toLocaleString() : '—';
+  }
+  document.querySelector('.sort').style.display = live ? '' : 'none';
+  if (!live) activeSort = 'alpha';
+  document.querySelectorAll('.sort button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.sort === activeSort);
+    btn.setAttribute('aria-pressed', String(btn.dataset.sort === activeSort));
+  });
+  if (!projects.some(p => p.group === activeGroup)) activeGroup = 'All';
+  retry.disabled = false;
+  renderChips();
+  render();
 }
+document.getElementById('atlas-retry').addEventListener('click', load);
 
 document.getElementById('q').addEventListener('input', e => {
   query = e.target.value.trim();
