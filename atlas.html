@@ -540,6 +540,7 @@ footer a:hover { color: var(--gold); }
 // ═══════ subdomain ↔ canonical key map (from analytics-dashboard collect.js) ═══════
 const SUBDOMAIN_BY_KEY = {};
 const PSYVERSE_MAP = {
+  'ai-for-money.psyverse.fun': 'ai-for-money',
   'litho.psyverse.fun': 'litho-psyverse',
   'grand-unification.psyverse.fun': 'grand-unification',
   'protocol.psyverse.fun': 'hypothesis-protocol',
@@ -873,6 +874,7 @@ function groupOf(key) {
 
 // ═══════ title humanization ═══════
 const TITLE_OVERRIDES = {
+  'ai-for-money': 'AI for Money',
   'litho-psyverse': 'Lithography Workbench · 光刻协作台',
   'anime-ages': 'FrameByAge · 全年龄段动画片指南',
   'fenghun': 'Wind Soul Quiz · 戈苏御 · 风魂人格测试',
@@ -1157,7 +1159,7 @@ function render() {
         <div class="card-title">${p.title}</div>
         <div class="card-group">${p.group}</div>
         ${p.total == null ? '' : `<div class="card-stats">
-          <div class="card-views"><b>${p.total.toLocaleString()}</b> views<span class="today">today · ${p.today}</span></div>
+          <div class="card-views"><b>${p.total.toLocaleString()}</b> views${p.today == null ? '' : `<span class="today">today · ${p.today}</span>`}</div>
           ${sparkline(p.last7)}
         </div>`}
       </div>
@@ -1189,47 +1191,87 @@ function renderChips() {
   });
 }
 
-async function load() {
-  const retry = document.getElementById('atlas-retry');
-  retry.disabled = true;
-  let rows;
+const cacheKey = 'psyverse.atlas.v1';
+const notice = document.getElementById('atlas-notice');
+const retry = document.getElementById('atlas-retry');
+const unavailable = [...notice.children].slice(0, 2).map(span => span.textContent);
+
+function readSnapshot() {
   try {
-    const res = await fetch('https://dashboard.psyverse.fun/api/stats', { cache: 'no-store' });
-    if (res.ok) rows = (await res.json()).projects;
+    const saved = JSON.parse(localStorage.getItem(cacheKey));
+    if (saved?.projects?.length && Date.now() - saved.time < 7 * 86400000) return saved;
   } catch {
-    // The public directory stays searchable even when analytics is offline.
+    // Storage can be disabled in private browsing.
   }
-  const live = Array.isArray(rows) && rows.length > 0;
-  if (!live) {
-    rows = Object.keys(SUBDOMAIN_BY_KEY).map(project => ({ project }));
-  } else if (!rows.some(p => p.project === 'litho-psyverse')) {
-    // Keep the new site listed until the first pageview is recorded.
-    rows.push({ project: 'litho-psyverse' });
+  return null;
+}
+
+function showProjects(snapshot, state) {
+  const live = Boolean(snapshot);
+  const sameDay = live && new Date(snapshot.time).toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10);
+  const rows = live ? [...snapshot.projects] : Object.keys(SUBDOMAIN_BY_KEY).map(project => ({ project }));
+  for (const project of ['litho-psyverse', 'ai-for-money']) {
+    if (!rows.some(row => row.project === project)) rows.push({ project });
   }
+  notice.hidden = state === 'ready';
+  let labels = unavailable;
+  if (state === 'loading') labels = ['正在更新访问统计…', 'Updating traffic data…'];
+  if (state === 'offline' && live) {
+    const time = new Date(snapshot.time).toLocaleString();
+    labels = [`统计暂不可用，显示上次数据（${time}）。`, `Showing saved traffic data from ${time}.`];
+  }
+  labels.forEach((text, i) => { notice.children[i].textContent = text; });
+  retry.hidden = state === 'loading';
   projects = rows.map(p => ({
     ...p,
+    today: sameDay ? p.today : null,
     title: titleOf(p.project),
     group: groupOf(p.project),
     subdomain: SUBDOMAIN_BY_KEY[p.project] || null,
   }));
-  document.getElementById('atlas-notice').hidden = live;
+
   document.getElementById('stat-projects').textContent = projects.length;
   for (const [id, field] of [['stat-views', 'total'], ['stat-today', 'today']]) {
-    document.getElementById(id).textContent = live
+    document.getElementById(id).textContent = live && (field !== 'today' || sameDay)
       ? projects.reduce((sum, p) => sum + (p[field] ?? 0), 0).toLocaleString() : '—';
   }
   document.querySelector('.sort').style.display = live ? '' : 'none';
-  if (!live) activeSort = 'alpha';
+  if (!live && state === 'offline') activeSort = 'alpha';
   document.querySelectorAll('.sort button').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.sort === activeSort);
     btn.setAttribute('aria-pressed', String(btn.dataset.sort === activeSort));
   });
   if (!projects.some(p => p.group === activeGroup)) activeGroup = 'All';
-  retry.disabled = false;
   renderChips();
   render();
 }
-document.getElementById('atlas-retry').addEventListener('click', load);
+async function load(force = false) {
+  const saved = readSnapshot();
+  if (!force && saved && Date.now() - saved.time < 300000 &&
+      new Date(saved.time).toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10)) {
+    showProjects(saved, 'ready');
+    return;
+  }
+  showProjects(saved, 'loading');
+  retry.disabled = true;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch('https://dashboard.psyverse.fun/api/stats', { signal: controller.signal });
+    if (!response.ok) throw new Error('Statistics unavailable');
+    const data = await response.json();
+    if (!Array.isArray(data.projects) || !data.projects.length) throw new Error('Empty overview');
+    const snapshot = { projects: data.projects, time: Date.parse(data.asOf) || Date.now() };
+    try { localStorage.setItem(cacheKey, JSON.stringify(snapshot)); } catch { /* Optional cache. */ }
+    showProjects(snapshot, 'ready');
+  } catch {
+    showProjects(saved, 'offline');
+  } finally {
+    clearTimeout(timeout);
+    retry.disabled = false;
+  }
+}
+retry.addEventListener('click', () => load(true));
 
 document.getElementById('q').addEventListener('input', e => {
   query = e.target.value.trim();
