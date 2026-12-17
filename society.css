@@ -81,3 +81,57 @@ html[data-lang="en"] .brand-belief .en { font-size:32px; }
  .brand-use { margin-top:20px; }
  html[data-lang="en"] .brand-belief .en { font-size:26px; }
 }
+
+/* Reading guide and the two projects introduced in the mission. */
+.chapter-guide {
+  margin: 0 auto;
+  max-width: 1440px;
+  padding-inline: var(--page-gutter);
+  scroll-margin-top: var(--header-height);
+}
+.chapter-guide summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  border-block: 1px solid var(--line);
+  cursor: pointer;
+  color: var(--gold);
+  font: 500 16px/1.5 var(--reading);
+}
+.chapter-guide summary::-webkit-details-marker { display: none; }
+.chapter-guide summary::after { content: '+'; margin-left: auto; font: 24px var(--serif); }
+.chapter-guide[open] summary::after { content: '−'; }
+.chapter-guide nav, .mission-projects {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 32px;
+}
+.chapter-guide h2 { margin: 0 0 12px; font: 500 19px/1.5 var(--cjk); color: var(--ivory); }
+.chapter-guide h2 .en { display: block; font: italic 19px/1.5 var(--serif); }
+.chapter-guide a, .mission-projects a, footer.edition a {
+  color: var(--ivory-dim);
+  text-decoration: none;
+  font: 15px/1.6 var(--reading);
+  letter-spacing: normal;
+}
+.chapter-guide a { display: flex; align-items: center; min-height: 44px; gap: 10px; }
+.chapter-guide .n { font: 12px var(--mono); color: var(--gold); }
+.chapter-guide a:hover, footer.edition a:hover { color: var(--gold); text-decoration: underline; }
+.mission-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 920px; }
+.mission-projects a { display: grid; align-content: start; gap: 5px; padding: 18px 0; border-top: 1px solid var(--line); }
+.mission-projects strong { color: var(--gold); font: 500 19px/1.5 var(--reading); }
+.mission-projects a:hover strong { text-decoration: underline; text-underline-offset: 5px; }
+footer.edition nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+footer.edition a { margin: 0; padding: 10px 0; font-size: 14px; }
+@media (max-width: 960px) {
+  .chapter-guide nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .chapter-guide { padding-inline: 24px; }
+  .chapter-guide nav, .mission-projects { grid-template-columns: 1fr; gap: 0; margin-top: 20px; }
+  .chapter-guide h2 { margin: 16px 0 6px; }
+  .chapter-guide nav > div { padding-bottom: 12px; border-bottom: 1px solid var(--line-soft); }
+  .chapter-guide a { display: inline-flex; margin-right: 16px; }
+}

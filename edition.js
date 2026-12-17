@@ -5,6 +5,23 @@
   const nav = document.querySelector('.top-nav');
   const rail = document.querySelector('.chapter-rail');
   const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
+  const guide = document.getElementById('contents');
+  const groups = guide.querySelectorAll('nav > div');
+  const groupEnds = [3, 7, 11, 16];
+  navLinks.forEach((link, index) => {
+    const entry = link.cloneNode(true);
+    if (index === 0) entry.href = '#mission-opening';
+    if (entry.hash === '#agi') {
+      entry.querySelector('.cn').textContent = '通往 AGI 之路';
+      entry.querySelector('.en').textContent = 'Paths to AGI';
+    }
+    groups[groupEnds.findIndex(end => index < end)].append(entry);
+  });
+  guide.addEventListener('toggle', measure);
+  document.querySelector('footer a[href="#contents"]').addEventListener('click', () => {
+    guide.open = true;
+  });
+  if (location.hash === '#contents') guide.open = true;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const behavior = () => reduce.matches ? 'instant' : 'smooth';
   const bar = document.createElement('div');

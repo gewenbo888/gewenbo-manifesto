@@ -2649,7 +2649,6 @@ section:nth-of-type(17) { --atmo: rgba(143, 111, 43,0.06); } /* Coda       · go
     <a href="#beliefs"><span class="n">15</span><span class="l cn">信仰</span><span class="l en">Belief</span></a>
     <a href="#sixteen"><span class="n">16</span><span class="l cn">愿景</span><span class="l en">Visions</span></a>
     <a href="/atlas"><span class="n">∴</span><span class="l cn">图谱</span><span class="l en">Atlas</span></a>
-    <a href="/pay"><span class="n">◈</span><span class="l cn">自贩机</span><span class="l en">Vending</span></a>
   </nav><button class="nav-shift" type="button" data-shift="1" aria-label="向后查看章节 / Later chapters">›</button></div>
   <div class="book-wordmark"><span class="cn">源代码</span><span aria-hidden="true">/</span><em class="en">Source Code</em></div>
   <div class="header-actions"><div class="lang-switch" role="group" aria-label="语言 / Language"><button type="button" data-setlang="both">双语</button><button type="button" data-setlang="zh">中</button><button type="button" data-setlang="en">EN</button></div><a class="header-read" href="/mission"><span class="cn">阅读第一章</span><span class="en">Read chapter 01</span><span aria-hidden="true">↗</span></a></div>
@@ -2667,6 +2666,15 @@ section:nth-of-type(17) { --atmo: rgba(143, 111, 43,0.06); } /* Coda       · go
 
   <div class="hero-colophon"><span>16 CHAPTERS · ONE CONNECTED WORLD</span><i></i><span aria-hidden="true">⊙</span></div>
 </section>
+<details class="chapter-guide edition" id="contents">
+  <summary><span class="cn">十六章目录</span><span class="en">Contents</span></summary>
+  <nav aria-label="分篇阅读 / Reading guide">
+    <div><h2><span class="cn">我们是谁</span><span class="en">Who we are</span></h2></div>
+    <div><h2><span class="cn">我们如何认识世界</span><span class="en">How we understand the world</span></h2></div>
+    <div><h2><span class="cn">我们如何改造世界</span><span class="en">How we shape the world</span></h2></div>
+    <div><h2><span class="cn">我们走向何方</span><span class="en">Where we’re headed</span></h2></div>
+  </nav>
+</details>
 <div class="mission-opening" id="mission-opening" role="region" aria-labelledby="mission-opening-title">
   <div class="mission-heading">
     <div>
@@ -2675,9 +2683,17 @@ section:nth-of-type(17) { --atmo: rgba(143, 111, 43,0.06); } /* Coda       · go
     </div>
   </div>
   <p class="mission-statement"><span class="cn">用科学、技术和工程，解决真实的问题，<br>满足人们的需求，创造新的可能和趋势。</span><span class="en">Use science, technology, and engineering to solve real problems, meet people's needs, and create new possibilities and trends.</span></p>
-  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center;">
-    <a class="world-link" style="margin-top:0;" href="https://ai-for-money.psyverse.fun/" target="_blank" rel="noopener">AI for Money <span aria-hidden="true">→</span></a>
-    <a class="world-link" style="margin-top:0;" href="https://bluefruit.psyverse.fun/" target="_blank" rel="noopener"><span class="cn">🎬 蓝果短剧</span><span class="en">BlueFruit AI Drama</span> <span aria-hidden="true">→</span></a>
+  <div class="mission-projects edition">
+    <a href="https://ai-for-money.psyverse.fun/" target="_blank" rel="noopener">
+      <strong>AI for Money <span aria-hidden="true">→</span></strong>
+      <span class="cn">让每个人都能借助 AI 创造经济价值。</span>
+      <span class="en">Help everyone create economic value with AI.</span>
+    </a>
+    <a href="https://bluefruit.psyverse.fun/" target="_blank" rel="noopener">
+      <strong><span class="cn">蓝果短剧</span> <span class="en">BlueFruit AI Drama</span> <span aria-hidden="true">→</span></strong>
+      <span class="cn">让每个人都能借助 AI 创造想象中的世界。</span>
+      <span class="en">Help everyone bring imagined worlds to life with AI.</span>
+    </a>
   </div>
 </div>
 
@@ -4576,6 +4592,7 @@ section:nth-of-type(17) { --atmo: rgba(143, 111, 43,0.06); } /* Coda       · go
 
 <!-- ═══════ LIVE PULSE ═══════ -->
 <style>
+  .pulse[hidden] { display: none; }
   .pulse {
     max-width: 1400px;
     margin: 0 auto;
@@ -4633,112 +4650,44 @@ section:nth-of-type(17) { --atmo: rgba(143, 111, 43,0.06); } /* Coda       · go
     .pulse .stat b { font-size: 18px; }
   }
 </style>
-<aside class="pulse" id="pulse">
-  <span class="stat"><span class="dot"></span><b id="pulse-sites">—</b>sites shipped</span>
-  <span class="stat"><b id="pulse-views">—</b>pageviews</span>
-  <span class="stat"><b id="pulse-today">—</b>today</span>
-  <a class="enter" href="/atlas">Enter the Atlas →</a>
+<aside class="pulse edition" id="pulse" hidden>
+  <span class="stat"><span class="dot"></span><b id="pulse-sites"></b><span class="cn">已发布项目</span><span class="en">Sites shipped</span></span>
+  <span class="stat"><b id="pulse-views"></b><span class="cn">累计访问</span><span class="en">Pageviews</span></span>
+  <span class="stat"><b id="pulse-today"></b><span class="cn">今日访问</span><span class="en">Today</span></span>
+  <a class="enter" href="/atlas"><span class="cn">项目图谱</span><span class="en">Atlas</span> →</a>
 </aside>
 <script>
 (async () => {
   try {
-    const r = await fetch('https://dashboard.psyverse.fun/api/stats');
-    if (!r.ok) return;
-    const d = await r.json();
-    const total = (d.projects || []).reduce((s, p) => s + (p.total || 0), 0);
-    const today = (d.projects || []).reduce((s, p) => s + (p.today || 0), 0);
-    document.getElementById('pulse-sites').textContent = d.totalProjects || (d.projects || []).length;
-    document.getElementById('pulse-views').textContent = total.toLocaleString();
-    document.getElementById('pulse-today').textContent = today.toLocaleString();
-  } catch (e) {
-    document.getElementById('pulse').style.display = 'none';
+    const response = await fetch('https://dashboard.psyverse.fun/api/stats');
+    if (!response.ok) return;
+    const { projects } = await response.json();
+    if (!Array.isArray(projects) || !projects.length ||
+        !projects.every(p => Number.isFinite(p.total) && Number.isFinite(p.today))) return;
+    document.getElementById('pulse-sites').textContent = projects.length;
+    for (const [id, field] of [['pulse-views', 'total'], ['pulse-today', 'today']]) {
+      document.getElementById(id).textContent = projects.reduce((sum, p) => sum + p[field], 0).toLocaleString();
+    }
+    document.getElementById('pulse').hidden = false;
+  } catch {
+    // Leave the optional traffic summary hidden when offline.
   }
 })();
 </script>
 
-<!-- ═══════ FOOTER ═══════ -->
 </main>
-<footer>
-  <div>© 2026 · 繁星永恒会 · psyverse.fun</div>
-  <div style="display:flex;flex-wrap:wrap;row-gap:10px;justify-content:flex-end;">
+<footer class="edition">
+  <div>© 2026 · <span class="cn">繁星永恒会</span> <span class="en">Psyverse</span></div>
+  <nav aria-label="页脚导航 / Footer">
+    <a href="#contents"><span class="cn">十六章目录</span><span class="en">Contents</span></a>
+    <a href="https://ai-for-money.psyverse.fun/" target="_blank" rel="noopener">AI for Money</a>
+    <a href="https://bluefruit.psyverse.fun/" target="_blank" rel="noopener"><span class="cn">蓝果短剧</span><span class="en">BlueFruit</span></a>
+    <a href="/atlas"><span class="cn">项目图谱</span><span class="en">Atlas</span></a>
+    <a href="/worlds"><span class="cn">世界</span><span class="en">Worlds</span></a>
     <a href="#logo-resources"><span class="cn">标志与资源</span><span class="en">Logo & resources</span></a>
-    <a href="/domains"><span class="cn">六域</span><span class="en">Domains</span></a>
-    <a href="/worlds">Worlds</a>
-    <a href="/atlas">Atlas</a>
-    <a href="/pay"><span class="cn">现实主权</span><span class="en">Vending</span></a>
     <a href="/payment"><span class="cn">官方收款</span><span class="en">Payment</span></a>
-    <a href="https://bluefruit.psyverse.fun" target="_blank" rel="noopener"><span class="cn">蓝果短剧</span><span class="en">BlueFruit</span></a>
-    <a href="https://ai-for-money.psyverse.fun" target="_blank" rel="noopener">AI for Money</a>
-    <a href="https://sovereign-ai.psyverse.fun" target="_blank" rel="noopener">Sovereign AI Hub</a>
-    <a href="https://shipguard.psyverse.fun" target="_blank" rel="noopener">ShipGuard x402</a>
-    <a href="https://geopulse.psyverse.fun" target="_blank" rel="noopener">GeoPulse x402</a>
-    <a href="https://policypulse.psyverse.fun" target="_blank" rel="noopener">PolicyPulse x402</a>
-    <a href="https://skillguard.psyverse.fun" target="_blank" rel="noopener">SkillGuard x402</a>
-    <a href="https://namescope.psyverse.fun" target="_blank" rel="noopener">NameScope x402</a>
-    <a href="https://depguard.psyverse.fun" target="_blank" rel="noopener">DepGuard x402</a>
-    <a href="https://clauseradar.psyverse.fun" target="_blank" rel="noopener">ClauseRadar x402</a>
-    <a href="https://yieldpulse.psyverse.fun" target="_blank" rel="noopener">YieldPulse x402</a>
-    <a href="https://saasstack.psyverse.fun" target="_blank" rel="noopener">SaaSStack Radar</a>
-    <a href="https://mailpulse.psyverse.fun" target="_blank" rel="noopener">MailPulse x402</a>
-    <a href="https://launchatlas.psyverse.fun" target="_blank" rel="noopener">LaunchAtlas x402</a>
-    <a href="https://invoicemint.psyverse.fun" target="_blank" rel="noopener">InvoiceMint x402</a>
-    <a href="https://pricecraft.psyverse.fun" target="_blank" rel="noopener">PriceCraft x402</a>
-    <a href="https://filingpulse.psyverse.fun" target="_blank" rel="noopener">FilingPulse x402</a>
-    <a href="https://chargeback.psyverse.fun" target="_blank" rel="noopener">ChargebackShield x402</a>
-    <a href="https://taxnexus.psyverse.fun" target="_blank" rel="noopener">TaxNexus x402</a>
-    <a href="https://leadpulse.psyverse.fun" target="_blank" rel="noopener">LeadPulse x402</a>
-    <a href="https://rivalwatch.psyverse.fun" target="_blank" rel="noopener">RivalWatch x402</a>
-    <a href="https://tokenrisk.psyverse.fun" target="_blank" rel="noopener">TokenRisk x402</a>
-    <a href="https://oddspulse.psyverse.fun" target="_blank" rel="noopener">OddsPulse x402</a>
-    <a href="https://nichepulse.psyverse.fun" target="_blank" rel="noopener">NichePulse x402</a>
-    <a href="https://offerpulse.psyverse.fun" target="_blank" rel="noopener">OfferPulse x402</a>
-    <a href="https://asc.psyverse.fun" target="_blank" rel="noopener">StoreKit &amp; ASC x402</a>
-    <a href="https://error.psyverse.fun" target="_blank" rel="noopener">ErrorPulse x402</a>
-    <a href="https://triage.psyverse.fun" target="_blank" rel="noopener">TriagePulse x402</a>
-    <a href="https://router.psyverse.fun" target="_blank" rel="noopener">RouterPulse x402</a>
-    <a href="https://promptgate.psyverse.fun" target="_blank" rel="noopener">PromptGate x402</a>
-    <a href="https://market.psyverse.fun" target="_blank" rel="noopener">MarketPulse x402</a>
-    <a href="https://steam.psyverse.fun" target="_blank" rel="noopener">SteamPulse x402</a>
-    <a href="https://receipt.psyverse.fun" target="_blank" rel="noopener">ReceiptProof x402</a>
-    <a href="https://consent.psyverse.fun" target="_blank" rel="noopener">ConsentPulse x402</a>
-    <a href="https://arxiv.psyverse.fun" target="_blank" rel="noopener">ArxivPulse x402</a>
-    <a href="https://diet.psyverse.fun" target="_blank" rel="noopener">ContextDiet x402</a>
-    <a href="https://canary.psyverse.fun" target="_blank" rel="noopener">CanaryHook x402</a>
-    <a href="https://gaspulse.psyverse.fun" target="_blank" rel="noopener">GasPulse x402</a>
-    <a href="https://solpulse.psyverse.fun" target="_blank" rel="noopener">SolPulse x402</a>
-    <a href="https://entity.psyverse.fun" target="_blank" rel="noopener">EntityPulse x402</a>
-    <a href="https://ippulse.psyverse.fun" target="_blank" rel="noopener">IpPulse x402</a>
-    <a href="https://places.psyverse.fun" target="_blank" rel="noopener">PlacePulse x402</a>
-    <a href="https://coinchart.psyverse.fun" target="_blank" rel="noopener">CoinChart x402</a>
-    <a href="https://swappulse.psyverse.fun" target="_blank" rel="noopener">SwapPulse x402</a>
-    <a href="https://quantpulse.psyverse.fun" target="_blank" rel="noopener">QuantPulse x402</a>
-    <a href="https://bridgepulse.psyverse.fun" target="_blank" rel="noopener">BridgePulse x402</a>
-    <a href="https://sanctionpulse.psyverse.fun" target="_blank" rel="noopener">SanctionPulse x402</a>
-    <a href="https://modelpulse.psyverse.fun" target="_blank" rel="noopener">ModelPulse x402</a>
-    <a href="https://solswap.psyverse.fun" target="_blank" rel="noopener">SolSwap x402</a>
-    <a href="https://a2apulse.psyverse.fun" target="_blank" rel="noopener">A2APulse x402</a>
-    <a href="https://appstore.psyverse.fun" target="_blank" rel="noopener">AppStorePulse x402</a>
-    <a href="https://tonpulse.psyverse.fun" target="_blank" rel="noopener">TonPulse x402</a>
-    <a href="https://searchpulse.psyverse.fun" target="_blank" rel="noopener">SearchPulse x402</a>
-    <a href="https://whalepulse.psyverse.fun" target="_blank" rel="noopener">WhalePulse x402</a>
-    <a href="https://fundpulse.psyverse.fun" target="_blank" rel="noopener">FundPulse x402</a>
-    <a href="https://hazard.psyverse.fun" target="_blank" rel="noopener">HazardPulse x402</a>
-    <a href="https://weather.psyverse.fun" target="_blank" rel="noopener">WeatherPulse x402</a>
-    <a href="https://calendar.psyverse.fun" target="_blank" rel="noopener">CalendarPulse x402</a>
-    <a href="https://fx.psyverse.fun" target="_blank" rel="noopener">FxPulse x402</a>
-    <a href="https://aha.psyverse.fun" target="_blank" rel="noopener">Aha</a>
-    <a href="https://architect.psyverse.fun" target="_blank" rel="noopener">Architect</a>
-    <a href="https://chainmind.psyverse.fun" target="_blank" rel="noopener">ChainMind</a>
-    <a href="https://convergence.psyverse.fun" target="_blank" rel="noopener">Convergence</a>
-    <a href="https://ideaspace.psyverse.fun" target="_blank" rel="noopener">IdeaSpace</a>
-    <a href="https://ledger.psyverse.fun" target="_blank" rel="noopener">Ledger</a>
-    <a href="https://psyverse-os.psyverse.fun" target="_blank" rel="noopener">Psyverse OS</a>
-    <a href="https://platforms.psyverse.fun" target="_blank" rel="noopener">Platforms</a>
-    <a href="https://hub.psyverse.fun" target="_blank" rel="noopener">Hub</a>
-    <a href="https://links.psyverse.fun" target="_blank" rel="noopener">Links</a>
-    <a href="https://blog.psyverse.fun" target="_blank" rel="noopener">Blog</a>
     <a href="https://github.com/gewenbo888/gewenbo-manifesto" target="_blank" rel="noopener">GitHub</a>
-  </div>
+  </nav>
 </footer>
 
 
