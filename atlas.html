@@ -820,6 +820,7 @@ const PSYVERSE_MAP = {
   'searchpulse.psyverse.fun': 'searchpulse-x402',
   'whalepulse.psyverse.fun': 'whalepulse-x402',
   'fundpulse.psyverse.fun': 'fundpulse-x402',
+  'hazard.psyverse.fun': 'hazardpulse-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -1070,6 +1071,7 @@ const TITLE_OVERRIDES = {
   'searchpulse-x402': 'SearchPulse x402 · 零密钥零膨胀 AI Web 搜索、多源科技资讯脉冲与 StackOverflow/GitHub 开发问答 ($0.002–$0.003 Base USDC)',
   'whalepulse-x402': 'WhalePulse x402 · 零密钥 Polymarket Data API v2 聪明钱 PnL 榜、巨鲸持仓/胜率/HHI 体检与跟单共识雷达 ($0.01–$0.02 Base USDC)',
   'fundpulse-x402': 'FundPulse x402 · 零密钥 SEC EDGAR 13F-HR 顶级机构鲸鱼持仓汇总、QoQ 增减仓差分与多基金抱团共识 ($0.01–$0.02 Base USDC)',
+  'hazardpulse-x402': 'HazardPulse x402 · 零密钥 USGS 地震目录、NASA EONET 自然灾害、NOAA 极端天气预警与 0-100 供应链半径风险评分 ($0.002–$0.003 Base USDC)',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
