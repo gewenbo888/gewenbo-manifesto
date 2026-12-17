@@ -504,7 +504,7 @@ footer a:hover { color: var(--gold); }
   <div class="controls">
     <div class="search">
       <label class="atlas-search-label" for="q"><span class="cn">搜索项目</span><span class="en">Search projects</span></label>
-      <input id="q" type="search" placeholder="Search by name or subdomain…" autocomplete="off" />
+      <input id="q" type="search" placeholder="Search names, keywords or domains…" autocomplete="off" />
     </div>
     <div class="sort">
       <span>Sort</span>
@@ -837,45 +837,137 @@ for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   }
 }
 
-// ═══════ explicit groups (from collect.js ecosystem comments) ═══════
-const CIVLAB = new Set([
-  'civlab', 'civilization-tree', 'how-the-world-works', 'humanity-problem-database',
-  'future-simulator', 'ai-society-sandbox', 'global-materials-graph',
-  'civlab-ai-replacement-map', 'failure-museum', 'knowledge-compression-engine',
-  'human-memory-project',
-]);
-const STARTUP_LAB = new Set([
-  'reality-engine', 'invisible-systems', 'digital-species', 'memory-atlas',
-  'collapse-watch', 'ai-universe', 'human-os', 'future-economy',
-  'intelligence-network', 'synthetic-history',
-]);
-const CIVTECH = new Set([
-  'litho-psyverse',
-  'civtech', 'ai-scientist-lab', 'chip-war-atlas',
-  'civilization-tech-tree', 'quantum-computing-visualizer',
-  'autonomous-software-civilization', 'future-energy-dashboard',
-  'robot-civilization-observatory', 'brain-computer-interface-world',
-  'reality-simulation-engine', 'chrono-void',
-]);
 const featured = ['ai-for-money', 'bluefruit'];
-const CORE = new Set([
-  ...featured,
-  'gewenbo-manifesto', 'gewenbo-hub', 'gewenbo-blog', 'gewenbo-store',
-  'gewenbo-links', 'psy-protocol-site', 'psy-spec', 'psy-protocol-spec',
-  'psy-killer-apps', 'psy-civilization', 'psyverse-os',
-]);
+const GROUP_LABELS = {
+  All: '全部',
+  'Core': '核心项目',
+  'AI & Agents': 'AI 与智能体',
+  'Business & Economy': '商业与经济',
+  'Science & Technology': '科学与技术',
+  'Civilization & Philosophy': '文明与哲学',
+  'Arts & Media': '艺术与内容',
+  'Developer Tools': '开发者工具',
+  'Data & Research': '数据与研究',
+  'Experiments': '实验项目',
+};
 
-function groupOf(key) {
-  if (CORE.has(key)) return 'Core';
-  if (CIVLAB.has(key)) return 'CivLab';
-  if (STARTUP_LAB.has(key)) return 'Startup Lab';
-  if (CIVTECH.has(key)) return 'CivTech';
-  if (key.endsWith('-os') || key === 'reality-kernel') return 'OS Series';
-  if (key.includes('atlas') || key.endsWith('-map')) return 'Atlases';
-  if (key.includes('rank') || key.includes('comparison') || key === 'ai-arena') return 'Rankings';
-  if (key.includes('civ') || key.includes('civilization') || key.includes('sinosphere') || key.includes('migration') || key.includes('frontier') || key.includes('empire') || key.includes('neolithic')) return 'Civilization';
-  if (key.includes('engine') || key.includes('lab') || key.includes('foundry')) return 'Engines';
-  return 'Other';
+// Each registered project has one primary category. Extra topics remain searchable.
+const categoryProjects = {
+  'Core': [
+    'ai-for-money', 'bluefruit', 'gewenbo-manifesto', 'gewenbo-hub',
+    'gewenbo-links', 'gewenbo-blog', 'psyverse-os', 'psy-protocol-site',
+    'psy-killer-apps', 'psy-civilization',
+  ],
+  'AI & Agents': [
+    'three-roads-agi', 'ai-tools-guide-henna', 'ai-insights-beta', 'chinese-ai-researchers',
+    'agi-research-seven', 'evolution-ai-six', 'autoresearch-showcase', 'prompt-vault-two-sooty',
+    'llm-wiki-snowy', 'llm-models', 'ai-apps-rank', 'agents-rank',
+    'ai-arena', 'aha-psyverse', 'chainmind-psyverse', 'architect-psyverse',
+    'langbrain', 'ai-replacement-map', 'ai-society-sandbox', 'civlab-ai-replacement-map',
+    'knowledge-compression-engine', 'ai-universe', 'ai-genesis', 'intelligence-network',
+    'ai-scientist-lab', 'autonomous-software-civilization', 'routerpulse-x402', 'promptgate-x402',
+    'modelpulse-x402', 'a2apulse-x402', 'agentread-x402', 'contextdiet-x402',
+  ],
+  'Business & Economy': [
+    'gewenbo-store', 'psyverse-platforms', 'crypto-kol', 'chinese-crypto-kols',
+    'saas-rank', 'intelligence-market', 'influence-os', 'future-economy',
+    'positioning-theory', 'tokenmargin-radar', 'payrail-radar', 'saasstack-radar',
+    'yieldpulse-x402', 'invoicemint-x402', 'pricecraft-x402', 'filingpulse-x402',
+    'chargeback-shield-x402', 'taxnexus-x402', 'leadpulse-x402', 'rivalwatch-x402',
+    'tokenrisk-x402', 'nichepulse-x402', 'offerpulse-x402', 'perppulse-x402',
+    'marketpulse-x402', 'bountypulse-x402', 'receiptproof-x402', 'coinchart-x402',
+    'swappulse-x402', 'quantpulse-x402', 'solswap-x402', 'fundpulse-x402',
+    'fxpulse-x402',
+  ],
+  'Science & Technology': [
+    'litho-psyverse', 'grand-unification', 'critical-path-of-reality', 'dimension',
+    'quantum-reality', 'tao-science', 'emerging-tech-nine', 'tech-levels',
+    'brain-atlas-ten', 'quantum-crypto-three', 'privacy-zk-landscape', 'humanoid-robots-ranking',
+    'autonomous-driving-ranking', 'curvature-engine', 'entropy', 'simulation-universe',
+    'chaos-os', 'states-of-reality', 'techne', 'sentience',
+    'evolution-of-eyes', 'reality-kernel', 'sensory-os', 'global-materials-graph',
+    'digital-species', 'civtech', 'chip-war-atlas', 'civilization-tech-tree',
+    'quantum-computing-visualizer', 'future-energy-dashboard', 'robot-civilization-observatory', 'brain-computer-interface-world',
+    'reality-simulation-engine',
+  ],
+  'Civilization & Philosophy': [
+    'minds-eye', 'spiritual-universe', 'kangxi-red-letter', 'idea-evolution',
+    'civilizations-compared', 'three-regions', 'impossible-triangle-lemon', 'libertarian',
+    'mindseye', 'the-seeker', 'thinking-styles-atlas', 'atlas-of-mind',
+    'miletus-engine', 'ethics-engine', 'humanity-os', 'truth-engine',
+    'meaning-engine', 'knowledge-os', 'ge-clan-atlas', 'jin-atlas',
+    'surname-atlas', 'grassland-atlas', 'organization-atlas', 'chain-essence',
+    'agency-genesis', 'civilization-waves', 'southward-migration', 'steppe-empire',
+    'human-future-atlas', 'human-factory', 'climate-civilization', 'frontier-garrisons',
+    'oceanic-civilization', 'the-human-library', 'yellow-river-frontier', 'zk-civilization',
+    'survival-intelligence', 'cryptocivilization', 'neolithic-world', 'elements-of-civilization',
+    'pacific-rim-ports', 'huangqihai-civilization', 'china-regional-systems', 'dongbei-renaissance',
+    'mountain-merchants', 'cognitive-civilization', 'sinosphere', 'clan-civilization',
+    'civilization-os', 'civilization-os-infinity', 'material-civilization', 'civos',
+    'civos-civilization-os', 'civos-idea-evolution', 'civos-material-civilization', 'civos-clan-civilization',
+    'civlab', 'civilization-tree', 'how-the-world-works', 'humanity-problem-database',
+    'human-memory-project', 'synthetic-history', 'consciousness', 'five-challenges',
+    'great-convergence',
+  ],
+  'Arts & Media': [
+    'the-future-has-begun', 'chinese-name-gen', 'island-gun-king', 'gosu-yu',
+    'gosu-yu-codex', 'creators-rank', 'ideaspace-psyverse', 'dream-foundry',
+    'parallel-life', 'life-cinematic', 'last-seen', 'inner-monologue',
+    'memory-atlas', 'chrono-void', 'five-worlds', 'suyu',
+  ],
+  'Developer Tools': [
+    'skills-showcase', 'ides-rank', 'oss-rank', 'apis-rank',
+    'tool-hub', 'psy-spec', 'psy-protocol-spec', 'sovereign-ai',
+    'mcp-shield-x402', 'x402-launch-kit', 'shipguard-x402', 'skillguard-x402',
+    'namescope-x402', 'depguard-x402', 'mailpulse-x402', 'cloudpulse-x402',
+    'schemapulse-x402', 'asc-config-x402', 'errorpulse-x402', 'triagepulse-x402',
+    'consentpulse-x402', 'canaryhook-x402',
+  ],
+  'Data & Research': [
+    'hypothesis-protocol', 'global-atlas-lake', 'y-haplogroups', 'gear-rank',
+    'coders-rank', 'learn-rank', 'figures-rank', 'china-idc-ranking',
+    'heating-comparison', 'apes-comparison', 'innovators-atlas', 'staple-foods-atlas',
+    'blockchain-performance-atlas', 'blockchain-atlas', 'ledger-psyverse', 'signal-os',
+    'internet-tribes', 'desire-atlas', 'social-temperature', 'collapse-watch',
+    'chainpulse-x402', 'geopulse-x402', 'policypulse-x402', 'clauseradar-x402',
+    'launchatlas-x402', 'oddspulse-x402', 'steampulse-x402', 'arxivpulse-x402',
+    'gaspulse-x402', 'solpulse-x402', 'entitypulse-x402', 'ippulse-x402',
+    'placepulse-x402', 'bridgepulse-x402', 'sanctionpulse-x402', 'appstorepulse-x402',
+    'tonpulse-x402', 'searchpulse-x402', 'whalepulse-x402', 'hazardpulse-x402',
+    'weatherpulse-x402', 'calendarpulse-x402',
+  ],
+  'Experiments': [
+    'web-topaz-two-62', 'prototype-indol-five', 'tokendance', 'omega-engine',
+    'urcde-engine', 'convergence-psyverse', 'cognition-gym', 'mind-arena',
+    'attention-os', 'time-machine', 'uncertainty-os', 'strategy-os',
+    'emotion-os', 'parenting-os', 'mindforge', 'awaken-os',
+    'clarity-os', 'self-construction-os', 'self-engine', 'decision-os',
+    'cycle-engine', 'life-os', 'mask-engine', 'attraction-lab',
+    'persona-engine', 'chaos-simulator', 'fusion-os', 'future-simulator',
+    'failure-museum', 'reality-engine', 'invisible-systems', 'human-os',
+    'flow-state',
+  ],
+};
+const categoryByProject = new Map();
+for (const [category, keys] of Object.entries(categoryProjects)) {
+  for (const key of keys) categoryByProject.set(key, category);
+}
+
+const keywords = {
+  'ai-for-money': '赚钱 变现 收入 副业 接单 数字产品 源码 工作流 技术交付 收支测算 AI赚钱 aiformoney.fun vibeearning.fun monetization income freelance digital products workflows',
+  'bluefruit': '蓝果短剧 蓝果剧场 影视 视频 剧集 科幻 幻想 样片 万劫不灭道 创作 AI短剧 blue fruit drama film fiction video',
+  'gewenbo-manifesto': '繁星会 繁星永恒会 源代码 十六章 真善美 六大领域 manifesto source code',
+  'sovereign-ai': '数字产品 源码 变现 开发工具 MCP x402 developer kits',
+  'litho-psyverse': '半导体 芯片 semiconductor lithography',
+  'ai-tools-guide-henna': '人工智能 工具导航 AI工具',
+  'prompt-vault-two-sooty': '提示词 提示工程 prompts',
+  'quantum-computing-visualizer': '量子计算 量子力学 quantum computing',
+  'weatherpulse-x402': '天气 气象 天气预报 weather forecast',
+  'fxpulse-x402': '外汇 汇率 货币 exchange rate',
+};
+
+function normalizeSearch(text) {
+  return text.normalize('NFKC').toLowerCase().replace(/[\s._·-]+/g, '');
 }
 
 // ═══════ title humanization ═══════
@@ -1090,7 +1182,7 @@ const TITLE_OVERRIDES = {
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
-  return key.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+  return key.split('-').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
 }
 
 // ═══════ sparkline ═══════
@@ -1111,7 +1203,6 @@ function sparkline(last7, w = 60, h = 22) {
 }
 
 // ═══════ state ═══════
-const GROUP_LABELS = { All:'全部', Core:'核心', Atlases:'图谱', 'OS Series':'操作系统', Rankings:'榜单', Civilization:'文明', Engines:'引擎', CivLab:'CivLab', CivTech:'CivTech', 'Startup Lab':'创业实验', Other:'其他' };
 let projects = [];
 let activeGroup = 'All';
 let activeSort = 'featured';
@@ -1126,15 +1217,11 @@ function trendScore(p) {
 }
 
 function render() {
-  const filtered = projects.filter(p => {
-    if (activeGroup !== 'All' && p.group !== activeGroup) return false;
-    if (!query) return true;
-    const q = query.toLowerCase();
-    return p.title.toLowerCase().includes(q)
-        || p.project.toLowerCase().includes(q)
-        || (p.subdomain || '').toLowerCase().includes(q)
-        || p.group.toLowerCase().includes(q);
-  });
+  const terms = query.split(/\s+/).map(normalizeSearch).filter(Boolean);
+  const filtered = projects.filter(p =>
+    (activeGroup === 'All' || p.group === activeGroup) &&
+    terms.every(term => p.searchText.includes(term))
+  );
 
   if (activeSort === 'featured') {
     const rank = project => {
@@ -1170,7 +1257,7 @@ function render() {
           <span class="card-arrow">→</span>
         </div>
         <div class="card-title">${p.title}</div>
-        <div class="card-group">${p.group}</div>
+        <div class="card-group"><span class="cn">${GROUP_LABELS[p.group]}</span> <span class="en">${p.group}</span></div>
         ${p.total == null ? '' : `<div class="card-stats">
           <div class="card-views"><b>${p.total.toLocaleString()}</b> views${p.today == null ? '' : `<span class="today">today · ${p.today}</span>`}</div>
           ${sparkline(p.last7)}
@@ -1182,15 +1269,10 @@ function render() {
 }
 
 function renderChips() {
-  const groups = ['All', ...new Set(projects.map(p => p.group))];
-  const order = ['All', 'Core', 'Atlases', 'OS Series', 'Rankings', 'Civilization', 'Engines', 'CivLab', 'CivTech', 'Startup Lab', 'Other'];
-  groups.sort((a, b) => {
-    const ai = order.indexOf(a); const bi = order.indexOf(b);
-    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
-  });
   const counts = {};
   for (const p of projects) counts[p.group] = (counts[p.group] || 0) + 1;
   counts['All'] = projects.length;
+  const groups = Object.keys(GROUP_LABELS).filter(group => counts[group]);
   const chipsEl = document.getElementById('chips');
   chipsEl.innerHTML = groups.map(g =>
     `<button class="chip${g === activeGroup ? ' active' : ''}" aria-pressed="${g === activeGroup}" data-group="${g}"><span class="cn">${GROUP_LABELS[g] || g}</span><span class="en">${g}</span><span class="count">${counts[g] || 0}</span></button>`
@@ -1236,13 +1318,15 @@ function showProjects(snapshot, state) {
   }
   labels.forEach((text, i) => { notice.children[i].textContent = text; });
   retry.hidden = state === 'loading';
-  projects = rows.map(p => ({
-    ...p,
-    today: sameDay ? p.today : null,
-    title: titleOf(p.project),
-    group: groupOf(p.project),
-    subdomain: SUBDOMAIN_BY_KEY[p.project] || null,
-  }));
+  projects = rows.map(p => {
+    const title = titleOf(p.project);
+    const group = categoryByProject.get(p.project) || 'Experiments';
+    const subdomain = SUBDOMAIN_BY_KEY[p.project] || null;
+    const searchText = normalizeSearch([
+      title, p.project, subdomain, group, GROUP_LABELS[group], keywords[p.project],
+    ].join('|'));
+    return { ...p, today: sameDay ? p.today : null, title, group, subdomain, searchText };
+  });
 
   document.getElementById('stat-projects').textContent = projects.length;
   for (const [id, field] of [['stat-views', 'total'], ['stat-today', 'today']]) {

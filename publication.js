@@ -10,6 +10,9 @@
       ['navigation','导航','Nav'],['cultures','文化','Culture'],['beliefs','信仰','Beliefs'],['visions','愿景','Visions']
     ].map(([slug,cn,en], i) => ({slug,cn,en,n:String(i+1).padStart(2,'0')}));
     const current = body.dataset.world || 'atlas';
+    if (registry.some(chapter => chapter.slug === current)) {
+      try { localStorage.setItem('psyverse.lastChapter', '/' + current); } catch { /* Optional bookmark. */ }
+    }
     const header = document.querySelector('header');
     const existingLanguage = header.querySelector('.lang-switch');
     header.className = 'publication-bar';
@@ -135,7 +138,7 @@
     document.addEventListener('click',event=>{if(event.target.closest('[role="tab"]'))requestAnimationFrame(()=>{syncTabs();measureTables();});});syncTabs();
     document.querySelectorAll('.sort button').forEach(button=>button.setAttribute('aria-pressed',String(button.classList.contains('active'))));
     function adaptLanguage(){
-      const input=document.querySelector('#q');if(input)input.placeholder=root.dataset.lang==='en'?'Search by name or subdomain…':'搜索名称或子域名…';
+      const input=document.querySelector('#q');if(input)input.placeholder=root.dataset.lang==='en'?'Search names, keywords or domains…':'搜索名称、关键词或域名…';
       navBounds();measureTables();
     }
     root.addEventListener('langchange',adaptLanguage);

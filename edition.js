@@ -1,16 +1,33 @@
 /* Source Code reading chrome: native links, local table scrolling, one scroll frame. */
 (() => {
   const root = document.documentElement;
-  const sections = [...document.querySelectorAll('main > section[id]')];
   const nav = document.querySelector('.top-nav');
   const rail = document.querySelector('.chapter-rail');
   const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
+  const sections = navLinks.map(link => document.querySelector(link.hash));
+  const resume = document.getElementById('resume-reading');
+  const progressKey = 'psyverse.lastChapter';
+  function showResume() {
+    try {
+      const saved = localStorage.getItem(progressKey);
+      const index = sections.findIndex(section =>
+        saved === '#' + section.id || saved === section.querySelector('.chapter-title-link')?.getAttribute('href')
+      );
+      resume.hidden = index < 0;
+      if (index >= 0) {
+        resume.href = saved;
+        resume.querySelector('b').textContent = String(index + 1).padStart(2, '0');
+      }
+    } catch { /* Reading also works with storage disabled. */ }
+  }
+  showResume();
+  addEventListener('pageshow', showResume);
+  addEventListener('storage', showResume);
   const guide = document.getElementById('contents');
   const groups = guide.querySelectorAll('nav > div');
   const groupEnds = [3, 7, 11, 16];
   navLinks.forEach((link, index) => {
     const entry = link.cloneNode(true);
-    if (index === 0) entry.href = '#mission-opening';
     if (entry.hash === '#agi') {
       entry.querySelector('.cn').textContent = '通往 AGI 之路';
       entry.querySelector('.en').textContent = 'Paths to AGI';
@@ -18,8 +35,8 @@
     groups[groupEnds.findIndex(end => index < end)].append(entry);
   });
   guide.addEventListener('toggle', measure);
-  document.querySelector('footer a[href="#contents"]').addEventListener('click', () => {
-    guide.open = true;
+  document.querySelectorAll('a[href="#contents"]').forEach(link => {
+    link.addEventListener('click', () => { guide.open = true; });
   });
   if (location.hash === '#contents') guide.open = true;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -82,6 +99,20 @@
     tools.inert = index === 0;
     tools.setAttribute('aria-hidden', String(index === 0));
   }
+  let saveTimer;
+  let readingChapter = '';
+  function saveChapter() {
+    if (!readingChapter) return;
+    try {
+      localStorage.setItem(progressKey, readingChapter);
+      showResume();
+    } catch { /* Storage can be unavailable. */ }
+  }
+  addEventListener('pagehide', () => {
+    clearTimeout(saveTimer);
+    if (saveTimer) saveChapter();
+    saveTimer = 0;
+  });
   function update() {
     const height = root.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${height > 0 ? Math.max(0, Math.min(1, scrollY / height)) : 0})`;
@@ -90,6 +121,15 @@
     for (let i = 1; i < offsets.length; i++) {
       if (offsets[i] <= readingLine) index = i;
       else break;
+    }
+    const chapter = readingLine >= offsets[0] ? navLinks[index].hash : '';
+    if (chapter !== readingChapter) {
+      clearTimeout(saveTimer);
+      readingChapter = chapter;
+      saveTimer = chapter ? setTimeout(() => {
+        saveTimer = 0;
+        saveChapter();
+      }, 700) : 0;
     }
     selectChapter(index);
     pending = false;
@@ -103,6 +143,8 @@
   addEventListener('scroll', () => {
     if (!pending) { pending = true; requestAnimationFrame(update); }
   }, { passive:true });
+  // A newly visible resume link can wrap the cover controls on narrow screens.
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.getElementById('one'));
   addEventListener('resize', measure, { passive:true });
   new MutationObserver(measure).observe(root, { attributes:true, attributeFilter:['data-lang'] });
   if (document.fonts) document.fonts.ready.then(measure);

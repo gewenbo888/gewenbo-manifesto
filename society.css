@@ -135,3 +135,39 @@ footer.edition a { margin: 0; padding: 10px 0; font-size: 14px; }
   .chapter-guide nav > div { padding-bottom: 12px; border-bottom: 1px solid var(--line-soft); }
   .chapter-guide a { display: inline-flex; margin-right: 16px; }
 }
+
+.cover-links, .closing nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-top: 30px;
+}
+.cover-links a, .closing a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  font: 500 15px/1.5 var(--reading);
+  color: var(--gold);
+  text-decoration: none;
+}
+.cover-links a[hidden] { display: none; }
+.cover-links .cover-start { background: var(--gold-bright); color: var(--bg); padding: 10px 20px; }
+.cover-links a:hover, .closing a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.closing { margin: 64px auto 0; padding-top: 44px; border-top: 1px solid var(--line); max-width: 800px; }
+.closing .brand-belief > span, .closing p > span { display: block; }
+.closing p { color: var(--ivory-dim); font: 18px/1.8 var(--cjk); text-wrap: balance; }
+.closing p .en { font-family: var(--serif); margin-top: 6px; }
+.society-home .mission-opening, .chapter-guide { scroll-margin-top: 0; }
+@media (max-width: 680px) {
+  .society-home .hero.edition { min-height: min(82svh, 720px); height: auto; }
+  .society-home .hero.edition .hero-copy { padding: 38px 0; }
+  .cover-links { gap: 4px 18px; margin-top: 20px; }
+  .cover-links a { font-size: 14px; }
+  .cover-links .cover-start { padding-inline: 14px; }
+  .closing { margin-top: 36px; padding-top: 24px; }
+  .closing nav { flex-direction: column; gap: 2px; margin-top: 16px; }
+}
