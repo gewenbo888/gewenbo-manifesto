@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Psyverse Atlas · 繁星会项目全图 | AI for Money、蓝果短剧与 Platforms</title>
+<title>Psyverse Atlas · 繁星会项目全图</title>
 <link rel="canonical" href="https://psyverse.fun/atlas" />
 <meta property="og:url" content="https://psyverse.fun/atlas" />
-<meta name="twitter:title" content="Psyverse Atlas · 繁星会项目全图 | AI for Money、蓝果短剧与 Platforms" />
-<meta name="twitter:description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama and Platforms. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
+<meta name="twitter:title" content="Psyverse Atlas · 繁星会项目全图" />
+<meta name="twitter:description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama, Platforms, Psyverse Studio and Psyverse Continuity. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
 <meta name="twitter:image" content="https://psyverse.fun/og.png" />
 <meta name="twitter:url" content="https://psyverse.fun/atlas" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -17,8 +17,8 @@
   "@type": "CollectionPage",
   "@id": "https://psyverse.fun/atlas#page",
   "url": "https://psyverse.fun/atlas",
-  "name": "Psyverse Atlas · 繁星会项目全图 | AI for Money、蓝果短剧与 Platforms",
-  "description": "Explore Psyverse projects including AI for Money, BlueFruit AI Drama and Platforms. 按类别浏览繁星会项目，搜索站点并查看访问趋势。",
+  "name": "Psyverse Atlas · 繁星会项目全图",
+  "description": "Explore Psyverse projects including AI for Money, BlueFruit AI Drama, Platforms, Psyverse Studio and Psyverse Continuity. 按类别浏览繁星会项目，搜索站点并查看访问趋势。",
   "image": "https://psyverse.fun/og.png",
   "isPartOf": {
     "@id": "https://psyverse.fun/#website",
@@ -41,13 +41,23 @@
       "@type": "WebSite",
       "name": "Psyverse Platforms",
       "url": "https://platforms.psyverse.fun/"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Psyverse Studio",
+      "url": "https://psyverse.fun/studio"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Psyverse Continuity",
+      "url": "https://github.com/gewenbo888/psyverse-continuity"
     }
   ]
 }
 </script>
-<meta name="description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama and Platforms. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
-<meta property="og:title" content="Psyverse Atlas · 繁星会项目全图 | AI for Money、蓝果短剧与 Platforms" />
-<meta property="og:description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama and Platforms. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
+<meta name="description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama, Platforms, Psyverse Studio and Psyverse Continuity. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
+<meta property="og:title" content="Psyverse Atlas · 繁星会项目全图" />
+<meta property="og:description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama, Platforms, Psyverse Studio and Psyverse Continuity. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://psyverse.fun/og.png" />
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
@@ -374,6 +384,13 @@ main { max-width: 1400px; margin: 0 auto; padding: 120px 32px 80px; }
   transition: opacity 0.4s, transform 0.5s ease;
   display: block;
 }
+.card-shot .project-mark {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--gold-deep);
+  font: italic 36px/1.2 var(--display);
+}
 .card-shot .placeholder {
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
@@ -542,7 +559,7 @@ footer a:hover { color: var(--gold); }
   <p class="lede"><span class="en">Every site in the Psyverse — atlases of thought, operating systems, rankings, civilizational maps. The manifesto says <em>do work that matters across six domains</em>. This page is the proof.</span><span class="cn">一份宣言之外，是这些落成的网站本身。</span>
   </p>
 
-  <noscript><p class="lede"><a href="https://ai-for-money.psyverse.fun/">AI for Money</a> · <a href="https://bluefruit.psyverse.fun/">蓝果短剧 · BlueFruit AI Drama</a> · <a href="https://platforms.psyverse.fun/">Platforms</a></p></noscript>
+  <noscript><p class="lede"><a href="https://ai-for-money.psyverse.fun/">AI for Money</a> · <a href="https://bluefruit.psyverse.fun/">蓝果短剧 · BlueFruit AI Drama</a> · <a href="https://platforms.psyverse.fun/">Platforms</a> · <a href="/studio">Psyverse Studio</a> · <a href="https://github.com/gewenbo888/psyverse-continuity">Psyverse Continuity</a></p></noscript>
   <div class="controls">
     <div class="search">
       <label class="atlas-search-label" for="q"><span class="cn">搜索项目</span><span class="en">Search projects</span></label>
@@ -879,7 +896,12 @@ for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   }
 }
 
-const featured = ['ai-for-money', 'bluefruit', 'psyverse-platforms'];
+// These destinations have no standalone subdomain or traffic counter.
+const projectLinks = new Map([
+  ['psyverse-studio', 'https://psyverse.fun/studio'],
+  ['psyverse-continuity', 'https://github.com/gewenbo888/psyverse-continuity'],
+]);
+const featured = ['ai-for-money', 'bluefruit', 'psyverse-platforms', ...projectLinks.keys()];
 const GROUP_LABELS = {
   All: '全部',
   'Core': '核心项目',
@@ -896,7 +918,7 @@ const GROUP_LABELS = {
 // Each registered project has one primary category. Extra topics remain searchable.
 const categoryProjects = {
   'Core': [
-    'ai-for-money', 'bluefruit', 'gewenbo-manifesto', 'gewenbo-hub',
+    'ai-for-money', 'bluefruit', 'psyverse-studio', 'psyverse-continuity', 'gewenbo-manifesto', 'gewenbo-hub',
     'gewenbo-links', 'gewenbo-blog', 'psyverse-os', 'psy-protocol-site',
     'psy-killer-apps', 'psy-civilization',
   ],
@@ -996,6 +1018,8 @@ for (const [category, keys] of Object.entries(categoryProjects)) {
 }
 
 const keywords = {
+  'psyverse-studio': '工作室 短片 分镜 校对 时间码 视频 制作 创作 shot storyboard timeline timecode CSV',
+  'psyverse-continuity': '开源 接力 离线 恢复 备份 工作流 传承 创作 任务卡 open source offline recovery workflow MIT GitHub',
   'psyverse-platforms': '社媒 社交媒体 杠杆 叙事 传播 多语言 分发 社区 social media leverage storytelling narrative distribution',
   'ai-for-money': '赚钱 变现 收入 副业 接单 数字产品 源码 工作流 技术交付 收支测算 AI赚钱 aiformoney.fun vibeearning.fun monetization income freelance digital products workflows',
   'bluefruit': '蓝果短剧 蓝果剧场 影视 视频 剧集 科幻 幻想 样片 万劫不灭道 创作 AI短剧 blue fruit drama film fiction video',
@@ -1015,6 +1039,8 @@ function normalizeSearch(text) {
 
 // ═══════ title humanization ═══════
 const TITLE_OVERRIDES = {
+  'psyverse-studio': 'Psyverse Studio',
+  'psyverse-continuity': 'Psyverse Continuity',
   'ai-for-money': 'AI for Money',
   'bluefruit': '蓝果短剧 · BlueFruit AI Drama',
   'litho-psyverse': 'Lithography Workbench · 光刻协作台',
@@ -1284,15 +1310,17 @@ function render() {
   }
 
   const html = filtered.map(p => {
-    const host = p.subdomain || `${p.project}.psyverse.fun`;
-    const href = `https://${host}/`;
+    const link = projectLinks.get(p.project);
+    const host = link ? new URL(link).hostname : p.subdomain || `${p.project}.psyverse.fun`;
+    const href = link || `https://${host}/`;
     const initial = (p.title.match(/[A-Za-z\u4e00-\u9fff]/) || ['∴'])[0];
     return `<a class="card" href="${href}" target="_blank" rel="noopener">
       <div class="card-shot">
+        ${link ? `<div class="project-mark" aria-hidden="true">${p.title.replace('Psyverse ', '')}</div>` : `
         <div class="placeholder">${initial}</div>
         <img loading="lazy" src="/screens/${p.project}.webp" alt=""
           onerror="this.style.display='none'"
-          onload="this.previousElementSibling.style.display='none'"/>
+          onload="this.previousElementSibling.style.display='none'"/>`}
       </div>
       <div class="card-body">
         <div class="card-top">
@@ -1349,7 +1377,7 @@ function showProjects(snapshot, state) {
   const sameDay = live && new Date(snapshot.time).toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10);
   const rows = live ? [...snapshot.projects] : [];
   const listed = new Set(rows.map(row => row.project));
-  for (const project of Object.keys(SUBDOMAIN_BY_KEY)) {
+  for (const project of [...Object.keys(SUBDOMAIN_BY_KEY), ...projectLinks.keys()]) {
     if (!listed.has(project)) rows.push({ project });
   }
   notice.hidden = state === 'ready';
@@ -1366,7 +1394,7 @@ function showProjects(snapshot, state) {
     const group = categoryByProject.get(p.project) || 'Experiments';
     const subdomain = SUBDOMAIN_BY_KEY[p.project] || null;
     const searchText = normalizeSearch([
-      title, p.project, subdomain, group, GROUP_LABELS[group], keywords[p.project],
+      title, p.project, subdomain, projectLinks.get(p.project), group, GROUP_LABELS[group], keywords[p.project],
     ].join('|'));
     return { ...p, today: sameDay ? p.today : null, title, group, subdomain, searchText };
   });

@@ -31,7 +31,9 @@ for (const url of urls) {
   if (url === root || url === root + 'worlds') assert.deepEqual(data.hasPart.map(c => c.url), chapters);
   if (chapters.includes(url)) assert.ok(guide.includes('](' + url + '): ' + data.description), url);
   for (const project of data.mentions || []) {
-    assert.ok(page.includes('href="' + project.url + '"') && guide.includes(project.url));
+    const linked = page.includes('href="' + project.url + '"') ||
+      (project.url.startsWith(root) && page.includes('href="' + project.url.slice(root.length - 1) + '"'));
+    assert.ok(linked && guide.includes(project.url), project.url);
   }
 }
 assert.equal(titles.size, urls.length);
