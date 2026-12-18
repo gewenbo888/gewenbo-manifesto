@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Psyverse Atlas · 繁星会项目全图 | AI for Money 与蓝果短剧</title>
+<title>Psyverse Atlas · 繁星会项目全图 | AI for Money、蓝果短剧与 Platforms</title>
 <link rel="canonical" href="https://psyverse.fun/atlas" />
 <meta property="og:url" content="https://psyverse.fun/atlas" />
-<meta name="twitter:title" content="Psyverse Atlas · 繁星会项目全图 | AI for Money 与蓝果短剧" />
-<meta name="twitter:description" content="Explore Psyverse projects including AI for Money and BlueFruit AI Drama. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
+<meta name="twitter:title" content="Psyverse Atlas · 繁星会项目全图 | AI for Money、蓝果短剧与 Platforms" />
+<meta name="twitter:description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama and Platforms. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
 <meta name="twitter:image" content="https://psyverse.fun/og.png" />
 <meta name="twitter:url" content="https://psyverse.fun/atlas" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -17,8 +17,8 @@
   "@type": "CollectionPage",
   "@id": "https://psyverse.fun/atlas#page",
   "url": "https://psyverse.fun/atlas",
-  "name": "Psyverse Atlas · 繁星会项目全图 | AI for Money 与蓝果短剧",
-  "description": "Explore Psyverse projects including AI for Money and BlueFruit AI Drama. 按类别浏览繁星会项目，搜索站点并查看访问趋势。",
+  "name": "Psyverse Atlas · 繁星会项目全图 | AI for Money、蓝果短剧与 Platforms",
+  "description": "Explore Psyverse projects including AI for Money, BlueFruit AI Drama and Platforms. 按类别浏览繁星会项目，搜索站点并查看访问趋势。",
   "image": "https://psyverse.fun/og.png",
   "isPartOf": {
     "@id": "https://psyverse.fun/#website",
@@ -36,13 +36,18 @@
       "@type": "WebSite",
       "name": "蓝果短剧 · BlueFruit AI Drama",
       "url": "https://bluefruit.psyverse.fun/"
+    },
+    {
+      "@type": "WebSite",
+      "name": "Psyverse Platforms",
+      "url": "https://platforms.psyverse.fun/"
     }
   ]
 }
 </script>
-<meta name="description" content="Explore Psyverse projects including AI for Money and BlueFruit AI Drama. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
-<meta property="og:title" content="Psyverse Atlas · 繁星会项目全图 | AI for Money 与蓝果短剧" />
-<meta property="og:description" content="Explore Psyverse projects including AI for Money and BlueFruit AI Drama. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
+<meta name="description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama and Platforms. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
+<meta property="og:title" content="Psyverse Atlas · 繁星会项目全图 | AI for Money、蓝果短剧与 Platforms" />
+<meta property="og:description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama and Platforms. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://psyverse.fun/og.png" />
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
@@ -537,7 +542,7 @@ footer a:hover { color: var(--gold); }
   <p class="lede"><span class="en">Every site in the Psyverse — atlases of thought, operating systems, rankings, civilizational maps. The manifesto says <em>do work that matters across six domains</em>. This page is the proof.</span><span class="cn">一份宣言之外，是这些落成的网站本身。</span>
   </p>
 
-  <noscript><p class="lede"><a href="https://ai-for-money.psyverse.fun/">AI for Money</a> · <a href="https://bluefruit.psyverse.fun/">蓝果短剧 · BlueFruit AI Drama</a></p></noscript>
+  <noscript><p class="lede"><a href="https://ai-for-money.psyverse.fun/">AI for Money</a> · <a href="https://bluefruit.psyverse.fun/">蓝果短剧 · BlueFruit AI Drama</a> · <a href="https://platforms.psyverse.fun/">Platforms</a></p></noscript>
   <div class="controls">
     <div class="search">
       <label class="atlas-search-label" for="q"><span class="cn">搜索项目</span><span class="en">Search projects</span></label>
@@ -874,7 +879,7 @@ for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   }
 }
 
-const featured = ['ai-for-money', 'bluefruit'];
+const featured = ['ai-for-money', 'bluefruit', 'psyverse-platforms'];
 const GROUP_LABELS = {
   All: '全部',
   'Core': '核心项目',
@@ -991,6 +996,7 @@ for (const [category, keys] of Object.entries(categoryProjects)) {
 }
 
 const keywords = {
+  'psyverse-platforms': '社媒 社交媒体 杠杆 叙事 传播 多语言 分发 社区 social media leverage storytelling narrative distribution',
   'ai-for-money': '赚钱 变现 收入 副业 接单 数字产品 源码 工作流 技术交付 收支测算 AI赚钱 aiformoney.fun vibeearning.fun monetization income freelance digital products workflows',
   'bluefruit': '蓝果短剧 蓝果剧场 影视 视频 剧集 科幻 幻想 样片 万劫不灭道 创作 AI短剧 blue fruit drama film fiction video',
   'gewenbo-manifesto': '繁星会 繁星永恒会 源代码 十六章 真善美 六大领域 manifesto source code',
@@ -1014,7 +1020,7 @@ const TITLE_OVERRIDES = {
   'litho-psyverse': 'Lithography Workbench · 光刻协作台',
   'anime-ages': 'FrameByAge · 全年龄段动画片指南',
   'fenghun': 'Wind Soul Quiz · 戈苏御 · 风魂人格测试',
-  'psyverse-platforms': 'Psyverse Platforms · 100 全通平台大盘与母语分发矩阵',
+  'psyverse-platforms': 'Psyverse Platforms · 社媒叙事与多语言分发',
   'ai-founders': 'Top 100 AI Founders · 全球 AI 创始人排行榜',
   'hypothesis-protocol': 'Experimental Protocol Generator · 实验方案生成器',
   'minds-eye': 'The Mind’s Eye · 心灵之眼',

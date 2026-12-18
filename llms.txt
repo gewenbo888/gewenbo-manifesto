@@ -1,6 +1,6 @@
 # Psyverse · 繁星永恒会（繁星会）
 
-> 繁星永恒会（繁星会，Psyverse）的创始纲领《源代码》共十六章，从一使命、三大原则到六大领域与十六愿景。阅读中英文全文，探索 AI for Money 和蓝果短剧。
+> 繁星永恒会（繁星会，Psyverse）的创始纲领《源代码》共十六章，从一使命、三大原则到六大领域与十六愿景。阅读中英文全文，探索 AI for Money、蓝果短剧和 Platforms。
 
 The Psyverse founding manifesto, Source Code, has sixteen chapters in Chinese and English. Each chapter has a permanent URL.
 
@@ -15,6 +15,7 @@ The Psyverse founding manifesto, Source Code, has sixteen chapters in Chinese an
 
 - [AI for Money](https://ai-for-money.psyverse.fun/): 用 AI 创造经济价值。Create economic value with AI.
 - [蓝果短剧 / BlueFruit AI Drama](https://bluefruit.psyverse.fun/): 用 AI 创作短剧。Bring imagined worlds to life with AI.
+- [Platforms](https://platforms.psyverse.fun/): 借助社媒杠杆，放大个人叙事。Reach a wider audience through multilingual social media distribution.
 
 ## 十六章 / Chapters
 
