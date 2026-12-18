@@ -51,7 +51,34 @@
   "name": "Sixteen Visions · 十六愿景 | 繁星会 · Psyverse",
   "description": "从量子到宇宙，以求真、行善、造美、致用串联十六愿景。Sixteen visions from the quantum scale to the cosmos.",
   "image": "https://psyverse.fun/og.png",
-  "mainEntityOfPage": "https://psyverse.fun/visions"
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://psyverse.fun/visions",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "繁星永恒会 · Psyverse",
+          "item": "https://psyverse.fun/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "十六世界 · Sixteen Worlds",
+          "item": "https://psyverse.fun/worlds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sixteen Visions · 十六愿景",
+          "item": "https://psyverse.fun/visions"
+        }
+      ]
+    }
+  },
+  "position": 16
 }
 </script>
 <!-- /SEO -->
@@ -1435,7 +1462,12 @@
 
 </main>
 
-<nav class="w-nav" aria-label="Worlds navigation"></nav>
+<nav class="w-nav" aria-label="章节导航 / Chapter navigation">
+  <div class="w-nav-pn">
+    <a class="prev" href="/beliefs"><span class="cn">上一章</span><span class="en">Previous</span> · 15<span class="big"><span class="en">Beliefs</span><span class="cn">信仰</span></span></a>
+    <a class="next" href="/mission">01 · <span class="cn">下一章</span><span class="en">Next</span><span class="big"><span class="en">Mission</span><span class="cn">使命</span></span></a>
+  </div>
+</nav>
 
 <footer class="w-foot">
   <div class="sig">Sixteen Visions · 十六愿景 — a world of the Psyverse</div>

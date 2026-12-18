@@ -1,4 +1,4 @@
-/* Psyverse · Worlds — shared behavior: registry, nav builder, language toggle, scroll-reveal.
+/* Psyverse · Worlds — shared behavior: registry, language toggle, scroll-reveal.
    Source content is never modified; this only builds chrome, toggles visibility & animates. */
 (function () {
   var root = document.documentElement;
@@ -32,32 +32,6 @@
       if (WORLDS[i].slug === cur) { document.body.style.setProperty('--accent-soft', WORLDS[i].soft); break; }
     }
   }
-
-  /* ── build prev/next + full grid into an (empty) .w-nav ── */
-  (function () {
-    var nav = document.querySelector('.w-nav');
-    if (!nav || nav.children.length) return;
-    var idx = -1;
-    for (var i = 0; i < WORLDS.length; i++) if (WORLDS[i].slug === cur) idx = i;
-    var html = '';
-    if (idx !== -1) {
-      var prev = WORLDS[(idx - 1 + WORLDS.length) % WORLDS.length];
-      var next = WORLDS[(idx + 1) % WORLDS.length];
-      html += '<div class="w-nav-pn">';
-      html += '<a class="prev" href="/' + prev.slug + '"><span class="cn">上一章</span><span class="en">Previous</span> · ' + prev.n + '<span class="big">' + '<span class="en">' + prev.en + '</span><span class="cn">' + prev.cn + '</span></span></a>';
-      html += '<a class="next" href="/' + next.slug + '">' + next.n + ' · <span class="cn">下一章</span><span class="en">Next</span><span class="big">' + '<span class="en">' + next.en + '</span><span class="cn">' + next.cn + '</span></span></a>';
-      html += '</div>';
-    }
-    html += '<div class="w-allgrid">';
-    WORLDS.forEach(function (w) {
-      html += '<a class="' + (w.slug === cur ? 'cur' : '') + '" href="/' + w.slug + '">' +
-        '<div class="gi-num">' + w.n + '</div>' +
-        '<div class="gi-en">' + w.en + '</div>' +
-        '<div class="gi-cn">' + w.cn + '</div></a>';
-    });
-    html += '</div>';
-    nav.innerHTML = html;
-  })();
 
   /* ── language toggle (双语 / 中 / EN), shared key with the manifesto ── */
   (function () {

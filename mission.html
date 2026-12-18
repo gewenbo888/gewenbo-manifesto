@@ -51,7 +51,34 @@
   "name": "One Mission · 一使命 | 繁星会 · Psyverse",
   "description": "繁星会的使命是用科学、技术和工程解决真实问题，满足人们的需求，创造新的可能和趋势。One Mission — solving real problems through science, technology and engineering.",
   "image": "https://psyverse.fun/og.png",
-  "mainEntityOfPage": "https://psyverse.fun/mission"
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://psyverse.fun/mission",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "繁星永恒会 · Psyverse",
+          "item": "https://psyverse.fun/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "十六世界 · Sixteen Worlds",
+          "item": "https://psyverse.fun/worlds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "One Mission · 一使命",
+          "item": "https://psyverse.fun/mission"
+        }
+      ]
+    }
+  },
+  "position": 1
 }
 </script>
 <!-- /SEO -->
@@ -602,7 +629,12 @@
 
 </main>
 
-<nav class="w-nav" aria-label="Worlds navigation"></nav>
+<nav class="w-nav" aria-label="章节导航 / Chapter navigation">
+  <div class="w-nav-pn">
+    <a class="prev" href="/visions"><span class="cn">上一章</span><span class="en">Previous</span> · 16<span class="big"><span class="en">Visions</span><span class="cn">愿景</span></span></a>
+    <a class="next" href="/identity">02 · <span class="cn">下一章</span><span class="en">Next</span><span class="big"><span class="en">Identity</span><span class="cn">身份</span></span></a>
+  </div>
+</nav>
 
 <footer class="w-foot">
   <div class="sig">One Mission · 一使命 — a world of the Psyverse</div>

@@ -51,7 +51,34 @@
   "name": "Three Core Principles · 三大原则 | 繁星会 · Psyverse",
   "description": "真对应本体论，善对应主体性，美对应存在感。Three principles of Psyverse — truth and ontology, goodness and subjectivity, beauty and a sense of presence.",
   "image": "https://psyverse.fun/og.png",
-  "mainEntityOfPage": "https://psyverse.fun/principles"
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://psyverse.fun/principles",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "繁星永恒会 · Psyverse",
+          "item": "https://psyverse.fun/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "十六世界 · Sixteen Worlds",
+          "item": "https://psyverse.fun/worlds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Three Core Principles · 三大原则",
+          "item": "https://psyverse.fun/principles"
+        }
+      ]
+    }
+  },
+  "position": 3
 }
 </script>
 <!-- /SEO -->
@@ -781,7 +808,12 @@
 
 </main>
 
-<nav class="w-nav" aria-label="Worlds navigation"></nav>
+<nav class="w-nav" aria-label="章节导航 / Chapter navigation">
+  <div class="w-nav-pn">
+    <a class="prev" href="/identity"><span class="cn">上一章</span><span class="en">Previous</span> · 02<span class="big"><span class="en">Identity</span><span class="cn">身份</span></span></a>
+    <a class="next" href="/integrations">04 · <span class="cn">下一章</span><span class="en">Next</span><span class="big"><span class="en">Integrations</span><span class="cn">融合</span></span></a>
+  </div>
+</nav>
 
 <footer class="w-foot">
   <div class="sig">Three Core Principles · 三大原则 — a world of the Psyverse</div>

@@ -51,7 +51,34 @@
   "name": "Fifteen Belief Aggregations · 十五信仰集合 | 繁星会 · Psyverse",
   "description": "比较十五种传统中的至高神明和终极原则。A comparative guide to deities and ultimate principles across fifteen belief traditions.",
   "image": "https://psyverse.fun/og.png",
-  "mainEntityOfPage": "https://psyverse.fun/beliefs"
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://psyverse.fun/beliefs",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "繁星永恒会 · Psyverse",
+          "item": "https://psyverse.fun/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "十六世界 · Sixteen Worlds",
+          "item": "https://psyverse.fun/worlds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fifteen Belief Aggregations · 十五信仰集合",
+          "item": "https://psyverse.fun/beliefs"
+        }
+      ]
+    }
+  },
+  "position": 15
 }
 </script>
 <!-- /SEO -->
@@ -1105,7 +1132,12 @@
 
 </main>
 
-<nav class="w-nav" aria-label="Worlds navigation"></nav>
+<nav class="w-nav" aria-label="章节导航 / Chapter navigation">
+  <div class="w-nav-pn">
+    <a class="prev" href="/cultures"><span class="cn">上一章</span><span class="en">Previous</span> · 14<span class="big"><span class="en">Cultures</span><span class="cn">文化</span></span></a>
+    <a class="next" href="/visions">16 · <span class="cn">下一章</span><span class="en">Next</span><span class="big"><span class="en">Visions</span><span class="cn">愿景</span></span></a>
+  </div>
+</nav>
 
 <footer class="w-foot">
   <div class="sig">Fifteen Belief Aggregations · 十五信仰集合 — a world of the Psyverse</div>

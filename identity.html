@@ -51,7 +51,34 @@
   "name": "Two Identities · 二重身份 | 繁星会 · Psyverse",
   "description": "创造者向外建造世界，求道者向内追寻意义。How the Creator and the Seeker shape one life.",
   "image": "https://psyverse.fun/og.png",
-  "mainEntityOfPage": "https://psyverse.fun/identity"
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://psyverse.fun/identity",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "繁星永恒会 · Psyverse",
+          "item": "https://psyverse.fun/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "十六世界 · Sixteen Worlds",
+          "item": "https://psyverse.fun/worlds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Two Identities · 二重身份",
+          "item": "https://psyverse.fun/identity"
+        }
+      ]
+    }
+  },
+  "position": 2
 }
 </script>
 <!-- /SEO -->
@@ -912,7 +939,12 @@
 
 </main>
 
-<nav class="w-nav" aria-label="Worlds navigation"></nav>
+<nav class="w-nav" aria-label="章节导航 / Chapter navigation">
+  <div class="w-nav-pn">
+    <a class="prev" href="/mission"><span class="cn">上一章</span><span class="en">Previous</span> · 01<span class="big"><span class="en">Mission</span><span class="cn">使命</span></span></a>
+    <a class="next" href="/principles">03 · <span class="cn">下一章</span><span class="en">Next</span><span class="big"><span class="en">Principles</span><span class="cn">原则</span></span></a>
+  </div>
+</nav>
 
 <footer class="w-foot">
   <div class="sig">Two Identities · 二重身份 — a world of the Psyverse</div>

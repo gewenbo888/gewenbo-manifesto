@@ -51,7 +51,34 @@
   "name": "Five Archetypes · 五行人格 | 繁星会 · Psyverse",
   "description": "金、木、水、火、土分别对应怎样的行动方式？Five personality archetypes through the lens of Wu Xing.",
   "image": "https://psyverse.fun/og.png",
-  "mainEntityOfPage": "https://psyverse.fun/archetypes"
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://psyverse.fun/archetypes",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "繁星永恒会 · Psyverse",
+          "item": "https://psyverse.fun/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "十六世界 · Sixteen Worlds",
+          "item": "https://psyverse.fun/worlds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Five Archetypes · 五行人格",
+          "item": "https://psyverse.fun/archetypes"
+        }
+      ]
+    }
+  },
+  "position": 5
 }
 </script>
 <!-- /SEO -->
@@ -1220,7 +1247,12 @@
 
 </main>
 
-<nav class="w-nav" aria-label="Worlds navigation"></nav>
+<nav class="w-nav" aria-label="章节导航 / Chapter navigation">
+  <div class="w-nav-pn">
+    <a class="prev" href="/integrations"><span class="cn">上一章</span><span class="en">Previous</span> · 04<span class="big"><span class="en">Integrations</span><span class="cn">融合</span></span></a>
+    <a class="next" href="/domains">06 · <span class="cn">下一章</span><span class="en">Next</span><span class="big"><span class="en">Domains</span><span class="cn">领域</span></span></a>
+  </div>
+</nav>
 
 <footer class="w-foot">
   <div class="sig">Five Archetypes · 五行人格 — a world of the Psyverse</div>

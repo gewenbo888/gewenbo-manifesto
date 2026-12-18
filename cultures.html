@@ -51,7 +51,34 @@
   "name": "Fourteen Cultural Concepts · 十四文化观 | 繁星会 · Psyverse",
   "description": "从 Hygge、Ubuntu 到 Sisu，探索十四个难以直译的文化观念。Fourteen cultural concepts and the ways of life they express.",
   "image": "https://psyverse.fun/og.png",
-  "mainEntityOfPage": "https://psyverse.fun/cultures"
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://psyverse.fun/cultures",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "繁星永恒会 · Psyverse",
+          "item": "https://psyverse.fun/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "十六世界 · Sixteen Worlds",
+          "item": "https://psyverse.fun/worlds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fourteen Cultural Concepts · 十四文化观",
+          "item": "https://psyverse.fun/cultures"
+        }
+      ]
+    }
+  },
+  "position": 14
 }
 </script>
 <!-- /SEO -->
@@ -871,7 +898,12 @@
 
 </main>
 
-<nav class="w-nav" aria-label="Worlds navigation"></nav>
+<nav class="w-nav" aria-label="章节导航 / Chapter navigation">
+  <div class="w-nav-pn">
+    <a class="prev" href="/navigation"><span class="cn">上一章</span><span class="en">Previous</span> · 13<span class="big"><span class="en">Navigation</span><span class="cn">导航</span></span></a>
+    <a class="next" href="/beliefs">15 · <span class="cn">下一章</span><span class="en">Next</span><span class="big"><span class="en">Beliefs</span><span class="cn">信仰</span></span></a>
+  </div>
+</nav>
 
 <footer class="w-foot">
   <div class="sig">Fourteen Cultural Concepts · 十四文化观 — a world of the Psyverse</div>

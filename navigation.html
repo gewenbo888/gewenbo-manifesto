@@ -51,7 +51,34 @@
   "name": "Thirteen-Step Navigation · 十三步导航 | 繁星会 · Psyverse",
   "description": "将目标和行动组织为四个阶段、十三个步骤，形成可重复的循环。A four-phase, thirteen-step cycle for pursuing a purpose.",
   "image": "https://psyverse.fun/og.png",
-  "mainEntityOfPage": "https://psyverse.fun/navigation"
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://psyverse.fun/navigation",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "繁星永恒会 · Psyverse",
+          "item": "https://psyverse.fun/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "十六世界 · Sixteen Worlds",
+          "item": "https://psyverse.fun/worlds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Thirteen-Step Navigation · 十三步导航",
+          "item": "https://psyverse.fun/navigation"
+        }
+      ]
+    }
+  },
+  "position": 13
 }
 </script>
 <!-- /SEO -->
@@ -1129,7 +1156,12 @@ noscript .loop-noscript {
 
 </main>
 
-<nav class="w-nav" aria-label="Worlds navigation"></nav>
+<nav class="w-nav" aria-label="章节导航 / Chapter navigation">
+  <div class="w-nav-pn">
+    <a class="prev" href="/purposes"><span class="cn">上一章</span><span class="en">Previous</span> · 12<span class="big"><span class="en">Purposes</span><span class="cn">宗旨</span></span></a>
+    <a class="next" href="/cultures">14 · <span class="cn">下一章</span><span class="en">Next</span><span class="big"><span class="en">Cultures</span><span class="cn">文化</span></span></a>
+  </div>
+</nav>
 
 <footer class="w-foot">
   <div class="sig">Thirteen-Step Navigation · 十三步导航 — a world of the Psyverse</div>

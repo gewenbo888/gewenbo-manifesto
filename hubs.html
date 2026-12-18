@@ -51,7 +51,34 @@
   "name": "Eight Major Hubs · 八大枢纽 | 繁星会 · Psyverse",
   "description": "四个大区的八座城市如何连接科学、资本、文化与技术？Eight cities across four regions form the Psyverse network.",
   "image": "https://psyverse.fun/og.png",
-  "mainEntityOfPage": "https://psyverse.fun/hubs"
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://psyverse.fun/hubs",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "繁星永恒会 · Psyverse",
+          "item": "https://psyverse.fun/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "十六世界 · Sixteen Worlds",
+          "item": "https://psyverse.fun/worlds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Eight Major Hubs · 八大枢纽",
+          "item": "https://psyverse.fun/hubs"
+        }
+      ]
+    }
+  },
+  "position": 8
 }
 </script>
 <!-- /SEO -->
@@ -1013,7 +1040,12 @@
 
 </main>
 
-<nav class="w-nav" aria-label="Worlds navigation"></nav>
+<nav class="w-nav" aria-label="章节导航 / Chapter navigation">
+  <div class="w-nav-pn">
+    <a class="prev" href="/deep-series"><span class="cn">上一章</span><span class="en">Previous</span> · 07<span class="big"><span class="en">Deep Series</span><span class="cn">深度系列</span></span></a>
+    <a class="next" href="/matrix">09 · <span class="cn">下一章</span><span class="en">Next</span><span class="big"><span class="en">Matrix</span><span class="cn">矩阵</span></span></a>
+  </div>
+</nav>
 
 <footer class="w-foot">
   <div class="sig">Eight Major Hubs · 八大枢纽 — a world of the Psyverse</div>

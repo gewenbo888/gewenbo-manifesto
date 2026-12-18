@@ -7,6 +7,7 @@ The Psyverse founding manifesto, Source Code, has sixteen chapters in Chinese an
 ## 阅读入口 / Start here
 
 - [源代码全文 / Source Code](https://psyverse.fun/)
+- [十六章双语阅读版 / Bilingual chapter text](https://psyverse.fun/llms-full.txt)
 - [十六世界 / Chapter explorer](https://psyverse.fun/worlds)
 - [项目全图 / Project atlas](https://psyverse.fun/atlas)
 

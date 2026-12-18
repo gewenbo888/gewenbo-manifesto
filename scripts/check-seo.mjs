@@ -37,3 +37,16 @@ for (const url of urls) {
 assert.equal(titles.size, urls.length);
 assert.ok(chapters.every(url => urls.includes(url)));
 console.log(urls.length + ' pages and ' + chapters.length + ' chapters verified');
+
+for (const [i, url] of chapters.entries()) {
+  const page = read(url.slice(root.length) + '.html');
+  const nav = page.match(/<nav class="w-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  const links = [...nav.matchAll(/href="\/([^"]+)"/g)].map(m => root + m[1]);
+  assert.deepEqual(links, [chapters.at(i - 1), chapters[(i + 1) % chapters.length]], url);
+  const article = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(article.position, i + 1);
+  const crumbs = article.mainEntityOfPage.breadcrumb.itemListElement;
+  assert.deepEqual(crumbs.map(c => c.item), [root, root + 'worlds', url]);
+  assert.deepEqual(crumbs.map(c => c.position), [1, 2, 3]);
+}
+console.log('Chapter links and breadcrumb paths verified');
