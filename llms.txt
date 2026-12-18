@@ -1,0 +1,35 @@
+# Psyverse · 繁星永恒会（繁星会）
+
+> 繁星永恒会（繁星会，Psyverse）的创始纲领《源代码》共十六章，从一使命、三大原则到六大领域与十六愿景。阅读中英文全文，探索 AI for Money 和蓝果短剧。
+
+The Psyverse founding manifesto, Source Code, has sixteen chapters in Chinese and English. Each chapter has a permanent URL.
+
+## 阅读入口 / Start here
+
+- [源代码全文 / Source Code](https://psyverse.fun/)
+- [十六世界 / Chapter explorer](https://psyverse.fun/worlds)
+- [项目全图 / Project atlas](https://psyverse.fun/atlas)
+
+## 重点项目 / Featured projects
+
+- [AI for Money](https://ai-for-money.psyverse.fun/): 用 AI 创造经济价值。Create economic value with AI.
+- [蓝果短剧 / BlueFruit AI Drama](https://bluefruit.psyverse.fun/): 用 AI 创作短剧。Bring imagined worlds to life with AI.
+
+## 十六章 / Chapters
+
+- [01 One Mission · 一使命](https://psyverse.fun/mission): 繁星会的使命是用科学、技术和工程解决真实问题，满足人们的需求，创造新的可能和趋势。One Mission — solving real problems through science, technology and engineering.
+- [02 Two Identities · 二重身份](https://psyverse.fun/identity): 创造者向外建造世界，求道者向内追寻意义。How the Creator and the Seeker shape one life.
+- [03 Three Core Principles · 三大原则](https://psyverse.fun/principles): 真对应本体论，善对应主体性，美对应存在感。Three principles of Psyverse — truth and ontology, goodness and subjectivity, beauty and a sense of presence.
+- [04 Four Integrations · 四大融合](https://psyverse.fun/integrations): 从经济制度、人工智能与意识、物理理论到数字与现实，探索四组对立关系。Four integrations across economics, consciousness, physics and digital life.
+- [05 Five Archetypes · 五行人格](https://psyverse.fun/archetypes): 金、木、水、火、土分别对应怎样的行动方式？Five personality archetypes through the lens of Wu Xing.
+- [06 Six Major Domains · 六大领域](https://psyverse.fun/domains): 六大领域与认知引擎：物质×还原、能量×尺度、信息×对抗、生命×演化、意识×同构、时空×穷举。Explore the six domains and their cognitive engines in the Psyverse manifesto.
+- [07 Deep Series Framework · 深度系列](https://psyverse.fun/deep-series): 从学习、计算、思考到探索、执行、创造和领导，梳理认知进化的七个阶段。Seven stages from deep learning to leadership.
+- [08 Eight Major Hubs · 八大枢纽](https://psyverse.fun/hubs): 四个大区的八座城市如何连接科学、资本、文化与技术？Eight cities across four regions form the Psyverse network.
+- [09 Ontological Matrix · 存在之矩阵](https://psyverse.fun/matrix): 用存在、结构和性质三个维度考察物质、信息与能量。A 3×3 matrix of matter, information and energy across existence, structure and properties.
+- [10 Ten Major Breakthroughs · 十大突破](https://psyverse.fun/breakthroughs): 十条技术前沿各有五个发展层级，从基础走向精通。Explore five stages of progress across ten technological frontiers.
+- [11 Eleven Approaches to AGI · 十一种通往AGI之路](https://psyverse.fun/agi): 从五个基础领域出发，比较十一条通往通用人工智能的路径与两道开放前沿。Eleven approaches to AGI and two open research frontiers.
+- [12 Twelve Organizational Purposes · 十二组织宗旨](https://psyverse.fun/purposes): 国家、社会、企业和个人各有哪三项宗旨？Twelve purposes across nations, societies, enterprises and individuals.
+- [13 Thirteen-Step Navigation · 十三步导航](https://psyverse.fun/navigation): 将目标和行动组织为四个阶段、十三个步骤，形成可重复的循环。A four-phase, thirteen-step cycle for pursuing a purpose.
+- [14 Fourteen Cultural Concepts · 十四文化观](https://psyverse.fun/cultures): 从 Hygge、Ubuntu 到 Sisu，探索十四个难以直译的文化观念。Fourteen cultural concepts and the ways of life they express.
+- [15 Fifteen Belief Aggregations · 十五信仰集合](https://psyverse.fun/beliefs): 比较十五种传统中的至高神明和终极原则。A comparative guide to deities and ultimate principles across fifteen belief traditions.
+- [16 Sixteen Visions · 十六愿景](https://psyverse.fun/visions): 从量子到宇宙，以求真、行善、造美、致用串联十六愿景。Sixteen visions from the quantum scale to the cosmos.

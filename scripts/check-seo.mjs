@@ -1,0 +1,39 @@
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const root = 'https://psyverse.fun/';
+const guide = read('llms.txt');
+const urls = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+assert.equal(new Set(urls).size, urls.length);
+assert.ok(read('robots.txt').includes('Sitemap: ' + root + 'sitemap.xml'));
+const chapters = [...read('index.html').matchAll(/class="chapter-title-link" href="\/([^"]+)"/g)].map(m => root + m[1]);
+assert.equal(new Set(chapters).size, 16);
+const titles = new Set();
+for (const url of urls) {
+  assert.ok(url.startsWith(root) && !url.includes('backup'));
+  const page = read((url.slice(root.length) || 'index') + '.html');
+  const head = page.split('</head>')[0];
+  const one = pattern => {
+    const matches = [...head.matchAll(pattern)];
+    assert.equal(matches.length, 1, url + ' ' + pattern);
+    return matches[0][1];
+  };
+  titles.add(one(/<title>(.+?)<\/title>/g));
+  assert.equal(one(/rel="canonical" href="([^"]+)"/g), url);
+  assert.equal(one(/property="og:url" content="([^"]+)"/g), url);
+  const image = one(/property="og:image" content="([^"]+)"/g);
+  assert.equal(one(/name="twitter:image" content="([^"]+)"/g), image);
+  const data = JSON.parse(one(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
+  assert.equal(data.url, url);
+  assert.equal(data.image, image);
+  assert.ok(data.description && one(/name="description" content="([^"]+)"/g));
+  if (url === root || url === root + 'worlds') assert.deepEqual(data.hasPart.map(c => c.url), chapters);
+  if (chapters.includes(url)) assert.ok(guide.includes('](' + url + '): ' + data.description), url);
+  for (const project of data.mentions || []) {
+    assert.ok(page.includes('href="' + project.url + '"') && guide.includes(project.url));
+  }
+}
+assert.equal(titles.size, urls.length);
+assert.ok(chapters.every(url => urls.includes(url)));
+console.log(urls.length + ' pages and ' + chapters.length + ' chapters verified');
