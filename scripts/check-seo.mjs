@@ -50,3 +50,4 @@ for (const [i, url] of chapters.entries()) {
   assert.deepEqual(crumbs.map(c => c.position), [1, 2, 3]);
 }
 console.log('Chapter links and breadcrumb paths verified');
+assert.deepEqual(read('sitemap.txt').trim().split(/\r?\n/), urls, 'Keep both sitemap formats in sync');
