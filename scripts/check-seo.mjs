@@ -54,24 +54,4 @@ for (const [i, url] of chapters.entries()) {
 console.log('Chapter links and breadcrumb paths verified');
 assert.deepEqual(read('sitemap.txt').trim().split(/\r?\n/), urls, 'Keep both sitemap formats in sync');
 
-// Studio has a single canonical page. Each work has one fragment, including
-// the featured recording. Supporting media and translations share that entry.
-const studio = read('studio.html');
-const collection = JSON.parse(studio.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]).mainEntity;
-const ids = [...studio.matchAll(/<(?:section|li) [^>]*id="([\w-]+)"[^>]*>/g)]
-  .filter(m => m[0].includes('data-type=')).map(m => m[1]);
-const unique = values => new Set(values).size === values.length;
-assert.ok(ids.length && unique(ids), 'Duplicate Studio entry');
-assert.deepEqual(collection.itemListElement.map(w => w.url), ids.map(id => root + 'studio#' + id));
-assert.equal(collection.numberOfItems, ids.length);
-assert.ok(unique(collection.itemListElement.map(w => w.name)), 'Duplicate Studio title');
-const types = Array.from(studio.matchAll(/data-type="(\d+)"/g), m => m[1]);
-assert.equal(types.length, ids.length);
-const filters = Array.from(studio.matchAll(/data-filter="(all|\d+)"[^>]*>.*?<small>(\d+)<\/small>/g));
-assert.deepEqual(filters.map(m => m[1]), ['all', ...[...new Set(types)].sort((a, b) => Number(a) - Number(b))]);
-for (const [,group,count] of filters) {
-  assert.equal(+count, types.filter(t => group === 'all' || group === t).length);
-}
-assert.ok(studio.includes('href="/shot-checker"') && urls.includes(root + 'shot-checker'));
-assert.ok(!/file:\/\/|\/Users\/|\.codex\/|\.gemini\/|\.\.\//.test(studio), 'Private path in Studio');
-console.log(ids.length + ' distinct Studio entries verified');
+await import('./studio.mjs');
