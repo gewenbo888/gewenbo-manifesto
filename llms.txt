@@ -16,7 +16,8 @@ The Psyverse founding manifesto, Source Code, has sixteen chapters in Chinese an
 - [AI for Money](https://ai-for-money.psyverse.fun/): 用 AI 创造经济价值。Create economic value with AI.
 - [蓝果短剧 / BlueFruit AI Drama](https://bluefruit.psyverse.fun/): 用 AI 创作短剧。Bring imagined worlds to life with AI.
 - [Platforms](https://platforms.psyverse.fun/): 借助社媒杠杆，放大个人叙事。Reach a wider audience through multilingual social media distribution.
-- [Psyverse Studio](https://psyverse.fun/studio): 在浏览器里按镜号比对分镜时间码并导出修改清单。Compare shot timings locally and export a change list.
+- [Psyverse Studio](https://psyverse.fun/studio): 浏览短片、分镜、音乐、游戏、文章和 AI 商业实验。Explore original films, storyboards, music, games, essays and AI business experiments.
+- [分镜校对 / Shot Timing Checker](https://psyverse.fun/shot-checker): 在浏览器里按镜号比对分镜时间码并导出修改清单。Compare shot timings locally and export a change list.
 - [Psyverse Continuity](https://github.com/gewenbo888/psyverse-continuity): 用开源工具离线保存和恢复创作流程。An open-source kit for preserving and recovering creative workflows offline.
 
 ## 十六章 / Chapters

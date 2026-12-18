@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="canonical" href="https://psyverse.fun/studio#tide-pilot"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'"><title>潮汐引航</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#041425;color:#e6ffff;display:grid;place-items:center;min-height:100dvh;font:4cqw system-ui}main{width:min(100vw,56.25dvh,500px);container-type:inline-size;background:radial-gradient(ellipse at 90% 0,#175d72,transparent 52%),#092238;overflow:hidden}
+section{padding:8cqw 6cqw;font:3.6cqw system-ui;height:177.777cqw}header,aside{display:flex;justify-content:space-between;align-items:center}small{color:#79e3df;font:bold 3cqw monospace;letter-spacing:.14em}h1{font-size:8cqw;letter-spacing:.09em;margin:1cqw 0}button{border:1px solid #56869a;background:#163c55;color:inherit;border-radius:4cqw;font:bold 4cqw system-ui;padding:2cqw 4cqw;cursor:pointer;touch-action:manipulation}button:active{background:#268380}aside{margin:4cqw 0;color:#b2d7e7}strong{font: bold 5cqw monospace;color:#ffda80}
+#sea{position:relative;display:grid;grid-template-columns:repeat(5,1fr);border-radius:5cqw;overflow:hidden;background:linear-gradient(145deg,#12617a,#093456);touch-action:none;box-shadow:0 3cqw 7cqw #00172b}
+i{display:grid;place-items:center;aspect-ratio:1;border:1px solid #93edff19;color:#75d7ec40;font:5cqw serif}
+.rock{background:linear-gradient(150deg,#93b5bd 28%,#587c92 29% 59%,#345068 60%);clip-path:polygon(10% 73%,17% 35%,44% 10%,75% 17%,94% 65%,71% 89%,30% 88%)}
+.pearl:before{content:'';width:6cqw;height:6cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,white,#ffc350 60%);box-shadow:0 0 5cqw #ffbd3a}
+.gate{color:#90fff0;font:bold 10cqw system-ui;background:#1ab7a939}
+svg{position:absolute;width:16%;margin:2%;transition:left .16s,top .16s;filter:drop-shadow(0 1cqw 1cqw #05253e)}
+p{text-align:center;color:#c4ecee;margin:5cqw 0}nav{display:flex;justify-content:center;gap:2cqw}nav button{width:18cqw;height:14cqw;font-size:7cqw}footer{text-align:center;font-size:3cqw;margin-top:4cqw;color:#8fb7c9}
+</style><main><section><header><div><small>TIDE PILOT / 01</small><h1>潮汐引航</h1></div><button id="reset">↻ 重开</button></header>
+<aside>剩余航次 <strong id="moves"></strong> 金珠 <strong id="count"></strong></aside>
+<div id="sea"><svg viewBox="0 0 60 60"><path fill="#ff7859" d="M5 41H56L45 53H16Z"/><path fill="#fff7de" d="M30 3V37H6ZM34 12L53 37H34Z"/><path stroke="#79ffff" stroke-width="3" fill="none" d="M4 54Q15 60 30 54Q45 60 56 54"/></svg></div>
+<p role="status"></p><nav></nav><footer>滑动或按方向键 · 遇礁石或边界才停船</footer></section></main>
+<script>
+const english=location.search==='?lang=en'
+const $=s=>document.querySelector(s),sea=$('#sea'),ship=$('svg'),rocks=[1,5,10,14,22],cells=Array.from({length:25},()=>sea.appendChild(document.createElement('i')))
+let pos,left,gems,end,start
+function reset(){pos=20;left=10;gems=new Set([16,19,7]);end='';draw()}
+function draw(){
+ cells.forEach((c,i)=>{c.className=rocks.includes(i)?'rock':gems.has(i)?'pearl':i===4?'gate':'';c.textContent=c.className==='gate'?'◎':c.className?'':'∿'})
+ ship.style.left=pos%5*20+'%';ship.style.top=Math.floor(pos/5)*20+'%'
+ $('#moves').textContent=left;$('#count').textContent=(3-gems.size)+'/3'
+ $('p').textContent=end||(english?(gems.size?'Collect 3 pearls and dock at ◎':'All aboard! Dock at ◎'):gems.size?'沿途收齐 3 颗金珠，再停靠右上角 ◎':'金珠已齐，驶向右上角 ◎')
+ document.querySelectorAll('nav button').forEach(b=>b.disabled=!!end)
+}
+function sail(d){
+ if(end)return
+ let old=pos
+ while(true){let n=pos+d;if(n<0||n>=25||rocks.includes(n)||Math.abs(n%5-pos%5)>1)break;pos=n;gems.delete(n)}
+ if(old===pos)return
+ left--;if(!gems.size&&pos===4)end=english?'Docked! Moves left: '+left:'成功靠港！余下 '+left+' 航次';else if(!left)end=english?'No more moves. Tap reset to try again.':'航次耗尽 · 点击重开再试';draw()
+}
+$('#reset').onclick=reset
+const dirs={ArrowLeft:-1,ArrowUp:-5,ArrowDown:5,ArrowRight:1}
+Object.values(dirs).forEach((d,i)=>{let b=$('nav').appendChild(document.createElement('button'));b.textContent='←↑↓→'[i];b.setAttribute('aria-label',['左 Left','上 Up','下 Down','右 Right'][i]);b.onclick=()=>sail(d)})
+onkeydown=e=>{if(Object.hasOwn(dirs,e.key)){e.preventDefault();if(!e.repeat)sail(dirs[e.key])}}
+sea.onpointerdown=e=>{sea.setPointerCapture(e.pointerId);start=e}
+sea.onpointerup=e=>{if(!start)return;let x=e.clientX-start.clientX,y=e.clientY-start.clientY;start=null;if(Math.max(Math.abs(x),Math.abs(y))>15)sail(Math.abs(x)>Math.abs(y)?Math.sign(x):5*Math.sign(y))}
+if (location.search === '?lang=en') {
+ document.documentElement.lang='en'
+ document.querySelector('h1').textContent='Tide Pilot'
+ document.querySelector('#reset').textContent='↻ Reset'
+ document.querySelector('aside').firstChild.textContent='Moves '
+ document.querySelector('#moves').nextSibling.textContent=' Pearls '
+ document.querySelector('footer').textContent='Swipe or use arrow keys. Reefs and edges stop the boat.'
+}
+reset()
+</script></html>

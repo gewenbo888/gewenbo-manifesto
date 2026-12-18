@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Psyverse Studio · 分镜时间码校对 | Shot Timing Checker</title>
+<meta name="description" content="在浏览器中逐镜对照两份分镜表，找出时长偏差、漏镜与重叠，导出修改清单。Compare two shot lists locally and export timing differences.">
+<link rel="canonical" href="https://psyverse.fun/shot-checker">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Psyverse Studio · 分镜时间码校对 | Shot Timing Checker">
+<meta property="og:description" content="比较两份分镜表，找出时间码差异。Compare shot timings in your browser.">
+<meta property="og:url" content="https://psyverse.fun/shot-checker">
+<meta property="og:image" content="https://psyverse.fun/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://psyverse.fun/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Psyverse Studio · Shot Timing Checker",
+  "url": "https://psyverse.fun/shot-checker",
+  "image": "https://psyverse.fun/og.png",
+  "description": "在浏览器中逐镜对照两份分镜表，找出时长偏差、漏镜与重叠，导出修改清单。Compare two shot lists locally and export timing differences.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["zh-CN", "en"],
+  "isPartOf": {"@id": "https://psyverse.fun/#website"}
+}
+</script>
+<style>
+* { box-sizing: border-box; }
+:root { --ink:#213c33; --green:#265e4d; --dim:#526a60; --line:#c7d4ce; --paper:#f5f7f5; --rust:#934420; }
+body { max-width:1120px; margin:auto; padding:0 clamp(18px,5vw,64px); background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,sans-serif; }
+a,summary { color:var(--green); text-underline-offset:4px; }
+header,footer,.row { display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:space-between; }
+header { padding:18px 0; border-bottom:1px solid var(--line); }
+header a { font:22px Georgia,serif; text-decoration:none; }
+header a:hover { text-decoration:underline; }
+nav { display:flex; gap:4px; }
+button { font:500 15px/1.4 system-ui,sans-serif; border:1px solid #8ea69c; color:var(--green); background:none; padding:10px 16px; min-height:44px; border-radius:5px; cursor:pointer; }
+nav button { border-color:transparent; padding:6px 11px; min-width:44px; font-size:14px; }
+button:hover { background:#e3ebe5; }
+button[aria-pressed=true],#check { background:var(--green); color:white; border-color:var(--green); }
+#check:hover { background:var(--ink); }
+button:disabled { opacity:.6; cursor:default; }
+:focus-visible { outline:3px solid #ae5422; outline-offset:3px; }
+h1,h2,p { margin:0; }
+h1 { font:500 clamp(31px,4.5vw,54px)/1.3 Georgia,"Songti SC",serif; margin:34px 0 12px; }
+h2 { font:500 26px/1.3 Georgia,"Songti SC",serif; }
+p,.muted { color:var(--dim); }
+p span { display:block; }
+html[data-lang="en"] .cn,html[data-lang="zh"] .en { display:none; }
+html:not([data-lang]) h2 .en { font-size:.8em; color:var(--dim); }
+html:not([data-lang]) p .en { font-size:15px; }
+details { font-size:15px; margin:12px 0; }
+summary { cursor:pointer; padding:6px 0; font-weight:500; }
+details p { margin:8px 0; max-width:54em; }
+code,textarea,.track { font-family:ui-monospace,monospace; }
+code { overflow-wrap:anywhere; }
+.cols,.metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin:14px 0 18px; }
+label { display:block; font-weight:600; margin:0 0 8px; }
+label b { font:14px ui-monospace,monospace; color:var(--green); padding-right:10px; }
+textarea { display:block; width:100%; resize:vertical; min-height:120px; height:244px; background:white; border:1px solid #a6bcb0; border-radius:4px; font-size:16px; line-height:1.35; padding:12px 15px; color:var(--ink); }
+.actions { justify-content:flex-start; gap:10px; }
+#result { margin-top:32px; border-top:1px solid var(--line); padding-top:22px; }
+#summary { margin-top:12px; overflow-wrap:anywhere; }
+.metrics { grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.metrics div { background:#e7efe9; padding:10px 14px; font-size:14px; }
+.metrics b { display:block; font:500 29px/1.3 Georgia,serif; }
+.metrics .warn { background:#f7eadf; color:var(--rust); }
+.track { display:flex; gap:2px; height:24px; margin:6px 0; font-size:12px; line-height:24px; text-align:center; }
+.track span { background:#d4e6dd; min-width:0; overflow:hidden; white-space:nowrap; }
+.track .changed { color:white; background:var(--rust); }
+#tracks { font-size:14px; }
+ul { padding:0; margin:20px 0; list-style:none; }
+li { padding:12px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+li span { display:block; font-size:14px; color:var(--dim); }
+footer { margin:26px 0; padding:22px 0; font-size:14px; border-top:1px solid var(--line); }
+@media(max-width:700px){
+  .cols { grid-template-columns:1fr; gap:12px; }
+  .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  textarea { height:165px; }
+  header { padding:10px 0; gap:4px; }
+  header a { font-size:18px; }
+  nav { gap:0; }
+  nav button { padding:6px; }
+  .actions button { flex:auto; }
+  h1 { margin-top:22px; }
+  html:not([data-lang]) h2 .en { display:block; }
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="/studio">← Psyverse Studio</a>
+  <nav aria-label="语言 / Language">
+    <button data-setlang="both">双语</button>
+    <button data-setlang="zh">中</button>
+    <button data-setlang="en">EN</button>
+  </nav>
+</header>
+<main>
+  <h1>Psyverse Studio</h1>
+  <h2><span class="cn">分镜时间码校对</span> <span class="en" lang="en">Shot timing checker</span></h2>
+  <p style="margin-top:12px"><span class="cn">同样是 45 秒，哪些镜头变了？对照两张分镜表，导出逐镜修改清单。</span><span class="en" lang="en">Both cuts run 45 seconds. Which shots changed? Compare the lists and export a report.</span></p>
+  <p><span class="cn">只在此浏览器内计算，不上传或自动保存表格。</span><span class="en" lang="en">Your lists stay in this tab. They are never uploaded or auto-saved.</span></p>
+  <details>
+    <summary><span class="cn">如何准备两份 CSV？</span> <span class="en" lang="en">CSV format</span></summary>
+    <p class="cn">每行填写镜号、起点和终点，用英文逗号隔开。可选表头为 <code>镜号,start_ms,end_ms</code> 或 <code>shot_id,start_ms,end_ms</code>。例如 <code>A01,0,3200</code> 表示镜头 A01 从 0 到 3200 毫秒。按播放顺序逐行填写，用同一个镜号匹配两个版本。</p>
+    <p class="en" lang="en">Enter one shot per line in playback order with the same IDs in both lists. Use an optional <code>shot_id,start_ms,end_ms</code> header. For example, <code>A01,0,3200</code> runs from 0 to 3,200 milliseconds.</p>
+    <p class="cn">镜号由 1–48 个汉字、英文字母、数字、下划线或短横线组成，区分大小写和前导零。时间为从 0 开始的整数毫秒，结束须晚于开始。每表最多 24 小时、1,000 镜、10 万字符。不支持带引号或额外列的 CSV。</p>
+    <p class="en" lang="en">IDs are case-sensitive, including leading zeros. Use 1–48 Chinese characters, ASCII letters, digits, underscores or hyphens. Enter nonnegative whole milliseconds with end after start. Limit each list to 24 hours, 1,000 shots and 100,000 characters. No quoted fields or extra columns.</p>
+  </details>
+  <noscript>请启用 JavaScript 后在本机校对。Enable JavaScript to compare lists locally.</noscript>
+  <div class="cols">
+    <div><label for="base"><b>01</b><span class="cn">基准分镜</span> <span class="en" lang="en">Reference</span></label>
+      <textarea id="base" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea></div>
+    <div><label for="draft"><b>02</b><span class="cn">待校版本</span> <span class="en" lang="en">Revision</span></label>
+      <textarea id="draft" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea></div>
+  </div>
+  <div class="row actions">
+    <button id="check"><span class="cn">校对时间码</span> <span class="en">Compare</span></button>
+    <button id="copy"><span class="cn">用基准表原样对照</span> <span class="en">Copy reference</span></button>
+    <button id="demo"><span class="cn">重载九镜示例</span> <span class="en">Load example</span></button>
+  </div>
+  <section id="result" aria-labelledby="heading">
+    <div class="row">
+      <h2 id="heading"><span class="cn">校对结果</span> <span class="en">Results</span></h2>
+      <button id="save" disabled><span class="cn">导出修改清单</span> <span class="en">Export</span> .txt</button>
+    </div>
+    <p id="summary" aria-live="polite"></p>
+    <div class="metrics" id="metrics"></div>
+    <div id="tracks"></div>
+    <ul id="issues"></ul>
+  </section>
+  <p><span class="cn">示例使用虚构的九镜分镜表。只检查时间码，有意留白和转场请人工确认。导出清单含镜号和偏差。</span><span class="en" lang="en">The example uses nine fictional shots. Only timecodes are checked. Review intentional gaps and transitions yourself. Reports include shot IDs and differences.</span></p>
+</main>
+<footer>
+  <a href="/studio"><span class="cn">返回作品选集</span> <span class="en">Back to Studio</span></a>
+  <a href="https://github.com/gewenbo888/psyverse-continuity" target="_blank" rel="noopener">Psyverse Continuity ↗</a>
+</footer>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+let lang = 'both';
+let dirty = false;
+let report = '';
+const t = (cn, en) => lang === 'zh' ? cn : lang === 'en' ? en : cn + ' / ' + en;
+function node(tag, text) {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  return item;
+}
+
+function parseList(text, label, issues) {
+  const rows = [], byId = new Map();
+  let invalid = false;
+  function error(message) {
+    invalid = true;
+    issues.push([label, message]);
+  }
+  if (text.length > 100000) {
+    error(t('超过 10 万字符', 'More than 100,000 characters'));
+    return null;
+  }
+  let first = true, count = 0;
+  for (const [i, line] of text.split(/\r\n?|\n/).entries()) {
+    if (!line.trim()) continue;
+    const fields = line.split(',').map(x => x.trim());
+    const header = first && /^(镜号|shot_id),start_ms,end_ms$/.test(fields.join(','));
+    first = false;
+    if (header) continue;
+    if (++count > 1000) {
+      error(t('超过 1,000 镜', 'More than 1,000 shots'));
+      break;
+    }
+    const [id, start, end] = fields;
+    const at = t('第 ' + (i + 1) + ' 行', 'Line ' + (i + 1)) + ' · ';
+    if (fields.length !== 3 || !/^[-A-Za-z0-9_\u3400-\u9fff]{1,48}$/.test(id)) {
+      error(at + t('列数或镜号不合法', 'Invalid columns or shot ID'));
+    } else if (byId.has(id)) {
+      error(at + t('重复镜号', 'Duplicate shot ID') + ' ' + id);
+    } else if (![start,end].every(x => /^\d+$/.test(x) && Number(x) <= 86400000) || Number(end) <= Number(start)) {
+      error(at + t('请输入有效的起止时间，单位为毫秒', 'Invalid range in milliseconds'));
+    } else {
+      const row = {id, start:Number(start), end:Number(end), duration:Number(end)-Number(start)};
+      byId.set(id, row);
+      rows.push(row);
+    }
+  }
+  if (!count) error(t('没有可校对的镜头', 'No shots to compare'));
+  if (invalid) return null;
+
+  const prefix = row => label + ' · ' + t('镜', 'Shot') + ' ' + row.id;
+  for (let i=1; i<rows.length; i++) {
+    if (rows[i].start < rows[i-1].start) issues.push([prefix(rows[i]), t('镜头顺序有误', 'Shot out of order')]);
+  }
+  // Track the furthest end so a short nested shot cannot create a spurious gap.
+  let covered = 0;
+  for (const row of [...rows].sort((a, b) => a.start - b.start)) {
+    if (row.start > covered) {
+      issues.push([prefix(row), t('镜头前有空档', 'Gap before shot') + ' ' + (row.start - covered) + ' ms']);
+    } else if (row.start < covered) {
+      issues.push([prefix(row), t('重叠', 'Overlap') + ' ' + (Math.min(covered, row.end) - row.start) + ' ms']);
+    }
+    covered = Math.max(covered, row.end);
+  }
+  return {rows, byId, end:covered};
+}
+
+function compare(base, draft) {
+  const issues = [];
+  const ref = t('基准', 'Reference'), rev = t('待校', 'Revision');
+  const a = parseList(base, ref, issues), b = parseList(draft, rev, issues);
+  if (!a || !b) return {issues, metrics:[], message:t('输入有误，请修正后重新校对。', 'Fix the input errors and compare again.')};
+  let duration = 0, position = 0, missing = 0, extra = 0;
+  const changed = new Set();
+  const range = row => row.start + '–' + row.end + ' ms';
+  const shot = row => t('镜', 'Shot') + ' ' + row.id + ' · ';
+  for (const row of a.rows) {
+    const pair = b.byId.get(row.id);
+    if (!pair) {
+      missing++;
+      issues.push([shot(row) + t('漏镜', 'Missing shot'), ref + ' ' + range(row)]);
+      continue;
+    }
+    if (pair.start === row.start && pair.end === row.end) continue;
+    position++;
+    const delta = pair.duration - row.duration;
+    let detail = t('位置偏移，时长相同', 'Moved, same duration');
+    if (delta) {
+      duration++;
+      changed.add(row.id);
+      detail = t('时长偏差', 'Duration change') + ' ' + (delta>0 ? '+' : '') + delta + ' ms';
+    }
+    issues.push([shot(row) + detail, ref + ' ' + range(row) + ' → ' + rev + ' ' + range(pair)]);
+  }
+  for (const row of b.rows) {
+    if (a.byId.has(row.id)) continue;
+    extra++;
+    issues.push([shot(row) + t('新增镜头', 'New shot'), rev + ' ' + range(row)]);
+  }
+  const ends = ref + ' ' + a.end + ' ms · ' + rev + ' ' + b.end + ' ms';
+  const message = ends + '　' + (issues.length
+    ? t('共 ' + issues.length + ' 项待核对。', issues.length + ' items to review.')
+    : t('逐镜时间码一致。', 'All shot timings match.'));
+  const metrics = [[t('时长偏差','Duration changes'),duration], [t('起止差异','Timing changes'),position],
+                   [t('漏镜','Missing shots'),missing], [t('新增镜头','New shots'),extra]];
+  return {message, issues, metrics, a, b, changed};
+}
+
+function drawTracks({a, b, changed}) {
+  if (!a || !changed.size || a.rows.length > 20 || b.rows.length > 20) return;
+  const tracks = el('tracks');
+  tracks.append(node('p', t('按各版总镜长等比排列。棕色标出时长有变化的镜头。', 'Bars show each shot’s share of its cut. Brown marks changed durations.')));
+  for (const [name, list] of [[t('基准','Reference'), a], [t('待校','Revision'), b]]) {
+    const line = node('div', '');
+    line.className = 'track';
+    line.setAttribute('aria-hidden', 'true');
+    for (const row of list.rows) {
+      const segment = node('span', row.id);
+      segment.style.flex = row.duration + ' 1 0';
+      segment.title = row.id + ' · ' + row.duration + ' ms';
+      if (changed.has(row.id)) segment.className = 'changed';
+      line.append(segment);
+    }
+    tracks.append(node('div', name), line);
+  }
+}
+
+function render() {
+  for (const id of ['metrics','issues','tracks']) el(id).replaceChildren();
+  el('save').disabled = true;
+  report = '';
+  if (dirty) {
+    el('summary').textContent = t('表格已修改，请重新校对。', 'List edited. Compare again to refresh the results.');
+    return;
+  }
+  const result = compare(el('base').value, el('draft').value);
+  el('summary').textContent = result.message;
+  const lines = ['Psyverse Studio', result.message];
+  for (const [key, value] of result.metrics) {
+    const item = node('div',key);
+    item.prepend(node('b',value));
+    if (value) item.className = 'warn';
+    el('metrics').append(item);
+    lines.push(key + ' ' + value);
+  }
+  drawTracks(result);
+  for (const [heading,detail] of result.issues) {
+    const item = node('li',heading);
+    item.append(node('span',detail));
+    el('issues').append(item);
+    lines.push('',heading,detail);
+  }
+  if (result.metrics.length) {
+    report = lines.join('\r\n');
+    el('save').disabled = false;
+  }
+}
+function selectLanguage(value) {
+  lang = ['zh','en'].includes(value) ? value : 'both';
+  const root = document.documentElement;
+  if (lang === 'both') root.removeAttribute('data-lang');
+  else root.dataset.lang = lang;
+  root.lang = lang === 'en' ? 'en' : 'zh-CN';
+  for (const button of document.querySelectorAll('[data-setlang]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.setlang === lang));
+  }
+  render();
+}
+function example(durations) {
+  let start = 0;
+  return ['shot_id,start_ms,end_ms', ...durations.map((seconds, i) => {
+    const end = start + seconds * 1000;
+    const line = [i + 1, start, end].join(',');
+    start = end;
+    return line;
+  })].join('\n');
+}
+const original = example([3,5,5,6,6,5,6,5,4]);
+const revision = example(Array(9).fill(5));
+function run() {
+  dirty = false;
+  render();
+}
+function loadExample() {
+  el('base').value = original;
+  el('draft').value = revision;
+  run();
+}
+for (const button of document.querySelectorAll('[data-setlang]')) {
+  button.onclick = () => {
+    selectLanguage(button.dataset.setlang);
+    try { localStorage.setItem('mft-lang', lang); } catch {}
+  };
+}
+for (const id of ['base','draft']) {
+  el(id).oninput = () => { dirty = true; render(); };
+}
+el('check').onclick = run;
+el('demo').onclick = () => {
+  if ((el('base').value !== original || ![original,revision].includes(el('draft').value)) &&
+      !confirm(t('用示例替换两张表？当前输入会丢失。', 'Replace both lists with the example? Your changes will be lost.'))) return;
+  loadExample();
+};
+el('copy').onclick = () => {
+  if (el('draft').value && el('draft').value !== revision && el('draft').value !== el('base').value &&
+      !confirm(t('用基准表覆盖待校版本？', 'Overwrite the revision with the reference?'))) return;
+  el('draft').value = el('base').value;
+  run();
+};
+el('save').onclick = () => {
+  if (!report) return;
+  const url = URL.createObjectURL(new Blob(['\uFEFF',report], {type:'text/plain;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'shot-review.txt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+};
+let initial = 'both';
+try { initial = localStorage.getItem('mft-lang'); } catch {}
+el('base').value = original;
+el('draft').value = revision;
+selectLanguage(initial);
+</script>
+</body>
+</html>
