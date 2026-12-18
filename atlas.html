@@ -528,7 +528,7 @@ footer a:hover { color: var(--gold); }
   <div class="hero">
     <h1><span class="cn">全图</span><span class="en pub-title-en">The <em>Atlas</em></span></h1>
     <div class="hero-side">
-      <div class="atlas-stat"><span class="num" id="stat-projects">—</span><span class="stat-label"><span class="cn">已发布项目</span><span class="en">Sites shipped</span></span></div>
+      <div class="atlas-stat"><span class="num" id="stat-projects">—</span><span class="stat-label"><span class="cn">目录项目</span><span class="en">Listed sites</span></span></div>
       <div class="atlas-stat"><span class="num" id="stat-views">—</span><span class="stat-label"><span class="cn">累计访问</span><span class="en">Total pageviews</span></span></div>
       <div class="atlas-stat"><span class="num" id="stat-today">—</span><span class="stat-label"><span class="cn">今日访问</span><span class="en">Today</span></span></div>
     </div>
@@ -1365,7 +1365,12 @@ function showProjects(snapshot, state) {
     return { ...p, today: sameDay ? p.today : null, title, group, subdomain, searchText };
   });
 
-  document.getElementById('stat-projects').textContent = projects.length;
+  // Keep untracked sites searchable without inflating the homepage traffic count.
+  const counter = document.getElementById('stat-projects');
+  counter.textContent = live ? snapshot.projects.length : projects.length;
+  const label = counter.nextElementSibling;
+  label.querySelector('.cn').textContent = live ? '已统计项目' : '目录项目';
+  label.querySelector('.en').textContent = live ? 'Tracked sites' : 'Listed sites';
   for (const [id, field] of [['stat-views', 'total'], ['stat-today', 'today']]) {
     const counter = document.getElementById(id);
     const available = live && (field !== 'today' || sameDay);
