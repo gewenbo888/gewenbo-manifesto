@@ -1384,7 +1384,7 @@ function showProjects(snapshot, state) {
 }
 async function load(force = false) {
   const saved = readSnapshot();
-  if (!force && saved && Date.now() - saved.time < 300000 &&
+  if (!force && saved && !saved.stale && Date.now() - saved.time < 300000 &&
       new Date(saved.time).toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10)) {
     showProjects(saved, 'ready');
     return;
@@ -1398,9 +1398,13 @@ async function load(force = false) {
     if (!response.ok) throw new Error('Statistics unavailable');
     const data = await response.json();
     if (!Array.isArray(data.projects) || !data.projects.length) throw new Error('Empty overview');
-    const snapshot = { projects: data.projects, time: Date.parse(data.asOf) || Date.now() };
+    const snapshot = { projects: data.projects, time: Date.parse(data.asOf) || Date.now(), stale: Boolean(data.stale) };
+    if (saved && saved.time > snapshot.time) {
+      showProjects(saved, 'offline');
+      return;
+    }
     try { localStorage.setItem(cacheKey, JSON.stringify(snapshot)); } catch { /* Optional cache. */ }
-    showProjects(snapshot, 'ready');
+    showProjects(snapshot, snapshot.stale ? 'offline' : 'ready');
   } catch {
     showProjects(saved, 'offline');
   } finally {

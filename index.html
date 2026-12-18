@@ -4785,7 +4785,8 @@ section:nth-of-type(17) { --atmo: rgba(143, 111, 43,0.06); } /* Coda       · go
   try {
     const response = await fetch('https://dashboard.psyverse.fun/api/stats');
     if (!response.ok) return;
-    const { projects } = await response.json();
+    const { projects, stale } = await response.json();
+    if (stale) return;
     if (!Array.isArray(projects) || !projects.length ||
         !projects.every(p => Number.isFinite(p.total) && Number.isFinite(p.today))) return;
     document.getElementById('pulse-sites').textContent = projects.length;
