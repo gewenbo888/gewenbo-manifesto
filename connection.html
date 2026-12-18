@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>连接检查 · Psyverse</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f5;color:#23372e;font:16px/1.7 system-ui,sans-serif}
+main{width:min(660px,90%);margin:7vh auto}
+small{letter-spacing:.14em;color:#39654e}
+h1{font:500 clamp(32px,6vw,48px)/1.25 Georgia,serif;margin:.5em 0}
+p{color:#496056}
+nav{display:flex;gap:1em;flex-wrap:wrap;margin:1.5em 0}
+a{color:#28513c;text-underline-offset:5px}
+button{background:#28513c;color:white;border:0;border-radius:6px;padding:.6em 1em;font:inherit;cursor:pointer}
+button:disabled{opacity:.6}
+ul{padding:0;border-top:1px solid #b3c7bb}
+li{display:flex;justify-content:space-between;gap:.8rem;border-bottom:1px solid #cbd9d0;padding:.8em 0;align-items:center}
+output{font-size:14px;text-align:right;overflow-wrap:anywhere}
+[data-bad]{color:#a33625}
+#stamp{font-size:14px;color:#496056}
+</style>
+</head>
+<body>
+<main>
+<small>PSYVERSE · 连接检查</small>
+<h1>主站可以访问吗？</h1>
+<p>从当前网络检查主站和备用入口。主站打不开时，可先用备用入口阅读。遇到证书警告，请勿跳过。</p>
+<nav><a href="https://psyverse.fun/">主站首页 ↗</a><a href="https://gewenbo-manifesto.vercel.app/">备用首页 ↗</a><a href="https://manifesto.psyverse.fun/">备用域名 ↗</a></nav>
+<button id="run" type="button">重新检测</button>
+<ul id="results"></ul>
+<p id="summary" role="status"></p>
+<div id="stamp"></div>
+<p>这里只检查当前设备能否读取页面，无法代替 Google 的站点地图报告。结果仅在本页显示。</p>
+<noscript>请启用 JavaScript 进行检测，或直接使用上方链接。</noscript>
+</main>
+<script>
+const root = 'https://psyverse.fun/';
+const home = text => {
+  if (!text.includes('name="google-site-verification"') || !text.includes('id="book-title"')) throw Error('首页内容异常');
+};
+const tests = [
+  ['主站首页', root, home],
+  ['备用首页', 'https://gewenbo-manifesto.vercel.app/', home],
+  ['备用域名', 'https://manifesto.psyverse.fun/', home],
+  ['抓取规则', root+'robots.txt', text=>{
+    if(!text.split(/\r?\n/).some(line=>line.trim()==='Sitemap: '+root+'sitemap.xml')) throw Error('缺少地图地址');
+  }],
+  ['XML 地图',root+'sitemap.xml',text=>{
+    const xml=new DOMParser().parseFromString(text,'application/xml');
+    if(xml.documentElement.localName!=='urlset'||xml.querySelector('parsererror')) throw Error('XML 解析失败');
+    return Array.from(xml.querySelectorAll('url > loc'),l=>l.textContent.trim());
+  }],
+  ['文本地图',root+'sitemap.txt',text=>text.trim().split(/\r?\n/)]
+];
+const button=document.querySelector('#run'),summary=document.querySelector('#summary');
+async function check([name,url,validate]){
+  const row=document.createElement('li'),out=document.createElement('output');
+  row.append(name,out);
+  document.querySelector('#results').append(row);
+  out.textContent='检测中…';
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000),start=performance.now();
+  try{
+    const res=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal});
+    if(res.status!==200)throw Error('HTTP '+res.status);
+    const urls=validate(await res.text());
+    if(urls && (!urls.includes(root)||new Set(urls).size!==urls.length||urls.some(u=>!u.startsWith(root))))throw Error('网址列表异常');
+    out.textContent='200 · '+Math.round(performance.now()-start)+' ms'+(urls?' · '+urls.length+' 页':'');
+    return urls || true;
+  }catch(err){
+    out.dataset.bad='';
+    out.textContent=ctrl.signal.aborted?'超时':err instanceof TypeError?'连接、跳转或跨域错误':err.message;
+    return false;
+  }finally{clearTimeout(timer)}
+}
+async function run(){
+  button.disabled=true;
+  document.querySelector('#results').replaceChildren();
+  document.querySelector('#stamp').textContent=new Date().toISOString();
+  summary.textContent='正在检测…';
+  const [main,backup,alias,robots,xml,txt]=await Promise.all(tests.map(check));
+  if(!main)summary.textContent=backup||alias?'主站未通过，请使用上方检测成功的备用入口。':'三个入口均未通过，请换另一条网络复测。';
+  else if(!robots||!xml||!txt)summary.textContent='首页可访问，但部分抓取文件未通过。';
+  else if(xml.length!==txt.length||xml.some(u=>!txt.includes(u)))summary.textContent='两份地图的网址不一致。';
+  else summary.textContent='主站和抓取文件均可读取，两份地图一致。'+(backup&&alias?'':'部分备用入口未通过。');
+  button.disabled=false;
+}
+button.addEventListener('click',run);
+run();
+</script>
+</body>
+</html>
