@@ -14,12 +14,14 @@
 <meta property="og:description" content="繁星永恒会（繁星会，Psyverse）的创始纲领《源代码》共十六章，从一使命、三大原则到六大领域与十六愿景。阅读中英文全文，探索 AI for Money、蓝果短剧、Platforms、Psyverse Studio 和 Psyverse Continuity。" />
 <meta property="og:type" content="website" />
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
-<script defer src="https://analytics-dashboard-two-blue.vercel.app/tracker.js"></script>
+<!-- online only -->
+<script async src="https://analytics-dashboard-two-blue.vercel.app/tracker.js"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,500&family=Noto+Serif+SC:wght@200;300;400;500;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap" />
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,500&family=Noto+Serif+SC:wght@200;300;400;500;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap" /></noscript>
+<!-- end online -->
 <style>
 :root {
   --bg: #f6f1e6;
@@ -2750,8 +2752,14 @@ section:nth-of-type(17) { --atmo: rgba(143, 111, 43,0.06); } /* Coda       · go
 <link rel="stylesheet" href="/society.css" />
 <script src="/edition.js" defer></script>
 <script src="/worldview.js" defer></script>
+<script>
+if ('serviceWorker' in navigator && ['psyverse.fun','localhost','127.0.0.1'].includes(location.hostname)) {
+  navigator.serviceWorker.register('/read-sw.js').catch(() => {});
+}
+</script>
 </head>
 <body class="archive-home society-home">
+<!-- reading-copy -->
 
 <!-- ═══════ TOP BAR ═══════ -->
 <a class="skip-link" href="#main-content">跳至正文 / Skip to content</a>
@@ -4814,6 +4822,7 @@ section:nth-of-type(17) { --atmo: rgba(143, 111, 43,0.06); } /* Coda       · go
   <span class="stat"><b id="pulse-today"></b><span class="cn">今日访问</span><span class="en">Today</span></span>
   <a class="enter" href="/atlas"><span class="cn">项目图谱</span><span class="en">Atlas</span> →</a>
 </aside>
+<!-- online only -->
 <script>
 (async () => {
   try {
@@ -4833,6 +4842,7 @@ section:nth-of-type(17) { --atmo: rgba(143, 111, 43,0.06); } /* Coda       · go
   }
 })();
 </script>
+<!-- end online -->
 
 </main>
 <footer class="edition">

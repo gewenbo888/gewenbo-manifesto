@@ -84,3 +84,9 @@ The Fifteen Belief Aggregations homepage catalogue also restores the original th
 The opening mission now uses an indexed serif reading introduction below the retained animated cover. The Creator/Seeker section restores the original framed diptych, large Chinese glyphs, direction labels, central join, and original text hierarchy, stacked safely on phones.
 
 Third homepage chapter: restored the original Truth / Goodness / Beauty triangle, large serif characters and three-row text hierarchy. SVG viewport includes the outer labels.
+
+### Reading through a connection failure
+
+After a successful browser visit, the homepage and Studio can use a cached public copy for up to seven days. Online content takes priority. A network failure, a 5xx response or a wait over 4.5 seconds can show the dated copy with retry and mirror links. First-time visitors and browsers without storage can open [the alternate homepage](https://manifesto.psyverse.fun/) or [the connection test](https://manifesto.psyverse.fun/connection). A shared hosting outage can affect both domains.
+
+The worker handles only the two clean navigation paths and a fixed list of public assets. It skips diagnostics, query strings, payment data and APIs. Run `node scripts/check-connection.mjs` on the affected network for uncached connection timings. A zero TLS verification result alone cannot prove a handshake completed. Check the HTTP status, handshake time and exit code together.
