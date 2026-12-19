@@ -894,6 +894,7 @@ const PSYVERSE_MAP = {
   'gov.psyverse.fun': 'govpulse-x402',
   'kalshi.psyverse.fun': 'kalshipulse-x402',
   'vat.psyverse.fun': 'vatpulse-x402',
+  'cve.psyverse.fun': 'cvepulse-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -991,7 +992,7 @@ const categoryProjects = {
     'mcp-shield-x402', 'x402-launch-kit', 'shipguard-x402', 'skillguard-x402',
     'namescope-x402', 'depguard-x402', 'mailpulse-x402', 'cloudpulse-x402',
     'schemapulse-x402', 'asc-config-x402', 'errorpulse-x402', 'triagepulse-x402',
-    'consentpulse-x402', 'canaryhook-x402',
+    'consentpulse-x402', 'canaryhook-x402', 'cvepulse-x402',
   ],
   'Data & Research': [
     'hypothesis-protocol', 'global-atlas-lake', 'y-haplogroups', 'gear-rank',
@@ -1043,6 +1044,7 @@ const keywords = {
   'govpulse-x402': '政府采购 联邦合同 USASpending SAM UEI 联邦公报 法规 GovCon federal contracts regulations',
   'kalshipulse-x402': '预测市场 Kalshi Polymarket 套利 订单簿 VWAP 滑点 概率 CFTC prediction markets arbitrage orderbook',
   'vatpulse-x402': '欧盟税号 VIES VAT 反向征税 IBAN BIC SEPA 欧洲央行汇率 合规 发票 EU VAT reverse charge compliance',
+  'cvepulse-x402': 'CVE 漏洞 活跃利用 CISA KEV FIRST EPSS NVD CVSS OSV 补丁 勒索软件 安全审计 SOC2 DevSecOps exploit triage',
 };
 
 function normalizeSearch(text) {
@@ -1266,6 +1268,7 @@ const TITLE_OVERRIDES = {
   'govpulse-x402': 'GovPulse x402 · 零密钥美国 USASpending.gov v2 联邦合同检索、12位 SAM UEI 承包商画像与 Federal Register 法规/征求意见倒计时 ($0.002–$0.003 Base USDC)',
   'kalshipulse-x402': 'KalshiPulse x402 · 零密钥美国 CFTC Kalshi 预测市场赔率、二元 L2 订单簿 VWAP 滑点与 Polymarket 跨平台套利雷达 ($0.002–$0.005 Base USDC)',
   'vatpulse-x402': 'VatPulse x402 · 零密钥欧盟 VIES 税号核验、ISO 13616 IBAN/BIC/SEPA 校验与欧洲央行 EuroFX B2B 反向征税发票合规 ($0.002–$0.005 Base USDC)',
+  'cvepulse-x402': 'CVEPulse x402 · 零密钥 CISA KEV 活跃利用漏洞、FIRST EPSS 30 天利用概率、NVD CVSS 与 OSV 补丁分级 ($0.002–$0.004 Base USDC)',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
