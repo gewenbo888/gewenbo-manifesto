@@ -896,6 +896,7 @@ const PSYVERSE_MAP = {
   'vat.psyverse.fun': 'vatpulse-x402',
   'cve.psyverse.fun': 'cvepulse-x402',
   'tariff.psyverse.fun': 'tariffpulse-x402',
+  'doc.psyverse.fun': 'docpulse-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -993,7 +994,7 @@ const categoryProjects = {
     'mcp-shield-x402', 'x402-launch-kit', 'shipguard-x402', 'skillguard-x402',
     'namescope-x402', 'depguard-x402', 'mailpulse-x402', 'cloudpulse-x402',
     'schemapulse-x402', 'asc-config-x402', 'errorpulse-x402', 'triagepulse-x402',
-    'consentpulse-x402', 'canaryhook-x402', 'cvepulse-x402',
+    'consentpulse-x402', 'canaryhook-x402', 'cvepulse-x402', 'docpulse-x402',
   ],
   'Data & Research': [
     'hypothesis-protocol', 'global-atlas-lake', 'y-haplogroups', 'gear-rank',
@@ -1047,6 +1048,7 @@ const keywords = {
   'vatpulse-x402': '欧盟税号 VIES VAT 反向征税 IBAN BIC SEPA 欧洲央行汇率 合规 发票 EU VAT reverse charge compliance',
   'cvepulse-x402': 'CVE 漏洞 活跃利用 CISA KEV FIRST EPSS NVD CVSS OSV 补丁 勒索软件 安全审计 SOC2 DevSecOps exploit triage',
   'tariffpulse-x402': '关税 税率 USITC HTS 海关 跨境电商 落地成本 自由贸易协定 USMCA FTA MPF HMF De Minimis 进口增值税 tariff customs landed cost',
+  'docpulse-x402': '文档 表格 提取 Word Excel PDF 表单 AcroForm 修复 XRef docx xlsx table extraction pdf repair',
 };
 
 function normalizeSearch(text) {
@@ -1272,6 +1274,7 @@ const TITLE_OVERRIDES = {
   'vatpulse-x402': 'VatPulse x402 · 零密钥欧盟 VIES 税号核验、ISO 13616 IBAN/BIC/SEPA 校验与欧洲央行 EuroFX B2B 反向征税发票合规 ($0.002–$0.005 Base USDC)',
   'cvepulse-x402': 'CVEPulse x402 · 零密钥 CISA KEV 活跃利用漏洞、FIRST EPSS 30 天利用概率、NVD CVSS 与 OSV 补丁分级 ($0.002–$0.004 Base USDC)',
   'tariffpulse-x402': 'TariffPulse x402 · 零密钥美国 USITC HTS 关税编码检索、FTA/MPF/HMF 税费、22 国最低免税额与多 SKU 落地成本分摊 ($0.002–$0.005 Base USDC)',
+  'docpulse-x402': 'DocPulse x402 · 零依赖纯 Node DOCX/XLSX 表格提取、PDF AcroForm 表单字段检查与损坏 PDF XRef 修复 ($0.002–$0.003 Base USDC)',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
