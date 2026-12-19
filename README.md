@@ -32,6 +32,21 @@ Every section includes a distinct geometric motif — a single dot for One, a du
 - [Live Site](https://gewenbo-manifesto.vercel.app)
 - [GitHub Repository](https://github.com/gewenbo888/gewenbo-manifesto)
 
+## x402 APIs — Listed on PayAPI Market
+
+Settlement-verified listings (verified badge, paid check 14 Dec 2026). Agents can search them at https://payapi.market/mcp
+
+[![Settlement-verified on PayAPI Market](https://payapi.market/badge/chargebackshield-visa-ce3-0-dispute-dossier-pdf.svg)](https://payapi.market/api/chargebackshield-visa-ce3-0-dispute-dossier-pdf)
+[![Settlement-verified on PayAPI Market](https://payapi.market/badge/clauseradar-x402-contract-red-flag-redline-api.svg)](https://payapi.market/api/clauseradar-x402-contract-red-flag-redline-api)
+[![Settlement-verified on PayAPI Market](https://payapi.market/badge/filingpulse-sec-edgar-gleif-kyb-dossier.svg)](https://payapi.market/api/filingpulse-sec-edgar-gleif-kyb-dossier)
+[![Settlement-verified on PayAPI Market](https://payapi.market/badge/invoicemint-deterministic-a4-pdf-invoice-api.svg)](https://payapi.market/api/invoicemint-deterministic-a4-pdf-invoice-api)
+[![Settlement-verified on PayAPI Market](https://payapi.market/badge/leadpulse-x402-b2b-company-enrichment.svg)](https://payapi.market/api/leadpulse-x402-b2b-company-enrichment)
+[![Settlement-verified on PayAPI Market](https://payapi.market/badge/pricecraft-saas-pricing-teardown-ppp-architect.svg)](https://payapi.market/api/pricecraft-saas-pricing-teardown-ppp-architect)
+[![Settlement-verified on PayAPI Market](https://payapi.market/badge/promptgate-x402-indirect-prompt-injection-firewall.svg)](https://payapi.market/api/promptgate-x402-indirect-prompt-injection-firewall)
+[![Settlement-verified on PayAPI Market](https://payapi.market/badge/triagepulse-x402-feedback-github-issue-auto-triage.svg)](https://payapi.market/api/triagepulse-x402-feedback-github-issue-auto-triage)
+
+Badge meaning: https://payapi.market/verified-badge
+
 ## Local preview
 
 Requires Node.js 20 or later. No dependency installation is needed.
