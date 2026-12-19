@@ -897,6 +897,7 @@ const PSYVERSE_MAP = {
   'cve.psyverse.fun': 'cvepulse-x402',
   'tariff.psyverse.fun': 'tariffpulse-x402',
   'doc.psyverse.fun': 'docpulse-x402',
+  'sprint.psyverse.fun': 'sprintpulse-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -995,6 +996,7 @@ const categoryProjects = {
     'namescope-x402', 'depguard-x402', 'mailpulse-x402', 'cloudpulse-x402',
     'schemapulse-x402', 'asc-config-x402', 'errorpulse-x402', 'triagepulse-x402',
     'consentpulse-x402', 'canaryhook-x402', 'cvepulse-x402', 'docpulse-x402',
+    'sprintpulse-x402',
   ],
   'Data & Research': [
     'hypothesis-protocol', 'global-atlas-lake', 'y-haplogroups', 'gear-rank',
@@ -1049,6 +1051,7 @@ const keywords = {
   'cvepulse-x402': 'CVE 漏洞 活跃利用 CISA KEV FIRST EPSS NVD CVSS OSV 补丁 勒索软件 安全审计 SOC2 DevSecOps exploit triage',
   'tariffpulse-x402': '关税 税率 USITC HTS 海关 跨境电商 落地成本 自由贸易协定 USMCA FTA MPF HMF De Minimis 进口增值税 tariff customs landed cost',
   'docpulse-x402': '文档 表格 提取 Word Excel PDF 表单 AcroForm 修复 XRef docx xlsx table extraction pdf repair',
+  'sprintpulse-x402': '敏捷 冲刺 迭代 速率 周期 DORA 阻塞 依赖图 负载分配 sprint velocity cycle time blocker graph',
 };
 
 function normalizeSearch(text) {
@@ -1275,6 +1278,7 @@ const TITLE_OVERRIDES = {
   'cvepulse-x402': 'CVEPulse x402 · 零密钥 CISA KEV 活跃利用漏洞、FIRST EPSS 30 天利用概率、NVD CVSS 与 OSV 补丁分级 ($0.002–$0.004 Base USDC)',
   'tariffpulse-x402': 'TariffPulse x402 · 零密钥美国 USITC HTS 关税编码检索、FTA/MPF/HMF 税费、22 国最低免税额与多 SKU 落地成本分摊 ($0.002–$0.005 Base USDC)',
   'docpulse-x402': 'DocPulse x402 · 零依赖纯 Node DOCX/XLSX 表格提取、PDF AcroForm 表单字段检查与损坏 PDF XRef 修复 ($0.002–$0.003 Base USDC)',
+  'sprintpulse-x402': 'SprintPulse x402 · 零依赖敏捷冲刺速率预测、DORA 交付周期分位数与依赖阻塞图负载分配 ($0.002–$0.003 Base USDC)',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
