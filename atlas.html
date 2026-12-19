@@ -889,6 +889,7 @@ const PSYVERSE_MAP = {
   'calendar.psyverse.fun': 'calendarpulse-x402',
   'fx.psyverse.fun': 'fxpulse-x402',
   'brasil.psyverse.fun': 'brasilpulse-x402',
+  'china.psyverse.fun': 'chinapulse-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -942,7 +943,7 @@ const categoryProjects = {
     'tokenrisk-x402', 'nichepulse-x402', 'offerpulse-x402', 'perppulse-x402',
     'marketpulse-x402', 'bountypulse-x402', 'receiptproof-x402', 'coinchart-x402',
     'swappulse-x402', 'quantpulse-x402', 'solswap-x402', 'fundpulse-x402',
-    'fxpulse-x402', 'brasilpulse-x402',
+    'fxpulse-x402', 'brasilpulse-x402', 'chinapulse-x402',
   ],
   'Science & Technology': [
     'litho-psyverse', 'grand-unification', 'critical-path-of-reality', 'dimension',
@@ -1033,6 +1034,7 @@ const keywords = {
   'weatherpulse-x402': '天气 气象 天气预报 weather forecast',
   'fxpulse-x402': '外汇 汇率 货币 exchange rate',
   'brasilpulse-x402': '巴西 CNPJ 企业核验 税号 Pix Selic Brazil KYB',
+  'chinapulse-x402': '中国 宏观 PMI CPI M2 A股 港股 节假日 调休 统一社会信用代码 China NBS USCC',
 };
 
 function normalizeSearch(text) {
@@ -1251,6 +1253,7 @@ const TITLE_OVERRIDES = {
   'calendarpulse-x402': 'CalendarPulse x402 · 零密钥全球 110+ 国银行节假日、T+1/T+2 结算工作日求解器与 DST 全球交易所开闭市状态 ($0.001–$0.002 Base USDC)',
   'fxpulse-x402': 'FxPulse x402 · 零密钥 ECB + 200+ 币种实时汇率换算、ISO 4217 最小精度取整、30d 波动率与美国财政部基准利率/报税汇率 ($0.001–$0.002 Base USDC)',
   'brasilpulse-x402': 'BrasilPulse x402 · 零密钥巴西 CNPJ 企业尽调（BrasilAPI + ReceitaWS 容灾）、CEP/IBGE + Mercosul NCM 关税与央行 Selic/CDI/ISPB Pix 银行目录 ($0.001–$0.002 Base USDC)',
+  'chinapulse-x402': 'ChinaPulse x402 · 零密钥中国国家统计局宏观 (PMI/CPI/PPI/M2/GDP/海关)、实时 A 股/港股/中概行情、国务院节假日/调休时钟与 GB 32100 统一社会信用代码 KYB ($0.001–$0.002 Base USDC)',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
