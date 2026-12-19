@@ -895,6 +895,7 @@ const PSYVERSE_MAP = {
   'kalshi.psyverse.fun': 'kalshipulse-x402',
   'vat.psyverse.fun': 'vatpulse-x402',
   'cve.psyverse.fun': 'cvepulse-x402',
+  'tariff.psyverse.fun': 'tariffpulse-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -948,7 +949,7 @@ const categoryProjects = {
     'tokenrisk-x402', 'nichepulse-x402', 'offerpulse-x402', 'perppulse-x402',
     'marketpulse-x402', 'bountypulse-x402', 'receiptproof-x402', 'coinchart-x402',
     'swappulse-x402', 'quantpulse-x402', 'solswap-x402', 'fundpulse-x402',
-    'fxpulse-x402', 'brasilpulse-x402', 'chinapulse-x402', 'vatpulse-x402',
+    'fxpulse-x402', 'brasilpulse-x402', 'chinapulse-x402', 'vatpulse-x402', 'tariffpulse-x402',
   ],
   'Science & Technology': [
     'litho-psyverse', 'grand-unification', 'critical-path-of-reality', 'dimension',
@@ -1045,6 +1046,7 @@ const keywords = {
   'kalshipulse-x402': '预测市场 Kalshi Polymarket 套利 订单簿 VWAP 滑点 概率 CFTC prediction markets arbitrage orderbook',
   'vatpulse-x402': '欧盟税号 VIES VAT 反向征税 IBAN BIC SEPA 欧洲央行汇率 合规 发票 EU VAT reverse charge compliance',
   'cvepulse-x402': 'CVE 漏洞 活跃利用 CISA KEV FIRST EPSS NVD CVSS OSV 补丁 勒索软件 安全审计 SOC2 DevSecOps exploit triage',
+  'tariffpulse-x402': '关税 税率 USITC HTS 海关 跨境电商 落地成本 自由贸易协定 USMCA FTA MPF HMF De Minimis 进口增值税 tariff customs landed cost',
 };
 
 function normalizeSearch(text) {
@@ -1269,6 +1271,7 @@ const TITLE_OVERRIDES = {
   'kalshipulse-x402': 'KalshiPulse x402 · 零密钥美国 CFTC Kalshi 预测市场赔率、二元 L2 订单簿 VWAP 滑点与 Polymarket 跨平台套利雷达 ($0.002–$0.005 Base USDC)',
   'vatpulse-x402': 'VatPulse x402 · 零密钥欧盟 VIES 税号核验、ISO 13616 IBAN/BIC/SEPA 校验与欧洲央行 EuroFX B2B 反向征税发票合规 ($0.002–$0.005 Base USDC)',
   'cvepulse-x402': 'CVEPulse x402 · 零密钥 CISA KEV 活跃利用漏洞、FIRST EPSS 30 天利用概率、NVD CVSS 与 OSV 补丁分级 ($0.002–$0.004 Base USDC)',
+  'tariffpulse-x402': 'TariffPulse x402 · 零密钥美国 USITC HTS 关税编码检索、FTA/MPF/HMF 税费、22 国最低免税额与多 SKU 落地成本分摊 ($0.002–$0.005 Base USDC)',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
