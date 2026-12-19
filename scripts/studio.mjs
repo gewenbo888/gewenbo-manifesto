@@ -15,37 +15,110 @@ const groups = {
   channels: ['频道与主页', 'Channels & profiles']
 };
 const items = JSON.parse(readFileSync(file('studio-links.json'), 'utf8'));
-const platforms = new Set(), addresses = new Set(), titles = new Set(), ids = new Set(Object.keys(groups));
+// Pipe a JSON array of reviewed public entries to --check for an offline dry run.
+const args = process.argv.slice(2);
+assert.ok(!args.length || (args.length === 1 && ['--check','--write'].includes(args[0])), 'Use --check OR --write');
+const checking = args[0] === '--check';
+const pending = checking ? JSON.parse(readFileSync(0,'utf8')) : [];
+assert.ok(Array.isArray(pending) && (!checking || pending.length), 'Expected a nonempty JSON array');
+const archived = {
+  'morning-transfer':'audio', 'one-second':'audio', 'conversion-rate':'screen', 'a-light-please':'screen',
+  'tide-pilot':'games', 'shot-timer':'tools', 'locale-check':'tools', 'merged-fix':'learning',
+  'model-cost':'learning', 'ticket-routing':'ai', 'bundle-check':'ai', 'seven-days':'ai'
+};
+const platforms = new Set(), addresses = new Set(), titles = new Set();
+const ids = new Set([...Object.keys(groups), ...Object.keys(archived)]);
 const fields = ['id','category','platform','title','titleEn','url','urlEn','links','blurb','blurbEn','expiresAt'];
+// Validate before rendering. Escaping markup alone would still expose it as text.
+const hidden = /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}\p{Default_Ignorable_Code_Point}\u2800]/u;
+const privatePath = /\bfile:|~[\\/]|[a-z]:[\\/]|[\\/](?:users|home|tmp|private|var[\\/]folders|studio-methods|studio-sales|\.codex|\.gemini|\.ssh|\.env)(?:[\\/.]|$)/i;
+function checkText(value, limit) {
+  assert.ok(typeof value === 'string' && value.length <= limit && value === value.trim(), 'Expected short public text');
+  const text = value.normalize('NFKC');
+  assert.ok(text && !hidden.test(text) && !privatePath.test(text) &&
+    !/(?:https?:\/\/|\.codex[\\/]|\.gemini[\\/]|[<>]|%[a-f\d]{2}|&#(?:x[\da-f]+|\d+);)/i.test(text),
+    'Expected visible text without markup, URLs or local paths');
+  return text.replace(/\s+/gu,' ').toLowerCase();
+}
+// Only collapse aliases with known routing. Keep language paths, watch IDs,
+// RSS feeds and playlists distinct, and never rewrite the published href.
+const aliases = new Map([
+  ['www.psyverse.fun','psyverse.fun'], ['languoduanju.psyverse.fun','bluefruit.psyverse.fun'],
+  ...['vibeearning.psyverse.fun','aiformoney.fun','www.aiformoney.fun','vibeearning.fun','www.vibeearning.fun']
+    .map(host => [host,'ai-for-money.psyverse.fun']),
+  ['graph.org','telegra.ph'], ['www.github.com','github.com'],
+  ['youtube.com','www.youtube.com'], ['m.youtube.com','www.youtube.com'],
+  ['www.x.com','x.com'], ['twitter.com','x.com'], ['www.twitter.com','x.com'], ['mobile.twitter.com','x.com']
+]);
+function workKey(u, path) {
+  const host = aliases.get(u.hostname) || u.hostname;
+  let route = path.normalize('NFC').replace(/\/+$/, '');
+  if (host === 'www.youtube.com' || host === 'youtu.be' || host === 'www.youtube-nocookie.com') {
+    const match = host === 'youtu.be' ? route.match(/^\/([\w-]+)$/) : route.match(/^\/(?:shorts|live|embed|v)\/([\w-]+)$/);
+    if (match) return 'https://www.youtube.com/watch?v=' + match[1];
+  }
+  if (host === 'x.com') {
+    const post = route.match(/^\/(?:i\/web|[\w]+)\/status(?:es)?\/(\d+)(?:\/(?:photo|video)\/\d+)?$/i);
+    if (post) return 'https://x.com/i/status/' + post[1];
+    if (/^\/\w+$/.test(route)) route = route.toLowerCase();
+  }
+  if (host === 'github.com') {
+    route = route.replace(/^\/([^/]+)(?:\/([^/]+))?/, s => s.toLowerCase());
+    if (/^\/[^/]+\/[^/]+\.git$/.test(route)) route = route.slice(0,-4);
+  }
+  if (host === 'psyverse.fun') route = route.replace(/\.html$/, '');
+  if (host === 'psyverse.fun' || host.endsWith('.psyverse.fun')) route = route.replace(/\/index(?:\.html)?$/, '');
+  return 'https://' + host + route + u.search;
+}
 function checkURL(value) {
+  assert.ok(typeof value === 'string' && /^https:\/\/[^/?#@]+(?:[/?]|$)/i.test(value) && !/[\s\\#]/u.test(value));
+  // Check the input too, before URL removes dot segments or control characters.
+  const raw = decodeURIComponent(value.slice(8)).normalize('NFKC');
+  assert.ok(!hidden.test(raw) && !privatePath.test(raw) && !/(?:^|\/)\.{1,2}(?:\/|$)/.test(raw), 'Private or ambiguous URL');
   const u = new URL(value);
+  const path = decodeURIComponent(u.pathname);
+  assert.ok(!/[%\\?#<>]|\/\//.test(path), 'Invalid URL path');
   assert.ok(u.protocol === 'https:' && !u.port && !u.username && !u.password && !u.hash);
   assert.ok(/^[\w-]+(\.[\w-]+)*\.[a-z]{2,}$/.test(u.hostname) && !/\.(local|internal|localhost)$/.test(u.hostname));
-  assert.ok(!u.search || (u.hostname === 'www.youtube.com' && /^\?(v|list|playlist_id)=[\w-]+$/.test(u.search)), value);
-  assert.ok(!/\/(studio|assets|admin|login|edit|private|drafts?)(\/|$)|\.(mp[34]|mov|webm|wav|zip|pdf|png|jpe?g)$/i.test(u.pathname),value);
-  const key = u.href.replace(/\/$/, '');
-  assert.ok(!addresses.has(key), 'Duplicate original: ' + key);
+  if (u.search) {
+    const param = new Map([['/watch','v'],['/playlist','list'],['/feeds/videos.xml','playlist_id']]).get(path.replace(/\/$/, ''));
+    assert.ok((aliases.get(u.hostname) || u.hostname) === 'www.youtube.com' && param &&
+      /^\?\w+=[\w-]+$/.test(u.search) && u.searchParams.has(param), 'Unapproved URL parameters');
+  }
+  assert.ok(!/\/(studio|assets|admin|login|edit|private|drafts?)(?:\/|\.html?$|$)|\.(mp[34]|mov|webm|wav|zip|pdf|png|jpe?g)\/*$/i.test(path.normalize('NFKC')), 'Expected a public reader page');
+  const key = workKey(u,path);
+  assert.ok(!addresses.has(key), 'Duplicate original or alias');
   addresses.add(key);
 }
+items.push(...pending);
 for (const item of items) {
+  assert.ok(typeof item.id === 'string' && typeof item.category === 'string');
+  if ('links' in item) assert.ok(Array.isArray(item.links));
   assert.ok(Object.keys(item).every(k => fields.includes(k)));
   assert.ok(Object.hasOwn(groups, item.category));
-  assert.ok(/^[a-z][a-z0-9-]+$/.test(item.id) && !ids.has(item.id), item.id);
+  assert.ok(/^[a-z][a-z0-9-]+$/.test(item.id) && !ids.has(item.id), 'Invalid or reserved entry ID');
   ids.add(item.id);
   for (const [locale,title] of [['zh',item.title],['en',item.titleEn]]) {
-    const key = locale + title.normalize('NFKC').trim().toLowerCase();
-    assert.ok(title && title.length <= 120 && !titles.has(key), title);
+    const key = locale + checkText(title,120);
+    assert.ok(!titles.has(key), 'Duplicate title');
     titles.add(key);
   }
-  if (item.expiresAt) assert.ok(Number.isFinite(Date.parse(item.expiresAt)));
-  if (item.blurb || item.blurbEn) assert.ok(item.blurb?.length <= 90 && item.blurbEn?.length <= 130);
+  if ('expiresAt' in item) {
+    assert.ok(typeof item.expiresAt === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?(?:Z|[+-]\d\d:\d\d)$/.test(item.expiresAt)
+      && Number.isFinite(Date.parse(item.expiresAt)), 'Expected a timestamp with timezone');
+  }
+  if ('blurb' in item || 'blurbEn' in item) {
+    checkText(item.blurb,90);
+    checkText(item.blurbEn,130);
+  }
   for (const link of [item, ...(item.links || [])]) {
     if (link !== item) assert.deepEqual(Object.keys(link).sort(), ['platform','url']);
+    checkText(link.platform,36);
     assert.ok(/^[\w .-]{1,36}$/.test(link.platform));
     platforms.add(link.platform);
     checkURL(link.url);
   }
-  if (item.urlEn) checkURL(item.urlEn);
+  if ('urlEn' in item) checkURL(item.urlEn);
 }
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const pair = (zh,en) => `<span lang="zh-CN">${esc(zh)}</span><span lang="en">${esc(en)}</span>`;
@@ -63,8 +136,10 @@ for (const [id, names] of Object.entries(groups)) {
   assert.ok(rows.length, id);
   const n = String(nav.length + 1).padStart(2,'0');
   nav.push(`<a href="#${id}">${pair(...names)}<small>${rows.length}</small></a>`);
+  const legacy = Object.keys(archived).filter(key => archived[key] === id)
+    .map(key => `<span class="legacy" id="${key}"></span>`).join('');
   sections.push(`<section id="${id}" aria-labelledby="name-${id}">
-<header><h2 id="name-${id}"><em>${n}</em>${pair(...names)}</h2><a class="more" href="#${id}" hidden>${pair('查看全部','See all')} <span aria-hidden="true">→</span></a></header>
+${legacy}<header><h2 id="name-${id}"><em>${n}</em>${pair(...names)}</h2><a class="more" href="#${id}" hidden>${pair('查看全部','See all')} <span aria-hidden="true">→</span></a></header>
 <ul>
 ${rows.map(entry).join('\n')}
 </ul>
@@ -89,7 +164,14 @@ assert.ok(!/file:\/\/|\/Users\/|\.codex\/|\.gemini\/|assets\/studio|<(video|audi
 const folder = file('../assets/studio/');
 assert.ok(!existsSync(folder) || !readdirSync(folder).length,'Keep works on their original platforms');
 assert.ok(addresses.has('https://psyverse.fun/shot-checker'));
+const anchors = [...html.matchAll(/<[a-z][^<>]*?\sid\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)].map(m => m[1] || m[2] || m[3]);
+assert.equal(new Set(anchors).size, anchors.length, 'Duplicate HTML anchor');
+const anchorSet = new Set(anchors);
+for (const [,target] of html.matchAll(/<a [^>]*href="#([^"]+)"/g)) {
+  assert.ok(anchorSet.has(target), 'Unknown Studio destination: ' + target);
+}
 assert.equal([...html.matchAll(/<li id="/g)].length, items.length);
-if (process.argv.includes('--write')) writeFileSync(path,html);
+if (checking) console.log(`Dry run for ${pending.length} reviewed entries. No writes or requests.`);
+else if (args[0] === '--write') writeFileSync(path,html);
 else assert.ok(html === readFileSync(path,'utf8'), 'Stale directory. Run node scripts/studio.mjs --write');
 console.log(`Studio: ${items.length} entries, ${platforms.size} sources, ${addresses.size} distinct links`);

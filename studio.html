@@ -54,6 +54,12 @@ p,h1,h2,ul{margin:0;padding:0}
 h1{font:normal clamp(54px,6.7vw,94px)/1.1 var(--serif);letter-spacing:-.059em;margin:9px 0 13px}
 h1 em{font-weight:400;color:var(--green)}
 .hero p{font-size:16px;letter-spacing:.01em;color:var(--sub)}
+.workflow{margin-top:10px;font-size:14px;color:var(--green);max-width:clamp(420px,58vw,730px)}
+.workflow summary{cursor:pointer;width:fit-content}
+.workflow ol{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:10px 0 0;padding:0}
+.workflow li{display:block;border:0}
+.workflow a{display:inline-block;padding:5px 0;text-underline-offset:4px;text-decoration:underline}
+@media(max-width:730px){.workflow{font-size:13px;max-width:100%}}
 .orbit{width:32%;max-width:380px;position:absolute;z-index:-1;right:2%;color:var(--green)}
 .bar{border-block:1px solid var(--line);padding:14px 0;gap:16px;scroll-margin-top:8px}
 .search{gap:12px;flex:auto;color:var(--sub)}
@@ -72,7 +78,7 @@ main{display:grid;grid-template-columns:clamp(195px,18vw,240px) minmax(0,1fr);ga
 .categories a:first-child{margin-bottom:10px}
 .categories a:last-child{margin-top:12px;border:1px solid var(--line)}
 .categories a:focus-visible{outline-offset:-3px}
-#archive{background:var(--tint);padding:14px 16px;margin-bottom:22px;color:var(--ink)}
+#archive,#expired{background:var(--tint);padding:14px 16px;margin-bottom:22px;color:var(--ink)}
 section{margin-bottom:40px;scroll-margin-top:20px}
 section header{border-bottom:1px solid var(--green);min-height:46px;padding-bottom:11px;gap:8px}
 h2{gap:16px;font:500 clamp(24px,2.1vw,32px)/1.25 var(--serif);letter-spacing:-.035em}
@@ -83,7 +89,7 @@ h2 em{letter-spacing:.03em;color:var(--green);font-size:13px}
 ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4%;list-style:none}
 li{border-bottom:1px solid var(--line);overflow-wrap:anywhere;scroll-margin:28px;display:flex;flex-direction:column}
 li:target{background:var(--tint)}
-li>a{position:relative;display:flex;align-items:start;flex-direction:column;flex:1;padding:19px 32px 19px 0}
+section li>a{position:relative;display:flex;align-items:start;flex-direction:column;flex:1;padding:19px 32px 19px 0}
 li>a:hover strong{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 b{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.04em}
 b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
@@ -97,7 +103,10 @@ li>a i{position:absolute;right:1px;top:20px}
 .also{margin:-6px 0 16px}
 .also a{color:var(--green);padding:6px}
 .also i{font-size:14px;margin-left:4px}
-#empty{padding:26px 0}
+#empty{padding:22px;background:var(--tint);border-radius:5px}
+#empty button{display:block;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+.legacy{display:block}
+.categories a[data-zero]:not([aria-current]){color:var(--sub)}
 footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
 @media(max-width:930px){
  main{gap:4%}
@@ -130,7 +139,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
  .categories a:first-child{grid-column:1/-1;margin:0;min-height:36px}
  .categories a:last-child{margin:0;border:none}
  .categories small{font-size:11px}
- html[lang=en] .categories a:not(:first-child) small{display:none}
+ .categories a:not(:first-child){flex-direction:column;gap:2px;overflow-wrap:anywhere}
  section{margin-bottom:30px}
  section header{min-height:38px;padding-bottom:7px}
  h2{font-size:23px;gap:12px}
@@ -161,6 +170,16 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 <!-- /stats --></div>
     <h1>Psyverse <em>Studio</em></h1>
     <p><span lang="zh-CN">按类别浏览作品，点击标题前往原平台。</span><span lang="en">Browse by category. Open a title to visit its original platform.</span></p>
+    <details class="workflow">
+      <summary><span lang="zh-CN">品牌短片，从样片到交付</span><span lang="en">Brand video, from storyboard to delivery</span></summary>
+      <ol>
+        <li><a href="#bluefruit-series-undying-path"><span lang="zh-CN">看分镜样片</span><span lang="en">View storyboards</span></a></li>
+        <li><a href="#creator-tools"><span lang="zh-CN">校对时长</span><span lang="en">Check timing</span></a></li>
+        <li><a href="#afm-guide-brand-video"><span lang="zh-CN">制作与交付字幕</span><span lang="en">Deliver captions</span></a></li>
+        <li><a href="#platform-guide"><span lang="zh-CN">选发布渠道</span><span lang="en">Find a channel</span></a></li>
+        <li><a href="#owner-continuity"><span lang="zh-CN">离线交接</span><span lang="en">Hand off offline</span></a></li>
+      </ol>
+    </details>
   </div>
   <svg class="orbit" aria-hidden="true" viewBox="0 0 360 196" fill="none">
     <g stroke="currentColor" stroke-width=".85">
@@ -214,7 +233,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 </div>
 <main>
 <nav class="categories">
-<a href="#all" aria-current="true"><span lang="zh-CN">全部类别</span><span lang="en">All categories</span><small></small></a>
+<a href="#all"><span lang="zh-CN">全部类别</span><span lang="en">All categories</span><small></small></a>
 <!-- groups -->
 <a href="#screen"><span lang="zh-CN">短剧与分镜</span><span lang="en">Drama &amp; storyboards</span><small>4</small></a>
 <a href="#audio"><span lang="zh-CN">有声与播客</span><span lang="en">Audio &amp; podcasts</span><small>15</small></a>
@@ -229,10 +248,12 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 </nav>
 <div id="all">
 <p id="archive" hidden><span lang="zh-CN">这份旧版样稿已从主站撤下，尚无独立的原站链接。下面是同类条目。</span><span lang="en">This sample was retired and has no separate source link yet. Browse related entries below.</span></p>
-<p id="empty" hidden><span lang="zh-CN">没有匹配的条目。请清除筛选或换一个关键词。</span><span lang="en">No matches. Clear the filters or try another search.</span></p>
+<p id="expired" hidden><span lang="zh-CN">这个原站链接已过期。以下是同类条目。</span><span lang="en">This original link has expired. Browse related entries below.</span></p>
+<div id="empty" hidden><span lang="zh-CN">没有匹配的条目。</span><span lang="en">No matching entries.</span>
+<button id="recover" type="button"></button></div>
 <!-- entries -->
 <section id="screen" aria-labelledby="name-screen">
-<header><h2 id="name-screen"><em>01</em><span lang="zh-CN">短剧与分镜</span><span lang="en">Drama &amp; storyboards</span></h2><a class="more" href="#screen" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
+<span class="legacy" id="conversion-rate"></span><span class="legacy" id="a-light-please"></span><header><h2 id="name-screen"><em>01</em><span lang="zh-CN">短剧与分镜</span><span lang="en">Drama &amp; storyboards</span></h2><a class="more" href="#screen" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
 <ul>
 <li id="bluefruit-series-undying-path"><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/" data-en="https://bluefruit.psyverse.fun/en.html" target="_blank" rel="noopener noreferrer"><b><span lang="zh-CN">蓝果短剧</span><span lang="en">BlueFruit</span></b><strong><span lang="zh-CN">万劫不灭道</span><span lang="en">The Undying Path</span></strong><small><span lang="zh-CN">第一季 · 六集分镜样片，配中文旁白。</span><span lang="en">Season 1 · Six storyboards with Chinese narration.</span></small><i aria-hidden="true">↗</i></a></li>
 <li id="bluefruit-story-1"><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/stories/story-1.html" data-en="https://bluefruit.psyverse.fun/en/stories/story-1.html" target="_blank" rel="noopener noreferrer"><b><span lang="zh-CN">蓝果短剧</span><span lang="en">BlueFruit</span></b><strong><span lang="zh-CN">镇魂碑</span><span lang="en">Soul-Sealing Steles</span></strong><small><span lang="zh-CN">每座碑封印一尊古神。第九座，裂了。</span><span lang="en">Each stele seals an ancient god. The ninth has cracked.</span></small><i aria-hidden="true">↗</i></a></li>
@@ -241,7 +262,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 </ul>
 </section>
 <section id="audio" aria-labelledby="name-audio">
-<header><h2 id="name-audio"><em>02</em><span lang="zh-CN">有声与播客</span><span lang="en">Audio &amp; podcasts</span></h2><a class="more" href="#audio" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
+<span class="legacy" id="morning-transfer"></span><span class="legacy" id="one-second"></span><header><h2 id="name-audio"><em>02</em><span lang="zh-CN">有声与播客</span><span lang="en">Audio &amp; podcasts</span></h2><a class="more" href="#audio" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
 <ul>
 <li id="theatre-01"><a data-source="YouTube" href="https://www.youtube.com/watch?v=TiZuypn7pz0" target="_blank" rel="noopener noreferrer"><b>YouTube</b><strong><span lang="zh-CN">EP01 · 人脑能进化吗？一台慢了十四毫秒的坏机器</span><span lang="en">EP01 · Can the brain evolve? A fourteen-millisecond delay</span></strong><small><span lang="zh-CN">他听见了信号 · 科幻有声剧</span><span lang="en">He Heard the Signal · Audio drama</span></small><i aria-hidden="true">↗</i></a></li>
 <li id="theatre-02"><a data-source="YouTube" href="https://www.youtube.com/watch?v=UhfLj9LitSg" target="_blank" rel="noopener noreferrer"><b>YouTube</b><strong><span lang="zh-CN">EP02 · 为什么精确预测是幻觉？</span><span lang="en">EP02 · Why exact predictions are an illusion</span></strong><small><span lang="zh-CN">科技哲学 · 中英双语</span><span lang="en">Philosophy of technology · Bilingual</span></small><i aria-hidden="true">↗</i></a></li>
@@ -261,7 +282,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 </ul>
 </section>
 <section id="games" aria-labelledby="name-games">
-<header><h2 id="name-games"><em>03</em><span lang="zh-CN">游戏</span><span lang="en">Games</span></h2><a class="more" href="#games" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
+<span class="legacy" id="tide-pilot"></span><header><h2 id="name-games"><em>03</em><span lang="zh-CN">游戏</span><span lang="en">Games</span></h2><a class="more" href="#games" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
 <ul>
 <li id="island"><a data-source="itch.io" href="https://psyverse.itch.io/island-gun-king" target="_blank" rel="noopener noreferrer"><b>itch.io</b><strong><span lang="zh-CN">孤岛枪王</span><span lang="en">Island Gun King</span></strong><i aria-hidden="true">↗</i></a><div class="also"><span lang="zh-CN">另见</span><span lang="en">Also on</span> <a data-source="Psyverse" href="https://island.psyverse.fun/" target="_blank" rel="noopener noreferrer">Psyverse<i aria-hidden="true">↗</i></a></div></li>
 <li id="owner-highway"><a data-source="Psyverse" href="https://highway.psyverse.fun/" target="_blank" rel="noopener noreferrer"><b>Psyverse</b><strong><span lang="zh-CN">孤独公路 · 深圳</span><span lang="en">Lonely Highway · Shenzhen</span></strong><i aria-hidden="true">↗</i></a></li>
@@ -279,7 +300,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 </ul>
 </section>
 <section id="ai" aria-labelledby="name-ai">
-<header><h2 id="name-ai"><em>05</em><span lang="zh-CN">AI 商业实践</span><span lang="en">AI for business</span></h2><a class="more" href="#ai" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
+<span class="legacy" id="ticket-routing"></span><span class="legacy" id="bundle-check"></span><span class="legacy" id="seven-days"></span><header><h2 id="name-ai"><em>05</em><span lang="zh-CN">AI 商业实践</span><span lang="en">AI for business</span></h2><a class="more" href="#ai" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
 <ul>
 <li id="afm-guide-research-brief"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/research-brief.html" data-en="https://ai-for-money.psyverse.fun/en/research-brief.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">如何用 AI 整理一份可核查的研究简报</span><span lang="en">How to write a research brief with verifiable sources</span></strong><i aria-hidden="true">↗</i></a></li>
 <li id="afm-guide-offline-tool"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/offline-tool.html" data-en="https://ai-for-money.psyverse.fun/en/offline-tool.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">如何制作并验收一个离线 HTML 小工具</span><span lang="en">How to build and test an offline HTML tool</span></strong><i aria-hidden="true">↗</i></a></li>
@@ -319,7 +340,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 </ul>
 </section>
 <section id="tools" aria-labelledby="name-tools">
-<header><h2 id="name-tools"><em>06</em><span lang="zh-CN">工具与开源</span><span lang="en">Tools &amp; open source</span></h2><a class="more" href="#tools" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
+<span class="legacy" id="shot-timer"></span><span class="legacy" id="locale-check"></span><header><h2 id="name-tools"><em>06</em><span lang="zh-CN">工具与开源</span><span lang="en">Tools &amp; open source</span></h2><a class="more" href="#tools" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
 <ul>
 <li id="creator-tools"><a data-source="Psyverse" href="https://psyverse.fun/shot-checker" target="_blank" rel="noopener noreferrer"><b>Psyverse</b><strong><span lang="zh-CN">分镜时间码校对</span><span lang="en">Shot timing checker</span></strong><i aria-hidden="true">↗</i></a></li>
 <li id="platform-guide"><a data-source="Platforms" href="https://platforms.psyverse.fun/" target="_blank" rel="noopener noreferrer"><b>Platforms</b><strong><span lang="zh-CN">社交媒体与出版渠道目录</span><span lang="en">Social media and publishing directory</span></strong><i aria-hidden="true">↗</i></a></li>
@@ -334,7 +355,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 </ul>
 </section>
 <section id="learning" aria-labelledby="name-learning">
-<header><h2 id="name-learning"><em>07</em><span lang="zh-CN">知识与研究</span><span lang="en">Learning &amp; research</span></h2><a class="more" href="#learning" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
+<span class="legacy" id="merged-fix"></span><span class="legacy" id="model-cost"></span><header><h2 id="name-learning"><em>07</em><span lang="zh-CN">知识与研究</span><span lang="en">Learning &amp; research</span></h2><a class="more" href="#learning" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
 <ul>
 <li id="store-agent-cost-routing"><a data-source="Gumroad" href="https://gewenbo.gumroad.com/l/agent-cost-routing" target="_blank" rel="noopener noreferrer"><b>Gumroad</b><strong><span lang="zh-CN">AI 智能体成本控制与混合模型路由</span><span lang="en">AI Agent Cost Control &amp; Hybrid Model Routing</span></strong><small><span lang="zh-CN">数字产品</span><span lang="en">Digital product</span></small><i aria-hidden="true">↗</i></a></li>
 <li id="store-mcp-security-kit"><a data-source="Gumroad" href="https://gewenbo.gumroad.com/l/mcp-security-kit" target="_blank" rel="noopener noreferrer"><b>Gumroad</b><strong><span lang="zh-CN">MCP 服务器安全与沙箱工具开发</span><span lang="en">MCP Server Security &amp; Sandboxed Tool Engineering</span></strong><small><span lang="zh-CN">数字产品</span><span lang="en">Digital product</span></small><i aria-hidden="true">↗</i></a></li>
@@ -426,39 +447,61 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
   const page = document.documentElement;
   const groups = [...document.querySelectorAll('main section')].map(section => {
     const id = section.id;
+    const category = [...section.querySelectorAll('h2 span')].map(el => el.textContent).join(' ');
     return {id,section,nav:nav.querySelector('[href="#' + id + '"]'), rows:[...section.querySelectorAll('li')].map(li => ({
-      li, text:[li.textContent, ...[...li.querySelectorAll('a')].map(a => a.dataset.source)].join(' ').normalize('NFKC').toLowerCase(),
-      links:[...li.querySelectorAll('a')].map(a => ({a,original:a.href})),
+      li, text:[category,li.textContent, ...[...li.querySelectorAll('a')].map(a => a.dataset.source)].join(' ').normalize('NFKC').toLowerCase(),
+      links:[...li.querySelectorAll('a')].map(a => ({a,site:a.dataset.source,original:a.href,english:a.dataset.en})),
       until:Number(li.dataset.until || Infinity)
     }))};
   });
-  const archived = {
-    'morning-transfer':'audio', 'one-second':'audio', 'conversion-rate':'screen', 'a-light-please':'screen',
-    'tide-pilot':'games', 'shot-timer':'tools', 'locale-check':'tools', 'merged-fix':'learning',
-    'model-cost':'learning', 'ticket-routing':'ai', 'bundle-check':'ai', 'seven-days':'ai'
-  };
+  const archived = Object.fromEntries([...document.querySelectorAll('.legacy')].map(a => [a.id,a.closest('section').id]));
   let active = '', en = false;
   const text = (zh,english) => en ? english : zh;
+  // A platform filter should open that platform from the title, even for a mirror.
+  function showSource(links) {
+    const selected = links.find(l => l.site === source.value) || links[0];
+    const order = selected === links[0] ? links : [selected,...links.filter(l => l !== selected)];
+    links.forEach(({a},i) => {
+      const {site,original,english} = order[i];
+      const target = en && english ? english : original;
+      if (a.href !== target) a.href = target;
+      if (a.dataset.source === site) return;
+      a.dataset.source = site;
+      if (english) a.dataset.en = english;
+      else delete a.dataset.en;
+      const label = site === 'BlueFruit' ? text('蓝果短剧',site) : site;
+      if (i === 0) a.querySelector('b').textContent = label;
+      else a.replaceChildren(label,a.querySelector('i'));
+    });
+  }
   function refresh() {
     const now = Date.now();
     const words = query.value.trim().normalize('NFKC').toLowerCase().split(/\s+/);
-    const available = new Set();
+    const available = new Set(), counts = new Map();
+    let categoryHits = 0;
     const overview = !active && !source.value && !words[0];
     let total=0, matched=0, shown=0;
     for (const group of groups) {
-      const here = !active || active === group.id;
+      const here = !active || active === 'all' || active === group.id;
       let n = 0;
       for (const row of group.rows) {
         const alive = row.until > now;
         if (alive) {
           total++;
-          row.links.forEach(({a}) => available.add(a.dataset.source));
+          row.links.forEach(l => available.add(l.site));
         }
-        const hit = alive && words.every(w => row.text.includes(w)) &&
-          (!source.value || row.links.some(({a}) => a.dataset.source === source.value));
+        const matches = alive && words.every(w => row.text.includes(w));
+        const sources = new Set(row.links.map(l => l.site));
+        if (here && matches) {
+          categoryHits++;
+          for (const name of sources) counts.set(name,(counts.get(name) || 0) + 1);
+        }
+        const hit = matches && (!source.value || sources.has(source.value));
         row.li.hidden = !hit || !here || (overview && n >= 4);
+        if (!row.li.hidden) showSource(row.links);
         if (hit) n++;
       }
+      group.nav.toggleAttribute('data-zero',!n);
       group.nav.querySelector('small').textContent = n;
       if (group.id === active) group.nav.setAttribute('aria-current','true');
       else group.nav.removeAttribute('aria-current');
@@ -468,14 +511,36 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       if (here) shown += n;
     }
     const all = nav.firstElementChild;
-    if (!active) all.setAttribute('aria-current','true');
+    if (!overview && (!active || active === 'all')) all.setAttribute('aria-current','true');
     else all.removeAttribute('aria-current');
     all.querySelector('small').textContent = matched;
-    for (const opt of options) opt.hidden = !available.has(opt.value);
+    for (const opt of options) {
+      const n = counts.get(opt.value) || 0;
+      opt.hidden = !n && !opt.selected;
+      opt.disabled = opt.hidden;
+      opt.textContent = (opt.value === 'BlueFruit' ? text('蓝果短剧','BlueFruit') : opt.value) + ' (' + n + ')';
+    }
+    source.options[0].textContent = text('全部平台','All platforms') + ' (' + categoryHits + ')';
+    const recover = $('recover');
+    const widen = active && active !== 'all' && matched;
+    const anySource = source.value && categoryHits;
+    recover.textContent = widen ? text('在全部类别中查看','View all categories') + ' (' + matched + ')' :
+      anySource ? text('查看全部平台','View all platforms') + ' (' + categoryHits + ')' :
+      query.value ? text('清除关键词','Clear search') : text('清除筛选','Clear filters');
+    recover.onclick = () => {
+      if (widen) active = '';
+      else if (anySource) source.value = '';
+      else if (query.value) query.value = '';
+      else return reset.click();
+      apply();
+      query.focus();
+    };
     document.querySelector('.eyebrow').textContent = text(total+' 个条目，来自 '+available.size+' 个来源',total+' entries from '+available.size+' sources');
     $('empty').hidden = shown > 0;
     $('count').textContent = overview ? text('各类精选','Highlights') : text(shown+' 个条目',shown+' '+(shown===1?'entry':'entries'));
     reset.hidden = overview;
+    const full = active === 'all' && !source.value && !words[0];
+    reset.textContent = full ? text('返回精选','Highlights') : text('清除筛选','Clear filters');
   }
   function setLanguage(value) {
     en = value === 'en';
@@ -483,23 +548,43 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
     $('lang').textContent = en ? '中文' : 'EN';
     $('lang').setAttribute('aria-label',en ? '切换到中文' : 'Switch to English');
     query.placeholder = text('搜索作品或平台','Search');
-    query.setAttribute('aria-label',text('搜索作品或平台','Search titles or platforms'));
+    query.setAttribute('aria-label',text('搜索作品、类别或平台','Search titles, categories or platforms'));
     nav.setAttribute('aria-label',text('按类别浏览','Browse by category'));
     source.setAttribute('aria-label',text('按平台筛选','Filter by platform'));
-    source.options[0].textContent = text('全部平台','All platforms');
-    for (const {rows} of groups) for (const {links} of rows) for (const {a,original} of links) {
-      if (a.dataset.en) a.href = en ? a.dataset.en : original;
+
+    refresh();
+  }
+  let typing = false;
+  function apply(input = false) {
+    const url = new URL(location.href);
+    // Keep search terms in the fragment, out of server logs and canonical URLs.
+    url.searchParams.delete('q');
+    url.searchParams.delete('platform');
+    const filter = new URLSearchParams();
+    if (query.value) filter.set('q',query.value);
+    if (source.value) filter.set('platform',source.value);
+    url.hash = active + (filter.toString() ? '?' + filter : '');
+    if (url.href !== location.href) {
+      if (input && typing) history.replaceState(null,'',url);
+      else history.pushState(null,'',url);
     }
+    typing = input;
+    $('archive').hidden = $('expired').hidden = true;
     refresh();
   }
   function route(scroll) {
-    const key = location.hash.slice(1);
+    typing = false;
+    const [key,filter] = location.hash.slice(1).split('?',2);
+    const params = new URLSearchParams(filter ?? location.search);
+    query.value = (params.get('q') || '').slice(0,query.maxLength);
+    source.value = options.find(o => o.value === params.get('platform'))?.value || '';
     const old = Object.hasOwn(archived,key);
     const entry = document.getElementById(key);
     const row = entry?.matches('section li') ? entry : null;
-    active = old ? archived[key] : row?.closest('section').id || groups.find(g => g.id===key)?.id || '';
+    active = old ? archived[key] : key === 'all' ? 'all' : row?.closest('section').id || groups.find(g => g.id===key)?.id || '';
     $('archive').hidden = !old;
-    if (old || row || key === 'top' || !key) {
+    $('expired').hidden = !(row?.dataset.until && Number(row.dataset.until) <= Date.now());
+    if (old || row || key === 'top') {
       query.value = '';
       source.value = '';
     }
@@ -515,8 +600,9 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
     if (!link) return;
     event.preventDefault();
     if (link.id === 'profiles') query.value = source.value = '';
-    if (location.hash !== link.hash) history.pushState(null,'',link.hash);
-    route(true);
+    active = link.hash.slice(1);
+    apply();
+    $('browse').scrollIntoView();
     if (link.classList.contains('more')) {
       const first = document.querySelector('section:not([hidden]) li:not([hidden]) a');
       first?.focus({preventScroll:true});
@@ -531,18 +617,20 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color
     setLanguage(next);
     try { localStorage.setItem('mft-lang',next) } catch {}
   };
-  query.oninput = source.onchange = () => { $('archive').hidden = true; refresh() };
+  query.oninput = () => apply(true);
+  query.onblur = () => { typing = false };
+  source.onchange = () => apply();
   reset.onclick = () => {
     query.value = source.value = '';
-    history.replaceState(null,'',location.pathname);
-    route(false);
+    active = '';
+    apply();
     query.focus();
   };
   $('profiles').onclick = navigate;
   nav.onclick = navigate;
   document.querySelectorAll('.more').forEach(link => link.onclick = navigate);
-  window.addEventListener('hashchange',() => route(true));
-  window.addEventListener('pageshow',refresh);
+  window.addEventListener('popstate',() => route(true));
+  window.addEventListener('pageshow',() => route(false));
   route(Boolean(location.hash));
 })();
 </script>

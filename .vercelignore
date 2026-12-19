@@ -1,3 +1,8 @@
 *backup*.html
 scripts/studio-links.json
 scripts/studio.mjs
+.omc/
+.DS_Store
+.env
+.env.*
+.codex/
