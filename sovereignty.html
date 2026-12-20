@@ -70,6 +70,21 @@ h2{font-size:clamp(32px,3vw,42px);line-height:1.3;letter-spacing:.04em;margin-to
 .prose blockquote{font-size:clamp(26px,2.2vw,31px);line-height:1.65;color:var(--pine);font-weight:600;letter-spacing:.015em;text-indent:-.48em;text-wrap:balance}
 :lang(en) .prose{font-size:23px;line-height:1.54;letter-spacing:0}
 :lang(en) .prose blockquote{font-size:clamp(28px,2.4vw,34px);font-weight:400;line-height:1.32;letter-spacing:-.012em;text-indent:-.34em}
+.river{display:block;margin-top:32px;width:87%;height:auto;color:var(--pine)}
+.river-note{grid-column:2;margin-top:6px;padding-top:24px;border-top:1px dashed var(--line);color:var(--pine)}
+.river-note p{font-size:clamp(21px,2vw,26px);line-height:1.6;text-wrap:balance}
+.river-note a{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:7px;font:500 16px/1.65 var(--utility);color:var(--clay);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.river-note a:hover{color:var(--pine)}
+.river-note a:after{content:"→";font:24px/1 var(--roman)}
+#story{row-gap:24px}
+.own-question{border-left:2px solid var(--clay);padding-left:1em;color:var(--pine);text-wrap:pretty}
+#choice .prose>p:first-child{color:var(--pine);font-weight:600}
+@media(max-width:760px){
+ #story header{position:relative}
+ .river{margin:0;position:absolute;right:0;bottom:0;width:35%;max-width:130px}
+ .river-note{margin-top:24px;padding-top:20px}
+ .river-note a{font-size:15px}
+}
 .pairs>div{display:grid;grid-template-columns:40% 1fr;align-items:baseline;gap:10px;padding:22px 0;border-bottom:1px solid var(--line)}
 .pairs>div:first-child{padding-top:0}
 .pairs>div:last-child{padding-bottom:0;border-bottom:0}
@@ -222,6 +237,17 @@ footer .brand svg{height:24px;width:24px}
     <header>
       <p class="rubric"><span data-zh>虚构小记</span><span data-en>A fictional story</span></p>
       <h2><span data-zh>晚饭以后</span><span data-en>After dinner</span></h2>
+      <svg class="river" viewBox="0 0 280 152" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="194" cy="41" r="19" fill="var(--clay)" stroke="none"/>
+        <path d="M2 77Q22 63 39 65T74 54Q104 32 140 55T202 61Q233 42 276 66M27 77Q54 67 72 68T125 62Q147 55 173 69T252 70" opacity=".55"/>
+        <path d="M9 87Q53 72 84 76T154 74Q182 71 218 83T270 83M4 91Q78 84 110 88M149 84H199M180 92H265M30 97H73M215 103H247"/>
+        <g stroke-width="1.4">
+          <path d="M57 76V33M45 51L57 34 67 49M41 62L57 45 71 60M38 72L57 55 75 70M81 76V46M73 59L81 46 89 58M68 68L81 54 93 67M72 72L81 63 95 74"/>
+          <path d="M221 82V59M213 71L221 59 229 71M209 78L221 66 233 79"/>
+        </g>
+        <path d="M98 107c6-10 32-16 53-5l14-8-3 9 4 8-15-6c-19 12-45 10-53 2Z" fill="var(--clay)" stroke="none"/>
+        <path d="M17 106h61m-24 6h34m89-4h29M26 119q52-3 96 0t121-1M67 126h55m26 0h72M111 134h57m-28 7h45" opacity=".73"/>
+      </svg>
     </header>
     <div class="prose" data-zh>
       <blockquote>「明天得交电费。我还想再听爸爸讲讲老家。」</blockquote>
@@ -237,6 +263,11 @@ footer .brand svg{height:24px;width:24px}
       <p>“Well, that depended,” he said with a laugh. “There was a river along the way. And there were fish in it.”</p>
       <p>I’d planned to record all of Dad’s stories. That evening I changed my mind, put the recorder aside and listened to him tell me about the fish.</p>
     </div>
+    <aside class="river-note">
+      <p data-zh>读到这里，留在你心里的是那条河、爸爸的笑声，还是搁下录音笔的那一刻？</p>
+      <p data-en>What stayed with you after the call? The river, Dad’s laugh, or the moment the recorder was set aside?</p>
+      <a id="explore" href="https://meaning.psyverse.fun/?lang=zh#after-dinner" rel="noreferrer noopener"><span data-zh>去意义引擎，从三个角度重读故事</span><span data-en>Try three readings in Meaning Engine</span></a>
+    </aside>
   </section>
 
   <section id="choice" class="section">
@@ -245,16 +276,20 @@ footer .brand svg{height:24px;width:24px}
       <h2><span data-zh>谁来决定</span><span data-en>Who decides?</span></h2>
     </header>
     <div class="prose" data-zh>
-      <p>请 AI 整理开头那两句话，它也许能看出，一件事有期限，另一件事是我的心愿。光凭这两句话，谁也不知道哪件事对我更重要。</p>
+      <p>如果今晚再接到爸爸的电话，我还想录下来吗？</p>
+      <p>交电费有期限，听爸爸讲老家是个心愿。AI 能把这两件事分清楚。哪件事对我更重要，还得听我自己说。</p>
       <p>我希望 AI 听到「我还想再听爸爸讲讲老家」时，给我一点时间，让我自己说说为什么。也许我想留下一段家里的历史，也许我只是有点想他。</p>
       <p>公司可以给工作排优先级，平台可以按算法给视频排序。我的生活里什么排在前面，得由我自己定。这就是我说的个人主权。</p>
-      <p>我也可以不解释，不留下记录，或把曾经很在意的事放下。</p>
+      <p>也许下次我会先问爸爸愿不愿意录。也许我还会像那晚一样，只听他说。我可以晚一点再决定，也可以把录音这件事放下，不必留下任何记录。</p>
+      <p class="own-question">换成你想起的那件事，哪一步是你自己想做的？也可以先停在这里。</p>
     </div>
     <div class="prose" data-en>
-      <p>Ask AI to sort those first two sentences and it might pick out a task with a deadline and a personal wish. Those sentences alone can’t tell anyone which matters more to me.</p>
+      <p>If Dad called again tonight, would I want to record the conversation?</p>
+      <p>Paying the electric bill has a deadline. Hearing Dad talk about his hometown is a wish. AI can tell those two things apart. I’m the one who knows how much each means to me.</p>
       <p>When I say “I’d love to hear Dad talk about his hometown again,” I’d like AI to give me a moment to say why. Maybe I want to preserve a piece of family history. Maybe I just miss him.</p>
       <p>My employer can set priorities at work. An algorithm can decide which video comes up next. I decide what comes first in my life. That’s what I mean by personal sovereignty.</p>
-      <p>I can also keep my reasons to myself, leave no record, or let go of something that once mattered to me.</p>
+      <p>Next time I might ask Dad if he wants to be recorded. Or I might just listen again. I can decide later, or let go of the whole idea and leave no record.</p>
+      <p class="own-question">Think of a moment of your own. Is there a step you want to take? You can also leave it here.</p>
     </div>
   </section>
 
@@ -280,13 +315,19 @@ footer .brand svg{height:24px;width:24px}
 <script>
   const languages = document.querySelector('.languages');
   const buttons = languages.querySelectorAll('button');
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
+  const incoming = new URLSearchParams(location.search).get('lang');
+  function setLanguage(button) {
       document.documentElement.lang = button.lang;
       document.title = button.lang === 'en' ? 'AI for Sovereignty — Psyverse' : '个人主权 · AI for Sovereignty — Psyverse';
       for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
-    });
+      const lang = button.lang === 'en' ? 'en' : 'zh';
+      document.getElementById('explore').href = 'https://meaning.psyverse.fun/?lang=' + lang + '#after-dinner';
+      if ((incoming === 'zh' || incoming === 'en') && location.protocol.startsWith('http')) {
+        history.replaceState(null, '', '?lang=' + lang + location.hash);
+      }
   }
+  for (const button of buttons) button.addEventListener('click', () => setLanguage(button));
+  if (incoming === 'en') setLanguage(buttons[1]);
   languages.hidden = false;
 </script>
 </body>
