@@ -121,9 +121,7 @@ html[data-lang="en"] .brand-belief .en { font-size:32px; }
 .chapter-guide a:hover, footer.edition a:hover { color: var(--gold); text-decoration: underline; }
 .mission-projects { max-width: 920px; }
 @media (min-width: 681px) {
-  .mission-projects { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 4px; }
-  .mission-projects a { grid-column: span 2; }
-  .mission-projects a:nth-child(n+4) { grid-column: span 3; }
+  .mission-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 4px; }
 }
 .mission-projects a { display: grid; align-content: start; gap: 5px; padding: 18px 0; border-top: 1px solid var(--line); }
 .mission-projects strong { color: var(--gold); font: 500 19px/1.5 var(--reading); }

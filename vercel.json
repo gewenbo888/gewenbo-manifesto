@@ -11,5 +11,56 @@
         }
       ]
     }
+  ],
+  "routes": [
+    {
+      "src": "^/(?:index(?:[.]html)?)?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "sovereignty.psyverse.fun"
+        }
+      ],
+      "dest": "/sovereignty",
+      "override": true,
+      "headers": {
+        "X-Psyverse-Page": "sovereignty"
+      }
+    },
+    {
+      "src": "^/robots[.]txt$",
+      "has": [
+        {
+          "type": "host",
+          "value": "sovereignty.psyverse.fun"
+        }
+      ],
+      "dest": "/sovereignty-robots.txt"
+    },
+    {
+      "src": "^/sitemap[.]xml$",
+      "has": [
+        {
+          "type": "host",
+          "value": "sovereignty.psyverse.fun"
+        }
+      ],
+      "dest": "/sovereignty-sitemap.xml"
+    },
+    {
+      "src": "^/(.+)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "sovereignty.psyverse.fun"
+        }
+      ],
+      "status": 404,
+      "dest": "/sovereignty",
+      "override": true,
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      }
+    }
   ]
 }

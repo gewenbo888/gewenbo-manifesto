@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>个人主权 · AI for Sovereignty — Psyverse</title>
+<meta name="description" content="明天要交电费，也想再听爸爸讲讲老家。一段关于 AI、意义和自己做主的短文。">
+<link rel="canonical" href="https://sovereignty.psyverse.fun/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sovereignty.psyverse.fun/">
+<meta property="og:title" content="个人主权 · AI for Sovereignty">
+<meta property="og:description" content="AI 能帮我理清一天的事。哪件事值得花时间，由我自己决定。">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"个人主权 · AI for Sovereignty","url":"https://sovereignty.psyverse.fun/","inLanguage":["zh-Hans","en"],"author":{"@type":"Organization","name":"Psyverse","url":"https://psyverse.fun/"}}
+</script>
+<meta name="theme-color" content="#faf8f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23faf8f1' stroke='%23244f45'/%3E%3Cpath fill='%23ad4932' d='M25 4L19 18 13 14Z'/%3E%3Cpath fill='%23244f45' d='M7 28L19 18 13 14Z'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#faf8f1;--ink:#202f2b;--pine:#204e42;--faint:#55665b;--clay:#a44730;--line:#c8cbbd;
+  --song:"Songti SC","STSong","Songti TC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;
+  --roman:Baskerville,"Iowan Old Style","Palatino Linotype","Times New Roman",var(--song);
+  --utility:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+body,h1,h2,p,figure,blockquote,dl,dd{margin:0}
+html{background:var(--paper);color:var(--ink);font-family:var(--song);text-size-adjust:100%;-webkit-text-size-adjust:100%}
+html:lang(en){font-family:var(--roman)}
+html:lang(en) [data-zh],html:lang(zh) [data-en],.languages[hidden]{display:none}
+::selection{background:#d5e4d9;color:var(--ink)}
+a,button{color:inherit;text-decoration:none}
+button{margin:0;border:0;padding:0;font:inherit;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--clay);outline-offset:4px}
+a:hover,button:hover{color:var(--clay)}
+.wrap{width:min(86%,1100px);margin-inline:auto}
+.top,.brand,.tools,nav,.languages,.back{display:flex;align-items:center}
+.top,footer{font-family:var(--utility)}
+.top{min-height:84px;justify-content:space-between;border-bottom:1px solid var(--line);color:var(--pine)}
+.brand{gap:10px;font:600 28px/1 var(--roman);letter-spacing:-.035em}
+.brand svg{width:33px;height:33px}
+nav,.languages{font-size:14px;gap:34px}
+nav a,button,.back{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.languages{gap:2px;margin-left:34px;color:var(--faint);font-size:13px}
+.languages:before{content:"";height:15px;width:1px;background:var(--line);margin-right:20px}
+.languages button{position:relative;min-width:40px}
+.languages button[aria-pressed=true]{color:var(--pine);font-weight:600}
+.languages button[aria-pressed=true]:after{content:"";position:absolute;bottom:5px;height:2px;left:8px;right:8px;background:var(--clay)}
+.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding:42px 0 50px;position:relative}
+.intro{padding-left:5%;z-index:1}
+.kicker{display:flex;align-items:center;gap:15px;font:500 15px/1.4 var(--roman);letter-spacing:.17em;text-transform:uppercase;color:var(--clay)}
+.kicker:before{content:"";width:42px;border-top:1px solid}
+h1{font-size:clamp(64px,6.8vw,90px);font-weight:600;letter-spacing:.08em;line-height:1.2;margin:22px 0 24px -.04em;color:var(--pine)}
+.lead{font-size:clamp(20px,1.72vw,24px);line-height:1.9;letter-spacing:.026em}
+:lang(en) .kicker{font:500 18px/1.4 var(--song);letter-spacing:.22em}
+:lang(en) h1{font-size:clamp(65px,7vw,94px);font-weight:400;line-height:.96;letter-spacing:-.045em;margin-block:18px 26px}
+:lang(en) .lead{font-size:clamp(22px,2vw,26px);letter-spacing:0;line-height:1.45}
+.chart{width:106%;margin-left:-3%;height:auto;display:block}
+.section{border-top:1px solid var(--line);display:grid;grid-template-columns:30% 1fr;gap:4%;padding:68px 5% 76px 2.6%;scroll-margin-block-start:12px}
+.rubric{font:500 13px/1.5 var(--utility);color:var(--clay);letter-spacing:.15em;display:flex;align-items:center;gap:12px}
+.rubric:before{content:"";width:6px;height:6px;transform:rotate(45deg);background:currentColor;margin-left:2px}
+h2{font-size:clamp(32px,3vw,42px);line-height:1.3;letter-spacing:.04em;margin-top:14px;color:var(--pine);font-weight:600}
+:lang(en) h2{font-weight:400;letter-spacing:-.025em;line-height:1.08}
+:lang(en) .rubric{letter-spacing:.065em;font-size:13px}
+.prose{font-size:20px;line-height:1.95;letter-spacing:.018em;line-break:strict;text-wrap:pretty}
+.prose p+p,.prose blockquote+p{margin-top:1em}
+.prose blockquote{font-size:clamp(26px,2.2vw,31px);line-height:1.65;color:var(--pine);font-weight:600;letter-spacing:.015em;text-indent:-.48em;text-wrap:balance}
+:lang(en) .prose{font-size:23px;line-height:1.54;letter-spacing:0}
+:lang(en) .prose blockquote{font-size:clamp(28px,2.4vw,34px);font-weight:400;line-height:1.32;letter-spacing:-.012em;text-indent:-.34em}
+.pairs>div{display:grid;grid-template-columns:40% 1fr;align-items:baseline;gap:10px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pairs>div:first-child{padding-top:0}
+.pairs>div:last-child{padding-bottom:0;border-bottom:0}
+dt{font:500 22px/1.4 var(--roman);color:var(--pine)}
+dd{font-size:19px;line-height:1.65}
+:lang(en) dd{font-size:21px;line-height:1.45}
+footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:24px 0 34px;font-size:14px;color:var(--faint)}
+footer .brand{font-size:22px}
+footer .brand svg{height:24px;width:24px}
+.back{gap:8px}
+@media(max-width:960px){
+ .wrap{width:89%}.intro{padding:0}.hero{grid-template-columns:55% 45%}
+ .section{grid-template-columns:29% 1fr;padding:50px 1% 56px}
+ .pairs>div{display:block;padding:18px 0}dd{margin-top:5px}
+ .prose{font-size:19px}.lead{font-size:18px;letter-spacing:0}
+ .chart{width:110%;margin-left:-6%}
+}
+@media(max-width:760px){
+ .wrap{width:min(88%,560px)}
+ .top{min-height:68px}.top .brand{font-size:24px;gap:8px}.top .brand svg{width:28px;height:28px}
+ nav,.languages:before{display:none}.languages{margin:0 -9px 0 0}
+ .languages button{min-width:44px}
+ .hero{display:flex;flex-direction:column;padding:16px 0 42px}
+ .intro{text-align:center}
+ .chart{order:-1;width:min(88%,320px);margin:0 auto 10px}
+ .kicker{font-size:12px;gap:10px;justify-content:center;letter-spacing:.15em}
+ .kicker:before,.kicker:after{content:"";width:24px;border-top:1px solid}
+ h1{font-size:clamp(50px,14vw,64px);margin:12px 0 16px .08em}
+ .lead{font-size:clamp(16px,4.45vw,20px);line-height:1.85;text-wrap:balance}
+ :lang(en) .kicker{font-size:15px}
+ :lang(en) h1{font-size:clamp(52px,14vw,68px);margin:14px 0 18px}
+ :lang(en) .lead{font-size:clamp(18px,5vw,23px);line-height:1.45}
+ .section{display:block;padding:38px 0 44px}
+ .section header{margin-bottom:22px}
+ h2{margin-top:8px;font-size:31px}
+ .rubric,:lang(en) .rubric{font-size:12px;gap:9px}
+ .prose{font-size:18px;line-height:1.9}.prose blockquote{font-size:24px}
+ :lang(en) .prose{font-size:21px}:lang(en) .prose blockquote{font-size:26px}
+ dt{font-size:21px}dd{font-size:18px}
+ footer{padding:14px 0 24px}footer .brand{font-size:20px}
+}
+@media print{
+ .wrap{width:100%}html{background:white}.tools,footer{display:none}
+ .hero{padding:15px 0}.section{padding:24px 0;break-inside:avoid}
+}
+</style>
+</head>
+<body id="top">
+<header class="top wrap">
+  <a class="brand" href="https://psyverse.fun/" rel="noreferrer">
+    <svg viewBox="-20 -20 40 40" aria-hidden="true">
+      <g id="mark" fill="currentColor">
+        <circle r="16" stroke="currentColor" fill="none" stroke-width=".9"/>
+        <path d="M0-20 2-4 12-12 4-2 20 0 4 2 12 12 2 4 0 20-2 4-12 12-4 2-20 0-4-2-12-12-2-4Z"/>
+        <circle r="2" fill="#faf8f1"/>
+      </g>
+    </svg>Psyverse
+  </a>
+  <div class="tools">
+    <nav>
+      <a href="#story"><span data-zh>故事</span><span data-en>The story</span></a>
+      <a href="#choice"><span data-zh>选择</span><span data-en>Choice</span></a>
+      <a href="#questions"><span data-zh>四个问题</span><span data-en>Four questions</span></a>
+    </nav>
+    <div class="languages" hidden>
+      <button type="button" lang="zh-Hans" aria-pressed="true">中文</button>
+      <button type="button" lang="en" aria-pressed="false" aria-label="English">EN</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div class="intro">
+      <div class="kicker"><span data-zh lang="en">AI for Sovereignty</span><span data-en lang="zh-Hans">个人主权</span></div>
+      <h1><span data-zh>个人主权</span><span data-en>AI for<br>Sovereignty</span></h1>
+      <p class="lead" data-zh>AI 能帮我理清一天的事。<br>哪件事值得花时间，由我自己决定。</p>
+      <p class="lead" data-en>AI can help me sort through my day.<br>I decide what deserves my time.</p>
+    </div>
+    <svg class="chart" viewBox="0 0 540 420" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <defs>
+        <pattern id="hatch" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+          <path d="M0 0V3.4" stroke="#264b3d" stroke-width="1.4"/>
+        </pattern>
+        <g id="ridge">
+          <path d="M-35 205C31 211 77 181 69 142S92 129 132 101 117 43 199 31Q251 26 245-24"/>
+          <path d="M-35 199C28 206 69 181 63 144S82 126 126 97 112 40 194 26Q245 20 239-24"/>
+          <path d="M-35 192C22 201 64 182 57 147S74 122 119 93 108 35 189 21Q240 15 233-24"/>
+        </g>
+        <g id="hills" stroke="#648877" stroke-width=".76">
+          <use href="#ridge"/>
+          <use href="#ridge" x="-18" y="-15"/>
+          <use href="#ridge" x="-36" y="-30"/>
+          <use href="#ridge" x="-54" y="-45"/>
+          <use href="#ridge" x="-72" y="-60"/>
+          <use href="#ridge" x="-90" y="-75"/>
+          <use href="#ridge" x="-108" y="-90"/>
+        </g>
+        <radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+        <mask id="terrain"><ellipse cx="270" cy="210" rx="275" ry="209" fill="url(#fade)"/></mask>
+        <g id="points" stroke="#31574b">
+          <path d="M0-137 16-16 0 0-16-16Z" fill="#faf8f1"/>
+          <path d="M0-137 16-16 0 0Z" fill="url(#hatch)"/>
+          <path d="M0-137V0"/>
+        </g>
+        <g id="rose"><use href="#points"/><use href="#points" transform="rotate(90)"/><use href="#points" transform="rotate(180)"/><use href="#points" transform="rotate(270)"/></g>
+        <g id="ticks" stroke="#395e50">
+          <path d="M0-146V-163M0 146V163M146 0H163M-146 0H-163"/>
+          <path d="M0-46V-114M0 46V114M46 0H114M-46 0H-114" stroke-width=".6" opacity=".6"/>
+        </g>
+      </defs>
+      <g mask="url(#terrain)" opacity=".58">
+        <use href="#hills" transform="translate(12 40)"/>
+        <use href="#hills" transform="translate(530 399) rotate(180)"/>
+      </g>
+      <path d="M6 366C95 369 42 311 104 309S162 322 188 281M367 134C420 103 442 128 451 88S477 34 528 54" stroke="#a44730" stroke-width="1.3" stroke-dasharray="2 5" opacity=".66"/>
+      <g transform="translate(270 210)" stroke="#31574b">
+        <circle r="151" fill="#faf8f1" stroke-width="1.4"/>
+        <circle r="147" stroke-width=".7"/>
+        <circle r="140" stroke-width=".6"/>
+        <circle r="118" stroke-width=".6" opacity=".5" stroke-dasharray="1 3"/>
+        <circle r="94" stroke-width=".6" opacity=".5"/>
+        <circle r="53" stroke-width=".6" opacity=".7"/>
+        <circle r="154.5" pathLength="180" stroke-dasharray=".024 .976" stroke-width="7" stroke-linecap="butt"/>
+        <circle r="155" pathLength="36" stroke-dasharray=".043 .957" stroke-width="12" stroke-linecap="butt"/>
+        <path d="M0-170V170M-170 0H170" stroke-width=".7"/>
+        <use href="#ticks"/><use href="#ticks" transform="rotate(15)"/><use href="#ticks" transform="rotate(30)"/><use href="#ticks" transform="rotate(45)"/><use href="#ticks" transform="rotate(60)"/><use href="#ticks" transform="rotate(75)"/>
+        <g opacity=".8" stroke-width="1.35"><use href="#rose" transform="rotate(22.5) scale(.50)"/><use href="#rose" transform="rotate(-22.5) scale(.50)"/></g>
+        <use href="#rose" transform="rotate(45) scale(.77)"/>
+        <use href="#rose"/>
+        <g fill="#31574b" stroke="none" text-anchor="middle" font-family="Baskerville, Georgia, serif" font-size="17">
+          <text y="-179" fill="#a44730">N</text><text y="191">S</text><text x="-188" y="6">W</text><text x="188" y="6">E</text>
+        </g>
+        <g transform="rotate(53)">
+          <path d="M5-178 18 0 5 174-7 0Z" fill="#26382b" opacity=".11" stroke="none"/>
+          <path d="M0-180 13 0H-13Z" fill="#bf573a" stroke="#8a402c"/>
+          <path d="M0-180V0H-13Z" fill="#dc8c68" stroke="none"/>
+          <path d="M0 176 13 0H-13Z" fill="#24574a"/>
+          <path d="M0 176V0H-13Z" fill="#679086" stroke="none"/>
+        </g>
+        <circle r="14" fill="#faf8f1"/><circle r="11" fill="url(#hatch)"/><circle r="7" fill="#faf8f1"/><circle r="3" fill="#31574b"/>
+      </g>
+      <g stroke="#a44730" transform="translate(469 55)" stroke-width="1.25">
+        <path d="M-12 2 0-9 12 2M-9 0V11H9V0M-2 11V4H2V11M5-4V-8H8V-1" fill="#faf8f1"/>
+        <path d="M-16 11H16"/>
+      </g>
+    </svg>
+  </div>
+
+  <section id="story" class="section">
+    <header>
+      <p class="rubric"><span data-zh>虚构小记</span><span data-en>A fictional story</span></p>
+      <h2><span data-zh>晚饭以后</span><span data-en>After dinner</span></h2>
+    </header>
+    <div class="prose" data-zh>
+      <blockquote>「明天得交电费。我还想再听爸爸讲讲老家。」</blockquote>
+      <p>晚饭后，我想起这两件事。电费单就贴在冰箱上。至于爸爸，上回他说，小时候每天上学得走半个钟头。那天我急着出门，没听他讲完。</p>
+      <p>我拨通了爸爸的电话。「那放学回家也要走半个钟头吗？」</p>
+      <p>「放学可就没准了。」他笑了，「路上有条河，河里有鱼。」</p>
+      <p>我原本打算把爸爸讲的故事都录下来。那晚，我改了主意，搁下手边的录音笔，听他讲那条河里都有什么鱼。</p>
+    </div>
+    <div class="prose" data-en>
+      <blockquote>“The electric bill is due tomorrow. I’d love to hear Dad talk about his hometown again.”</blockquote>
+      <p>Both thoughts came to me after dinner. The bill was right there on the fridge. As for Dad, the last time we spoke, he told me he used to walk half an hour to school. I’d had to rush out before he could finish the story.</p>
+      <p>I called him. “Did it take half an hour to get home, too?”</p>
+      <p>“Well, that depended,” he said with a laugh. “There was a river along the way. And there were fish in it.”</p>
+      <p>I’d planned to record all of Dad’s stories. That evening I changed my mind, put the recorder aside and listened to him tell me about the fish.</p>
+    </div>
+  </section>
+
+  <section id="choice" class="section">
+    <header>
+      <p class="rubric"><span data-zh>人与 AI</span><span data-en>People and AI</span></p>
+      <h2><span data-zh>谁来决定</span><span data-en>Who decides?</span></h2>
+    </header>
+    <div class="prose" data-zh>
+      <p>请 AI 整理开头那两句话，它也许能看出，一件事有期限，另一件事是我的心愿。光凭这两句话，谁也不知道哪件事对我更重要。</p>
+      <p>我希望 AI 听到「我还想再听爸爸讲讲老家」时，给我一点时间，让我自己说说为什么。也许我想留下一段家里的历史，也许我只是有点想他。</p>
+      <p>公司可以给工作排优先级，平台可以按算法给视频排序。我的生活里什么排在前面，得由我自己定。这就是我说的个人主权。</p>
+      <p>我也可以不解释，不留下记录，或把曾经很在意的事放下。</p>
+    </div>
+    <div class="prose" data-en>
+      <p>Ask AI to sort those first two sentences and it might pick out a task with a deadline and a personal wish. Those sentences alone can’t tell anyone which matters more to me.</p>
+      <p>When I say “I’d love to hear Dad talk about his hometown again,” I’d like AI to give me a moment to say why. Maybe I want to preserve a piece of family history. Maybe I just miss him.</p>
+      <p>My employer can set priorities at work. An algorithm can decide which video comes up next. I decide what comes first in my life. That’s what I mean by personal sovereignty.</p>
+      <p>I can also keep my reasons to myself, leave no record, or let go of something that once mattered to me.</p>
+    </div>
+  </section>
+
+  <section id="questions" class="section">
+    <header>
+      <p class="rubric">Psyverse</p>
+      <h2><span data-zh>四个问题</span><span data-en>Four questions</span></h2>
+    </header>
+    <dl class="pairs">
+      <div><dt lang="en">AI for Money</dt><dd data-zh>怎样用 AI 增加收入，让自己有更多选择？</dd><dd data-en>How can I use AI to earn more and give myself more choices?</dd></div>
+      <div><dt lang="en">AI for Idea</dt><dd data-zh>怎样用蓝果短剧把想象中的世界拍出来？</dd><dd data-en>How can I bring an imagined world to life in a BlueFruit short drama?</dd></div>
+      <div><dt lang="en">AI for Meaning</dt><dd data-zh>什么事值得我去做？</dd><dd data-en>What’s worth doing?</dd></div>
+      <div><dt lang="en">AI for Sovereignty</dt><dd data-zh>谁决定我还要不要继续？</dd><dd data-en>Who decides whether I keep going?</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="https://psyverse.fun/" rel="noreferrer">
+    <svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#mark"/></svg>Psyverse
+  </a>
+  <a class="back" href="#top"><span data-zh>回到页首</span><span data-en>Back to top</span><span aria-hidden="true">↑</span></a>
+</footer>
+<script>
+  const languages = document.querySelector('.languages');
+  const buttons = languages.querySelectorAll('button');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      document.documentElement.lang = button.lang;
+      document.title = button.lang === 'en' ? 'AI for Sovereignty — Psyverse' : '个人主权 · AI for Sovereignty — Psyverse';
+      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+    });
+  }
+  languages.hidden = false;
+</script>
+</body>
+</html>

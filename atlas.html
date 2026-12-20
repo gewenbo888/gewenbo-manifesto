@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://psyverse.fun/atlas" />
 <meta property="og:url" content="https://psyverse.fun/atlas" />
 <meta name="twitter:title" content="Psyverse Atlas · 繁星会项目全图" />
-<meta name="twitter:description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama, Platforms, Psyverse Studio and Psyverse Continuity. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
+<meta name="twitter:description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama, AI for Sovereignty, Platforms, Psyverse Studio and Psyverse Continuity. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
 <meta name="twitter:image" content="https://psyverse.fun/og.png" />
 <meta name="twitter:url" content="https://psyverse.fun/atlas" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -18,7 +18,7 @@
   "@id": "https://psyverse.fun/atlas#page",
   "url": "https://psyverse.fun/atlas",
   "name": "Psyverse Atlas · 繁星会项目全图",
-  "description": "Explore Psyverse projects including AI for Money, BlueFruit AI Drama, Platforms, Psyverse Studio and Psyverse Continuity. 按类别浏览繁星会项目，搜索站点并查看访问趋势。",
+  "description": "Explore Psyverse projects including AI for Money, BlueFruit AI Drama, AI for Sovereignty, Platforms, Psyverse Studio and Psyverse Continuity. 按类别浏览繁星会项目，搜索站点并查看访问趋势。",
   "image": "https://psyverse.fun/og.png",
   "isPartOf": {
     "@id": "https://psyverse.fun/#website",
@@ -39,6 +39,11 @@
     },
     {
       "@type": "WebSite",
+      "name": "AI for Sovereignty · 个人主权",
+      "url": "https://sovereignty.psyverse.fun/"
+    },
+    {
+      "@type": "WebSite",
       "name": "Psyverse Platforms",
       "url": "https://platforms.psyverse.fun/"
     },
@@ -55,9 +60,9 @@
   ]
 }
 </script>
-<meta name="description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama, Platforms, Psyverse Studio and Psyverse Continuity. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
+<meta name="description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama, AI for Sovereignty, Platforms, Psyverse Studio and Psyverse Continuity. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
 <meta property="og:title" content="Psyverse Atlas · 繁星会项目全图" />
-<meta property="og:description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama, Platforms, Psyverse Studio and Psyverse Continuity. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
+<meta property="og:description" content="Explore Psyverse projects including AI for Money, BlueFruit AI Drama, AI for Sovereignty, Platforms, Psyverse Studio and Psyverse Continuity. 按类别浏览繁星会项目，搜索站点并查看访问趋势。" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://psyverse.fun/og.png" />
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
@@ -559,7 +564,7 @@ footer a:hover { color: var(--gold); }
   <p class="lede"><span class="en">Every site in the Psyverse — atlases of thought, operating systems, rankings, civilizational maps. The manifesto says <em>do work that matters across six domains</em>. This page is the proof.</span><span class="cn">一份宣言之外，是这些落成的网站本身。</span>
   </p>
 
-  <noscript><p class="lede"><a href="https://ai-for-money.psyverse.fun/">AI for Money</a> · <a href="https://bluefruit.psyverse.fun/">蓝果短剧 · BlueFruit AI Drama</a> · <a href="https://platforms.psyverse.fun/">Platforms</a> · <a href="/studio">Psyverse Studio</a> · <a href="https://github.com/gewenbo888/psyverse-continuity">Psyverse Continuity</a></p></noscript>
+  <noscript><p class="lede"><a href="https://ai-for-money.psyverse.fun/">AI for Money</a> · <a href="https://bluefruit.psyverse.fun/">蓝果短剧 · BlueFruit AI Drama</a> · <a href="https://sovereignty.psyverse.fun/">AI for Sovereignty · 个人主权</a> · <a href="https://platforms.psyverse.fun/">Platforms</a> · <a href="/studio">Psyverse Studio</a> · <a href="https://github.com/gewenbo888/psyverse-continuity">Psyverse Continuity</a></p></noscript>
   <div class="controls">
     <div class="search">
       <label class="atlas-search-label" for="q"><span class="cn">搜索项目</span><span class="en">Search projects</span></label>
@@ -906,12 +911,13 @@ for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   }
 }
 
-// These destinations have no standalone subdomain or traffic counter.
+// Explicit links for projects without a dedicated traffic counter.
 const projectLinks = new Map([
+  ['ai-for-sovereignty', 'https://sovereignty.psyverse.fun/'],
   ['psyverse-studio', 'https://psyverse.fun/studio'],
   ['psyverse-continuity', 'https://github.com/gewenbo888/psyverse-continuity'],
 ]);
-const featured = ['ai-for-money', 'bluefruit', 'psyverse-platforms', ...projectLinks.keys()];
+const featured = ['ai-for-money', 'bluefruit', 'ai-for-sovereignty', 'psyverse-platforms', 'psyverse-studio', 'psyverse-continuity'];
 const GROUP_LABELS = {
   All: '全部',
   'Core': '核心项目',
@@ -928,7 +934,7 @@ const GROUP_LABELS = {
 // Each registered project has one primary category. Extra topics remain searchable.
 const categoryProjects = {
   'Core': [
-    'ai-for-money', 'bluefruit', 'psyverse-studio', 'psyverse-continuity', 'gewenbo-manifesto', 'gewenbo-hub',
+    'ai-for-money', 'bluefruit', 'ai-for-sovereignty', 'psyverse-studio', 'psyverse-continuity', 'gewenbo-manifesto', 'gewenbo-hub',
     'gewenbo-links', 'gewenbo-blog', 'psyverse-os', 'psy-protocol-site',
     'psy-killer-apps', 'psy-civilization',
   ],
@@ -1029,6 +1035,7 @@ for (const [category, keys] of Object.entries(categoryProjects)) {
 }
 
 const keywords = {
+  'ai-for-sovereignty': '个人主权 意义 主体性 价值 自主 选择 个人理念 AI for Meaning personal agency values choice',
   'psyverse-studio': '工作室 跨平台 作品目录 频道 主页 播客 有声剧 游戏 短剧 课程 文章 分镜 校对 时间码 创作 YouTube TikTok shot storyboard games podcast essays directory channels',
   'psyverse-continuity': '开源 接力 离线 恢复 备份 工作流 传承 创作 任务卡 open source offline recovery workflow MIT GitHub',
   'psyverse-platforms': '社媒 社交媒体 杠杆 叙事 传播 多语言 分发 社区 social media leverage storytelling narrative distribution',
@@ -1060,6 +1067,7 @@ function normalizeSearch(text) {
 
 // ═══════ title humanization ═══════
 const TITLE_OVERRIDES = {
+  'ai-for-sovereignty': 'AI for Sovereignty · 个人主权',
   'psyverse-studio': 'Psyverse Studio',
   'psyverse-continuity': 'Psyverse Continuity',
   'ai-for-money': 'AI for Money',
@@ -1347,7 +1355,7 @@ function render() {
     const initial = (p.title.match(/[A-Za-z\u4e00-\u9fff]/) || ['∴'])[0];
     return `<a class="card" href="${href}" target="_blank" rel="noopener">
       <div class="card-shot">
-        ${link ? `<div class="project-mark" aria-hidden="true">${p.title.replace('Psyverse ', '')}</div>` : `
+        ${link ? `<div class="project-mark" aria-hidden="true">${p.title.split(' · ')[0].replace(/^(?:Psyverse |AI for )/, '')}</div>` : `
         <div class="placeholder">${initial}</div>
         <img loading="lazy" src="/screens/${p.project}.webp" alt=""
           onerror="this.style.display='none'"

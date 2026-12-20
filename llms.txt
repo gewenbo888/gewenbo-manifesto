@@ -1,6 +1,6 @@
 # Psyverse · 繁星永恒会（繁星会）
 
-> 繁星永恒会（繁星会，Psyverse）的创始纲领《源代码》共十六章，从一使命、三大原则到六大领域与十六愿景。阅读中英文全文，探索 AI for Money、蓝果短剧、Platforms、Psyverse Studio 和 Psyverse Continuity。
+> 繁星永恒会（繁星会，Psyverse）的创始纲领《源代码》共十六章，从一使命、三大原则到六大领域与十六愿景。阅读中英文全文，探索 AI for Money、蓝果短剧、AI for Sovereignty、Platforms、Psyverse Studio 和 Psyverse Continuity。
 
 The Psyverse founding manifesto, Source Code, has sixteen chapters in Chinese and English. Each chapter has a permanent URL.
 
@@ -15,6 +15,7 @@ The Psyverse founding manifesto, Source Code, has sixteen chapters in Chinese an
 
 - [AI for Money](https://ai-for-money.psyverse.fun/): 用 AI 创造经济价值。Create economic value with AI.
 - [蓝果短剧 / BlueFruit AI Drama](https://bluefruit.psyverse.fun/): 用 AI 创作短剧。Bring imagined worlds to life with AI.
+- [AI for Sovereignty · 个人主权](https://sovereignty.psyverse.fun/): 个人主权的理念。AI 可以帮人整理经历，什么值得追逐、何时放下由本人决定。An essay on choosing what matters and when to let go.
 - [Platforms](https://platforms.psyverse.fun/): 借助社媒杠杆，放大个人叙事。Reach a wider audience through multilingual social media distribution.
 - [Psyverse Studio](https://psyverse.fun/studio): 按类别和平台查找短剧、有声节目、游戏、文章、工具与创作者主页，链接直达原站。Browse the directory by category or platform. Each entry links to its original source.
 - [分镜校对 / Shot Timing Checker](https://psyverse.fun/shot-checker): 在浏览器里按镜号比对分镜时间码并导出修改清单。Compare shot timings locally and export a change list.
