@@ -904,6 +904,7 @@ const PSYVERSE_MAP = {
   'doc.psyverse.fun': 'docpulse-x402',
   'sprint.psyverse.fun': 'sprintpulse-x402',
   'statement.psyverse.fun': 'statementpulse-x402',
+  'basesignal.psyverse.fun': 'basesignal-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -958,7 +959,7 @@ const categoryProjects = {
     'tokenrisk-x402', 'nichepulse-x402', 'offerpulse-x402', 'perppulse-x402',
     'marketpulse-x402', 'bountypulse-x402', 'receiptproof-x402', 'coinchart-x402',
     'swappulse-x402', 'quantpulse-x402', 'solswap-x402', 'fundpulse-x402',
-    'fxpulse-x402', 'brasilpulse-x402', 'chinapulse-x402', 'vatpulse-x402', 'tariffpulse-x402',
+    'fxpulse-x402', 'brasilpulse-x402', 'chinapulse-x402', 'vatpulse-x402', 'tariffpulse-x402', 'basesignal-x402',
   ],
   'Science & Technology': [
     'litho-psyverse', 'grand-unification', 'critical-path-of-reality', 'dimension',
@@ -1061,6 +1062,7 @@ const keywords = {
   'docpulse-x402': '文档 表格 提取 Word Excel PDF 表单 AcroForm 修复 XRef docx xlsx table extraction pdf repair',
   'sprintpulse-x402': '敏捷 冲刺 迭代 速率 周期 DORA 阻塞 依赖图 负载分配 sprint velocity cycle time blocker graph',
   'statementpulse-x402': '银行流水 对账 财务 记账 复式记账 CSV OFX QBO QIF MT940 camt.053 Stripe 手续费 bank statement reconciliation ledger',
+  'basesignal-x402': 'Base DeFi 信号 巨鲸 USDC eth_getLogs 付款前审计 ETH ONDO KAITO DEGEN AERO VIRTUAL receiver audit whale flow',
 };
 
 function normalizeSearch(text) {
@@ -1290,6 +1292,7 @@ const TITLE_OVERRIDES = {
   'docpulse-x402': 'DocPulse x402 · 零依赖纯 Node DOCX/XLSX 表格提取、PDF AcroForm 表单字段检查与损坏 PDF XRef 修复 ($0.002–$0.003 Base USDC)',
   'sprintpulse-x402': 'SprintPulse x402 · 零依赖敏捷冲刺速率预测、DORA 交付周期分位数与依赖阻塞图负载分配 ($0.002–$0.003 Base USDC)',
   'statementpulse-x402': 'StatementPulse x402 · 零依赖多格式银行流水 (CSV/OFX/QBO/MT940/camt.053) 标准化、3轮发票对账与复式记账导出 ($0.002–$0.003 Base USDC)',
+  'basesignal-x402': 'BaseSignal x402 · Base DeFi 实时交易信号、USDC 巨鲸链上流向与付款前收款地址安全审计 ($0.002 Base USDC)',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
