@@ -122,19 +122,32 @@ for (const item of items) {
 }
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const pair = (zh,en) => `<span lang="zh-CN">${esc(zh)}</span><span lang="en">${esc(en)}</span>`;
-const source = p => p === 'BlueFruit' ? pair('蓝果短剧',p) : esc(p);
-const anchor = ({url,urlEn,platform},body) => `<a data-source="${platform}" href="${esc(url)}"${urlEn ? ` data-en="${esc(urlEn)}"` : ''} target="_blank" rel="noopener noreferrer">${body}<i aria-hidden="true">↗</i></a>`;
+const source = (p,label=pair) => p === 'BlueFruit' ? label('蓝果短剧',p) : esc(p);
+const anchor = ({url,platform},body,lang='') => `<a data-source="${platform}" href="${esc(url)}"${lang ? ` lang="${lang}" hreflang="${lang}"` : ''} target="_blank" rel="noopener noreferrer">${body}<i aria-hidden="true">↗</i></a>`;
 function entry(item) {
-  const line = item.blurb ? `<small>${pair(item.blurb,item.blurbEn)}</small>` : '';
-  const main = anchor(item, `<b>${source(item.platform)}</b><strong>${pair(item.title,item.titleEn)}</strong>${line}`);
+  const until = item.expiresAt && new Date(item.expiresAt).toISOString().slice(0,16).replace('T',' ');
+  // Give each translation a crawlable, titled link, while counting the work once.
+  const mainLink = (lang = '') => {
+    const label = (zh, en) => lang ? esc(lang === 'en' ? en : zh) : pair(zh,en);
+    const line = item.blurb ? `<small>${label(item.blurb,item.blurbEn)}</small>` : '';
+    const expiry = until ? `<small>${label('有效期至','Expires')} <time datetime="${item.expiresAt}">${until} UTC</time></small>` : '';
+    const body = `<b>${source(item.platform,label)}</b><strong>${label(item.title,item.titleEn)}</strong>${line}${expiry}`;
+    return anchor({url:lang === 'en' ? item.urlEn : item.url, platform:item.platform},body,lang);
+  };
+  const main = item.urlEn ? mainLink('zh-CN') + mainLink('en') : mainLink();
   const also = (item.links || []).map(l => anchor(l, source(l.platform))).join('');
   return `<li id="${item.id}"${item.expiresAt ? ` data-until="${Date.parse(item.expiresAt)}"` : ''}>${main}${also ? `<div class="also">${pair('另见','Also on')} ${also}</div>` : ''}</li>`;
 }
-const nav = [], sections = [];
+const nav = [], sections = [], categories = [];
+const canonical = 'https://psyverse.fun/studio';
 for (const [id, names] of Object.entries(groups)) {
   const rows = items.filter(item => item.category === id);
   assert.ok(rows.length, id);
   const n = String(nav.length + 1).padStart(2,'0');
+  categories.push({
+    '@type':'ListItem', position:categories.length+1,
+    name:names[0], alternateName:names[1], url:canonical+'#'+id
+  });
   nav.push(`<a href="#${id}">${pair(...names)}<small>${rows.length}</small></a>`);
   const legacy = Object.keys(archived).filter(key => archived[key] === id)
     .map(key => `<span class="legacy" id="${key}"></span>`).join('');
@@ -145,7 +158,21 @@ ${rows.map(entry).join('\n')}
 </ul>
 </section>`);
 }
+// Describe the stable category anchors. Entries and source counts may expire.
+const collection = {
+  '@context':'https://schema.org', '@type':'CollectionPage', '@id':canonical+'#page',
+  name:'Psyverse Studio · 跨平台作品目录', alternateName:'Psyverse Studio · Work Directory',
+  url:canonical, inLanguage:['zh-CN','en'], image:'https://psyverse.fun/og.png',
+  description:'按类别和平台浏览 Psyverse 的短剧、播客、游戏、文章、工具和创作者主页。点击条目前往原站。Explore Psyverse works and channels on their original platforms.',
+  isPartOf:{'@id':'https://psyverse.fun/#website'},
+  publisher:{'@id':'https://psyverse.fun/#organization'},
+  relatedLink:'https://psyverse.fun/shot-checker',
+  mainEntity:{'@type':'ItemList',name:'作品类别 · Categories',numberOfItems:categories.length,itemListElement:categories}
+};
 const regions = {
+  collection: `<script type="application/ld+json">
+${JSON.stringify(collection,null,2).replaceAll('<','\\u003c')}
+</script>`,
   stats: pair(`${items.length} 个条目，来自 ${platforms.size} 个来源`,`${items.length} entries from ${platforms.size} sources`),
   options: [...platforms].sort((a,b) => a.localeCompare(b,'en')).map(p =>
     `<option value="${p}">${p === 'BlueFruit' ? '蓝果短剧 · BlueFruit' : p}</option>`).join('\n'),
@@ -171,6 +198,9 @@ for (const [,target] of html.matchAll(/<a [^>]*href="#([^"]+)"/g)) {
   assert.ok(anchorSet.has(target), 'Unknown Studio destination: ' + target);
 }
 assert.equal([...html.matchAll(/<li id="/g)].length, items.length);
+const links = [...html.matchAll(/<a data-source="[^"]+" href="([^"]+)"/g)].map(m=>m[1]);
+const expected = items.flatMap(item=>[item.url, ...(item.urlEn ? [item.urlEn] : []), ...(item.links || []).map(l=>l.url)]);
+assert.deepEqual(links.sort(),expected.map(esc).sort(), 'Every original, translation and alternate source needs a native link');
 if (checking) console.log(`Dry run for ${pending.length} reviewed entries. No writes or requests.`);
 else if (args[0] === '--write') writeFileSync(path,html);
 else assert.ok(html === readFileSync(path,'utf8'), 'Stale directory. Run node scripts/studio.mjs --write');

@@ -6,6 +6,8 @@ Bilingual reading copy. Cite the linked chapter pages for the original text and 
 ## 01 One Mission · 一使命
 https://psyverse.fun/mission
 
+> 导读 / Overview — 繁星会的使命是用科学、技术和工程解决真实问题，满足人们的需求，创造新的可能和趋势。One Mission — solving real problems through science, technology and engineering.
+
 § 01.1 · Mission 使命
 Use science, technology, and engineering to solve real problems, meet people's needs, and create new possibilities and trends. 用科学、技术和工程，解决真实的问题，满足人们的需求，创造新的可能和趋势。
 § 01.2 · Three Verbs
@@ -100,6 +102,8 @@ If this is the why, the rest of the Psyverse is the how. Sixteen worlds unfold t
 
 ## 02 Two Identities · 二重身份
 https://psyverse.fun/identity
+
+> 导读 / Overview — 创造者向外建造世界，求道者向内追寻意义。How the Creator and the Seeker shape one life.
 
 § 02.1 · The Paradox Stated
 Most frameworks demand a single self — consistent, optimised, legible to the world. This one insists on two. 大多数框架要求一个单一的自我——前后一致、优化清晰、对世界可读。而这里，坚持要有两重。
@@ -226,6 +230,8 @@ Every world that follows — the principles, the domains, the long horizon — a
 ## 03 Three Core Principles · 三大原则
 https://psyverse.fun/principles
 
+> 导读 / Overview — 真对应本体论，善对应主体性，美对应存在感。Three principles of Psyverse — truth and ontology, goodness and subjectivity, beauty and a sense of presence.
+
 § 03.1 · Why Three
 A principle is not a preference. It is a standard you hold even when it costs you — and because it costs you, it carries weight. 原则不是偏好。它是一个即便让你付出代价也要坚守的标准——正因为它有代价，它才有分量。
 Most people act from a single implicit principle — maximize gain, minimize loss — and dress it up in the language of the others. These three refuse that compression. They pull in different directions often enough to keep each other honest. 大多数人只遵循一条隐性原则——最大化收益、最小化损失——然后用另外两者的语言加以粉饰。这三条原则拒绝这种压缩。它们彼此的拉力足够频繁，足以相互监督、相互诚实。
@@ -321,6 +327,8 @@ These three principles sit inside the broader Psyverse — downstream of the One
 
 ## 04 Four Integrations · 四大融合
 https://psyverse.fun/integrations
+
+> 导读 / Overview — 从经济制度、人工智能与意识、物理理论到数字与现实，探索四组对立关系。Four integrations across economics, consciousness, physics and digital life.
 
 § 04.0 · The Logic of Integration
 A dialectic is not a debate waiting for a winner. It is a map of genuine tension between two things that are each partially right — and each catastrophically incomplete without the other. 辩证并非等待胜者的辩论。它是两种各自部分正确、又各自在缺失对方时酿成灾难的事物之间，真实张力的地图。
@@ -420,6 +428,8 @@ These four integrations are not a to-do list. They are a compass bearing. They s
 
 ## 05 Five Archetypes · 五行人格
 https://psyverse.fun/archetypes
+
+> 导读 / Overview — 金、木、水、火、土分别对应怎样的行动方式？Five personality archetypes through the lens of Wu Xing.
 
 § 05.1 · The System
 ### Wu Xing as personality grammar 五行作为人格语法
@@ -611,6 +621,8 @@ The five archetypes are not a taxonomy of people. They are a map of modes — an
 ## 06 Six Major Domains · 六大领域
 https://psyverse.fun/domains
 
+> 导读 / Overview — 六大领域与认知引擎：物质×还原、能量×尺度、信息×对抗、生命×演化、意识×同构、时空×穷举。Explore the six domains and their cognitive engines in the Psyverse manifesto.
+
 § 06.1 · A Map of the Territory
 Every tool, every theory, every hard-won insight eventually traces back to one of six ground-level territories. They are not disciplines — disciplines are human institutions. These are the actual divisions of the world itself. 每一件工具、每一套理论、每一个来之不易的洞见，最终都追溯至六片基础疆土之一。它们不是学科——学科是人类的建制。这六片，是世界本身的划分。
 Choosing a domain is not a career move. It is choosing which face of reality you are willing to press your life against — long enough, hard enough, that it begins to yield its secrets. 选择一个领域，不是职业布局，而是选择你愿意将自己的一生压紧的那一面现实——足够长久，足够用力，直到它开始吐露秘密。
@@ -773,6 +785,8 @@ Touches Energy through the thermodynamics of black holes and the energy content 
 ## 07 Deep Series Framework · 深度系列
 https://psyverse.fun/deep-series
 
+> 导读 / Overview — 从学习、计算、思考到探索、执行、创造和领导，梳理认知进化的七个阶段。Seven stages from deep learning to leadership.
+
 § 07.0 · The Premise of Depth
 Depth is not accumulation. It is a change of kind — the moment a faculty stops being a skill you apply and becomes a power that reshapes how you perceive. The Deep Series names seven such thresholds. 深度不是积累。它是一种性质的转变——当一种官能从你「运用的技能」变为「重塑你感知方式的力量」，那个瞬间便是深度的降临。「深度系列」为七道这样的门槛命名。
 Each step in the series carries a proper-noun prefix — DeepLearning, DeepBlue, DeepMind, DeepSeek, DeepDo, DeepMake, DeepLead — names that echo both the human discipline and its most demanding computational instantiation. The echo is intentional: the hardest problems in AI mirror the hardest problems in self-development. 系列中的每一步都冠以专名前缀——DeepLearning、DeepBlue、DeepMind、DeepSeek、DeepDo、DeepMake、DeepLead——这些名字同时回响着人类的学科传统与其最严苛的计算实例。这种回响并非偶然：AI 中最艰难的问题，正映照着自我发展中最艰难的问题。
@@ -882,6 +896,8 @@ Mathematics → Science → Technology → Engineering → Design → Business �
 
 ## 08 Eight Major Hubs · 八大枢纽
 https://psyverse.fun/hubs
+
+> 导读 / Overview — 四个大区的八座城市如何连接科学、资本、文化与技术？Eight cities across four regions form the Psyverse network.
 
 § 08.1 · Why Hubs
 A mission that operates only from one place is a project. A mission that operates from everywhere is noise. The eight hubs are a deliberate middle path: enough geographic spread to touch every major flow of capital, talent, and technology — focused enough that each city earns its place by doing something the others cannot. 只从一处运作的使命，不过是一个项目；从四面八方同时运作，则沦为噪声。八大枢纽是一条深思熟虑的中间道路：地理分布足以触及资本、人才与技术的每一条主要脉络——而聚焦程度又足以让每座城市凭借其他城市无法替代的价值，来赢得自己的席位。
@@ -1007,6 +1023,8 @@ The eight hubs are the spatial expression of the mission. Every other world in t
 ## 09 Ontological Matrix · 存在之矩阵
 https://psyverse.fun/matrix
 
+> 导读 / Overview — 用存在、结构和性质三个维度考察物质、信息与能量。A 3×3 matrix of matter, information and energy across existence, structure and properties.
+
 § 09.1 · Why a Matrix
 Most descriptions of reality arrange things in a line — from small to large, from simple to complex, from ancient to new. A line is useful; a matrix is truer. A matrix shows that the same three columns of what exists (Matter, Information, Energy) operate at every row of how existence holds (Existence itself, Structure, Property). Every intersection is a real thing, not an abstraction. 大多数对现实的描述，都将事物排成一列——从小到大，从简单到复杂，从古老到崭新。一列有其用处；矩阵则更接近真实。矩阵显示：存在之物的三列（物质、信息、能量）在存在如何成立的每一行（存在本身、结构、性质）上均以相同方式运作。每一个交叉点都是一个真实之物，而非抽象。
 The axes are not arbitrary. Matter, Information, and Energy are the three irreducible currencies of physical reality — you cannot reduce any one fully to the others, yet every phenomenon trades in all three simultaneously. The rows — Existence, Structure, Property — ask progressively deeper questions: What is there? How does it hold together? How does it behave? 这些坐标轴并非随意选取。物质、信息与能量是物理现实中三种不可化约的「货币」——任何一种都无法完全还原为其余两种，然而每一种现象都同时流通着这三者。三行——存在、结构、性质——提出的问题层层递深：那里有什么？它如何聚合成形？它如何表现自身？
@@ -1099,6 +1117,8 @@ The complexity diagonal: higher-dimensional spaces allow more complex informatio
 
 ## 10 Ten Major Breakthroughs · 十大突破
 https://psyverse.fun/breakthroughs
+
+> 导读 / Overview — 十条技术前沿各有五个发展层级，从基础走向精通。Explore five stages of progress across ten technological frontiers.
 
 § 10.1 · The Logic of Levels
 ### 为何设定五个层级？ Why five levels?
@@ -1276,6 +1296,8 @@ The mission — using science, technology, and engineering to solve real problem
 
 ## 11 Eleven Approaches to AGI · 十一种通往AGI之路
 https://psyverse.fun/agi
+
+> 导读 / Overview — 从五个基础领域出发，比较十一条通往通用人工智能的路径与两道开放前沿。Eleven approaches to AGI and two open research frontiers.
 
 § 11.0 · The Map and Its Gaps
 No single discipline owns AGI. Every approach below arrives from a different epistemic tradition — mathematics, physics, biology, brain structure, or the cognitive methods of thinking itself. Each one is a bet on what intelligence fundamentally is. 没有哪一门学科独占通往AGI的路径。以下每种路径各自发源于不同的认识论传统——数学、物理、生物学、脑结构，抑或思维本身的认知方法。每一条都是对「智能本质上是什么」的一次押注。
@@ -1497,6 +1519,8 @@ Current systems are reactive: given a prompt, they produce a response. Genuine a
 ## 12 Twelve Organizational Purposes · 十二组织宗旨
 https://psyverse.fun/purposes
 
+> 导读 / Overview — 国家、社会、企业和个人各有哪三项宗旨？Twelve purposes across nations, societies, enterprises and individuals.
+
 § 12.0 · The Argument
 Every organization — from a nation-state to a single person navigating a life — can be asked the same question: what are you for? The answer is never just one thing. This world holds that each scale of organization carries exactly three irreducible purposes, and that losing any one of them damages the whole. 每一个组织——从民族国家到一个独立行走于生命中的个人——都可以被追问同一个问题：你究竟为何而存在？答案从来不只是一件事。本世界的主张是：每个尺度的组织都承载着恰好三项不可化约的宗旨，任何一项的缺失都会损伤整体。
 The twelve are not a checklist to tick off. They are tensions held together. Democracy without rule of law becomes mob rule; rule of law without human rights becomes bureaucratic cruelty; human rights without democracy becomes an edict with no author. The pattern repeats at every scale. 这十二项不是一份待勾选的清单，而是被共同维系的张力。没有法治的民主会沦为多数人的暴政；没有人权的法治会变成官僚机器的冷酷；没有民主的人权不过是一道无人署名的敕令。这种模式在每个尺度上反复出现。
@@ -1590,6 +1614,8 @@ An organization that cannot state its purpose clearly is already drifting. One t
 
 ## 13 Thirteen-Step Navigation · 十三步导航
 https://psyverse.fun/navigation
+
+> 导读 / Overview — 将目标和行动组织为四个阶段、十三个步骤，形成可重复的循环。A four-phase, thirteen-step cycle for pursuing a purpose.
 
 § 13.0 · A Map That Moves
 Most maps are static — they show where you are and where you might go. This one is different. The Thirteen-Step Navigation is a living operating system: a sequence of moves that, once completed, starts again at a higher elevation. Step 13 does not end the journey. It hands you back to Step 2, with new ground under your feet. 大多数地图是静止的——它们展示你在哪里、可能去往哪里。这张不同。「十三步导航」是一个活的操作系统：一套一旦走完便在更高处重新启动的行动序列。第十三步并非旅程的终点，它把你交还给第二步，而你的脚下已换了新的土地。
@@ -1742,6 +1768,8 @@ THE COSMIC EPIC 宇宙史诗
 
 ## 14 Fourteen Cultural Concepts · 十四文化观
 https://psyverse.fun/cultures
+
+> 导读 / Overview — 从 Hygge、Ubuntu 到 Sisu，探索十四个难以直译的文化观念。Fourteen cultural concepts and the ways of life they express.
 
 § 14.1 · The Untranslatables
 A language does not merely name the world — it carves it at hidden joints. Some words resist translation not because the translator is unskilled, but because the concept itself grew from soil that does not exist elsewhere. These fourteen are such words. 语言不仅是为世界命名——它在隐秘的关节处切割世界。某些词之所以抗拒翻译，并非译者技艺不足，而是这个概念本身生长于别处不存在的土壤。这十四个词，便是如此。
@@ -1906,6 +1934,8 @@ No concepts match — try a different word or region 没有匹配的概念——
 
 ## 15 Fifteen Belief Aggregations · 十五信仰集合
 https://psyverse.fun/beliefs
+
+> 导读 / Overview — 比较十五种传统中的至高神明和终极原则。A comparative guide to deities and ultimate principles across fifteen belief traditions.
 
 § 15.1 · The Question at the Apex
 Every belief system that has outlasted its founders has answered one question, implicitly or aloud: what sits at the top? What is the source, the ground, the highest authority, the force that explains everything else? The answers differ enormously in form. In function they are strikingly parallel. 每一个比创立者活得更久的信仰体系，都曾回答过同一个问题——无论明言还是默许：「顶端是什么？」什么是源头、基础、最高权威、解释一切其余之物的力量？答案在形式上差异巨大，在功能上却惊人地相似。
@@ -2074,6 +2104,8 @@ Tradition B 传统乙
 
 ## 16 Sixteen Visions · 十六愿景
 https://psyverse.fun/visions
+
+> 导读 / Overview — 从量子到宇宙，以求真、行善、造美、致用串联十六愿景。Sixteen visions from the quantum scale to the cosmos.
 
 § 16.0 · The Shape of the Culmination
 Every mission resolves, in the end, into visions — concrete images of what the world could become if the work is actually done. World 16 holds two complementary maps: a Ladder that orders the technologies by their depth in nature, and four Axes that order the purposes by their scope in human life. 每一条使命，最终都落定为愿景——如果工作真正完成，世界将成为何种模样的具体图景。第十六重世界持有两张互补的地图：天梯，按照技术在自然中的深度排列次序；四轴，按照目的在人类生命中的广度排列次序。

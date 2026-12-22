@@ -16,18 +16,107 @@
 <meta property="og:image" content="https://psyverse.fun/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://psyverse.fun/og.png">
+<meta name="twitter:title" content="Psyverse Studio · 跨平台作品目录 | Work Directory">
+<meta name="twitter:description" content="按类别和平台浏览公开作品与频道，直接访问原站。Browse Psyverse works and channels on their original platforms.">
+<!-- collection -->
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"CollectionPage",
-  "name":"Psyverse Studio · 跨平台作品目录",
-  "url":"https://psyverse.fun/studio",
-  "inLanguage":["zh-CN","en"],
-  "image":"https://psyverse.fun/og.png",
-  "description":"按类别和平台查找 Psyverse 的作品、项目和频道，链接直达原站。Browse works and creator profiles by category and platform.",
-  "isPartOf":{"@id":"https://psyverse.fun/#website"}
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://psyverse.fun/studio#page",
+  "name": "Psyverse Studio · 跨平台作品目录",
+  "alternateName": "Psyverse Studio · Work Directory",
+  "url": "https://psyverse.fun/studio",
+  "inLanguage": [
+    "zh-CN",
+    "en"
+  ],
+  "image": "https://psyverse.fun/og.png",
+  "description": "按类别和平台浏览 Psyverse 的短剧、播客、游戏、文章、工具和创作者主页。点击条目前往原站。Explore Psyverse works and channels on their original platforms.",
+  "isPartOf": {
+    "@id": "https://psyverse.fun/#website"
+  },
+  "publisher": {
+    "@id": "https://psyverse.fun/#organization"
+  },
+  "relatedLink": "https://psyverse.fun/shot-checker",
+  "mainEntity": {
+    "@type": "ItemList",
+    "name": "作品类别 · Categories",
+    "numberOfItems": 9,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "短剧与分镜",
+        "alternateName": "Drama & storyboards",
+        "url": "https://psyverse.fun/studio#screen"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "有声与播客",
+        "alternateName": "Audio & podcasts",
+        "url": "https://psyverse.fun/studio#audio"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "游戏",
+        "alternateName": "Games",
+        "url": "https://psyverse.fun/studio#games"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "文章与书籍",
+        "alternateName": "Essays & books",
+        "url": "https://psyverse.fun/studio#writing"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "AI 商业实践",
+        "alternateName": "AI for business",
+        "url": "https://psyverse.fun/studio#ai"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "工具与开源",
+        "alternateName": "Tools & open source",
+        "url": "https://psyverse.fun/studio#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "知识与研究",
+        "alternateName": "Learning & research",
+        "url": "https://psyverse.fun/studio#learning"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "出版笔记",
+        "alternateName": "Publishing notes",
+        "url": "https://psyverse.fun/studio#notes"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "频道与主页",
+        "alternateName": "Channels & profiles",
+        "url": "https://psyverse.fun/studio#channels"
+      }
+    ]
+  }
 }
 </script>
+<!-- /collection -->
+<noscript><style>
+/* Without the language switch, keep both editions within the same entry. */
+html[lang=zh-CN] body section li > a[lang=en]{display:flex!important;border-top:1px dotted var(--line)}
+</style></noscript>
 <style>
 :root{--ink:#183a30;--green:#2f6653;--sub:#516b60;--line:#c9d5cd;--paper:#f6f7f2;--tint:#e5eee6;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","STSong",serif;--mono:ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
@@ -48,6 +137,7 @@ p,h1,h2,ul{margin:0;padding:0}
 #lang{border:1px solid #a7baad;padding:5px 13px;border-radius:50px;min-width:54px;font:14px/1.5 var(--mono)}
 #lang:hover,.reset:hover{background:var(--tint)}
 .hero{position:relative;isolation:isolate;padding:36px 0 35px}
+@media(min-width:731px){.hero>div{max-width:65%}}
 .eyebrow,h2 em,b,.categories small,.count{font:12px/1.5 var(--mono);color:var(--green)}
 .eyebrow{display:flex;align-items:center;gap:12px;letter-spacing:.09em}
 .eyebrow::before{content:"";width:24px;height:1px;background:#a67d38}
@@ -175,7 +265,7 @@ if ('serviceWorker' in navigator && ['psyverse.fun','localhost','127.0.0.1'].inc
 <span lang="zh-CN">138 个条目，来自 27 个来源</span><span lang="en">138 entries from 27 sources</span>
 <!-- /stats --></div>
     <h1>Psyverse <em>Studio</em></h1>
-    <p><span lang="zh-CN">按类别浏览作品，点击标题前往原平台。</span><span lang="en">Browse by category. Open a title to visit its original platform.</span></p>
+    <p><span lang="zh-CN">按类别和平台查找作品与频道。点击标题，直接前往原站。</span><span lang="en">Find works and channels by category or platform. Open a title to visit the original source.</span></p>
     <details class="workflow">
       <summary><span lang="zh-CN">品牌短片，从样片到交付</span><span lang="en">Brand video, from storyboard to delivery</span></summary>
       <ol>
@@ -261,10 +351,10 @@ if ('serviceWorker' in navigator && ['psyverse.fun','localhost','127.0.0.1'].inc
 <section id="screen" aria-labelledby="name-screen">
 <span class="legacy" id="conversion-rate"></span><span class="legacy" id="a-light-please"></span><header><h2 id="name-screen"><em>01</em><span lang="zh-CN">短剧与分镜</span><span lang="en">Drama &amp; storyboards</span></h2><a class="more" href="#screen" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
 <ul>
-<li id="bluefruit-series-undying-path"><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/" data-en="https://bluefruit.psyverse.fun/en.html" target="_blank" rel="noopener noreferrer"><b><span lang="zh-CN">蓝果短剧</span><span lang="en">BlueFruit</span></b><strong><span lang="zh-CN">万劫不灭道</span><span lang="en">The Undying Path</span></strong><small><span lang="zh-CN">第一季 · 六集分镜样片，配中文旁白。</span><span lang="en">Season 1 · Six storyboards with Chinese narration.</span></small><i aria-hidden="true">↗</i></a></li>
-<li id="bluefruit-story-1"><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/stories/story-1.html" data-en="https://bluefruit.psyverse.fun/en/stories/story-1.html" target="_blank" rel="noopener noreferrer"><b><span lang="zh-CN">蓝果短剧</span><span lang="en">BlueFruit</span></b><strong><span lang="zh-CN">镇魂碑</span><span lang="en">Soul-Sealing Steles</span></strong><small><span lang="zh-CN">每座碑封印一尊古神。第九座，裂了。</span><span lang="en">Each stele seals an ancient god. The ninth has cracked.</span></small><i aria-hidden="true">↗</i></a></li>
-<li id="bluefruit-story-5"><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/stories/story-5.html" data-en="https://bluefruit.psyverse.fun/en/stories/story-5.html" target="_blank" rel="noopener noreferrer"><b><span lang="zh-CN">蓝果短剧</span><span lang="en">BlueFruit</span></b><strong><span lang="zh-CN">记忆出租屋</span><span lang="en">Memories for Rent</span></strong><small><span lang="zh-CN">记忆按小时出租。有人租走了她的初恋。</span><span lang="en">Memories rent by the hour. Someone has borrowed her first love.</span></small><i aria-hidden="true">↗</i></a></li>
-<li id="bluefruit-story-8"><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/stories/story-8.html" data-en="https://bluefruit.psyverse.fun/en/stories/story-8.html" target="_blank" rel="noopener noreferrer"><b><span lang="zh-CN">蓝果短剧</span><span lang="en">BlueFruit</span></b><strong><span lang="zh-CN">晚自习十条</span><span lang="en">Ten Rules for Night Study</span></strong><small><span lang="zh-CN">第五条要求你违反第七条。</span><span lang="en">Rule five requires you to break rule seven.</span></small><i aria-hidden="true">↗</i></a></li>
+<li id="bluefruit-series-undying-path"><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>蓝果短剧</b><strong>万劫不灭道</strong><small>第一季 · 六集分镜样片，配中文旁白。</small><i aria-hidden="true">↗</i></a><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/en.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>BlueFruit</b><strong>The Undying Path</strong><small>Season 1 · Six storyboards with Chinese narration.</small><i aria-hidden="true">↗</i></a></li>
+<li id="bluefruit-story-1"><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/stories/story-1.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>蓝果短剧</b><strong>镇魂碑</strong><small>每座碑封印一尊古神。第九座，裂了。</small><i aria-hidden="true">↗</i></a><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/en/stories/story-1.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>BlueFruit</b><strong>Soul-Sealing Steles</strong><small>Each stele seals an ancient god. The ninth has cracked.</small><i aria-hidden="true">↗</i></a></li>
+<li id="bluefruit-story-5"><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/stories/story-5.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>蓝果短剧</b><strong>记忆出租屋</strong><small>记忆按小时出租。有人租走了她的初恋。</small><i aria-hidden="true">↗</i></a><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/en/stories/story-5.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>BlueFruit</b><strong>Memories for Rent</strong><small>Memories rent by the hour. Someone has borrowed her first love.</small><i aria-hidden="true">↗</i></a></li>
+<li id="bluefruit-story-8"><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/stories/story-8.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>蓝果短剧</b><strong>晚自习十条</strong><small>第五条要求你违反第七条。</small><i aria-hidden="true">↗</i></a><a data-source="BlueFruit" href="https://bluefruit.psyverse.fun/en/stories/story-8.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>BlueFruit</b><strong>Ten Rules for Night Study</strong><small>Rule five requires you to break rule seven.</small><i aria-hidden="true">↗</i></a></li>
 </ul>
 </section>
 <section id="audio" aria-labelledby="name-audio">
@@ -308,41 +398,41 @@ if ('serviceWorker' in navigator && ['psyverse.fun','localhost','127.0.0.1'].inc
 <section id="ai" aria-labelledby="name-ai">
 <span class="legacy" id="ticket-routing"></span><span class="legacy" id="bundle-check"></span><span class="legacy" id="seven-days"></span><header><h2 id="name-ai"><em>05</em><span lang="zh-CN">AI 商业实践</span><span lang="en">AI for business</span></h2><a class="more" href="#ai" hidden><span lang="zh-CN">查看全部</span><span lang="en">See all</span> <span aria-hidden="true">→</span></a></header>
 <ul>
-<li id="afm-guide-research-brief"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/research-brief.html" data-en="https://ai-for-money.psyverse.fun/en/research-brief.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">如何用 AI 整理一份可核查的研究简报</span><span lang="en">How to write a research brief with verifiable sources</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-guide-offline-tool"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/offline-tool.html" data-en="https://ai-for-money.psyverse.fun/en/offline-tool.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">如何制作并验收一个离线 HTML 小工具</span><span lang="en">How to build and test an offline HTML tool</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-guide-brand-video"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/brand-video.html" data-en="https://ai-for-money.psyverse.fun/en/brand-video.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">如何用蓝果制作品牌短片并交付 SRT 字幕</span><span lang="en">How to make a brand video in BlueFruit and deliver SRT captions</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-issue-fix"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/issue-fix.html" data-en="https://ai-for-money.psyverse.fun/en/projects/issue-fix.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">开源问题修复</span><span lang="en">Open-source issue fixes</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-readonly-market-api"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/readonly-market-api.html" data-en="https://ai-for-money.psyverse.fun/en/projects/readonly-market-api.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">交易工具接口研究</span><span lang="en">Trading API research</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-bluefruit-story"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/bluefruit-story.html" data-en="https://ai-for-money.psyverse.fun/en/projects/bluefruit-story.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">蓝果短剧制作</span><span lang="en">BlueFruit short-film production</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-content-workflow"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/content-workflow.html" data-en="https://ai-for-money.psyverse.fun/en/projects/content-workflow.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">内容工作流与工具替代</span><span lang="en">Content workflows and tool alternatives</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-video-notes"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/video-notes.html" data-en="https://ai-for-money.psyverse.fun/en/projects/video-notes.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">长视频研究与摘要</span><span lang="en">Long-form video research</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-digital-tool-kit"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/digital-tool-kit.html" data-en="https://ai-for-money.psyverse.fun/en/projects/digital-tool-kit.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">数字工具产品分发</span><span lang="en">Digital product distribution</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-order-delivery"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/order-delivery.html" data-en="https://ai-for-money.psyverse.fun/en/projects/order-delivery.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">数字产品交付流程</span><span lang="en">Digital product delivery</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-science-short"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/science-short.html" data-en="https://ai-for-money.psyverse.fun/en/projects/science-short.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">原创科普视频制作</span><span lang="en">Original science videos</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-article-distribution"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/article-distribution.html" data-en="https://ai-for-money.psyverse.fun/en/projects/article-distribution.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">长文编辑与分发</span><span lang="en">Long-form writing and publishing</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-client-brief"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/client-brief.html" data-en="https://ai-for-money.psyverse.fun/en/projects/client-brief.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">客户需求整理</span><span lang="en">Customer requirements research</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-saas-prototype"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/saas-prototype.html" data-en="https://ai-for-money.psyverse.fun/en/projects/saas-prototype.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">小型 SaaS 需求验证</span><span lang="en">Micro-SaaS validation</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-topic-newsletter"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/topic-newsletter.html" data-en="https://ai-for-money.psyverse.fun/en/projects/topic-newsletter.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">专题研究简报</span><span lang="en">Research newsletters</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-review-analysis"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/review-analysis.html" data-en="https://ai-for-money.psyverse.fun/en/projects/review-analysis.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">电商评价研究</span><span lang="en">E-commerce review research</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-network-fees"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/network-fees.html" data-en="https://ai-for-money.psyverse.fun/en/projects/network-fees.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">链上数据与费用研究</span><span lang="en">On-chain data and fee research</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-ebook-production"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/ebook-production.html" data-en="https://ai-for-money.psyverse.fun/en/projects/ebook-production.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">原创电子书制作</span><span lang="en">Original e-book production</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-science-graphic"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/science-graphic.html" data-en="https://ai-for-money.psyverse.fun/en/projects/science-graphic.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">科普信息图制作</span><span lang="en">Science infographics</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-issue-triage"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/issue-triage.html" data-en="https://ai-for-money.psyverse.fun/en/projects/issue-triage.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">开源悬赏需求筛选</span><span lang="en">Open-source bounty screening</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-launch-kit"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/launch-kit.html" data-en="https://ai-for-money.psyverse.fun/en/projects/launch-kit.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">产品发布准备</span><span lang="en">Product launch preparation</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-podcast-captions"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/podcast-captions.html" data-en="https://ai-for-money.psyverse.fun/en/projects/podcast-captions.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">播客摘要与字幕</span><span lang="en">Podcast summaries and captions</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-b2b-research"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/b2b-research.html" data-en="https://ai-for-money.psyverse.fun/en/projects/b2b-research.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">B2B 行业研究</span><span lang="en">B2B industry research</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-localization"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/localization.html" data-en="https://ai-for-money.psyverse.fun/en/projects/localization.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">多语言网站本地化</span><span lang="en">Multilingual website localization</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-game-assets"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/game-assets.html" data-en="https://ai-for-money.psyverse.fun/en/projects/game-assets.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">游戏素材制作</span><span lang="en">Game asset production</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-knowledge-base"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/knowledge-base.html" data-en="https://ai-for-money.psyverse.fun/en/projects/knowledge-base.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">社群知识库与问答</span><span lang="en">Community knowledge bases</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-print-sample"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/print-sample.html" data-en="https://ai-for-money.psyverse.fun/en/projects/print-sample.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">按需印刷项目验证</span><span lang="en">Print-on-demand validation</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-local-voice"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/local-voice.html" data-en="https://ai-for-money.psyverse.fun/en/projects/local-voice.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">开源商用配音替代方案</span><span lang="en">Open-source commercial voiceover</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-mcp-tool"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/mcp-tool.html" data-en="https://ai-for-money.psyverse.fun/en/projects/mcp-tool.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">制作并测试 x402/MCP 微工具</span><span lang="en">Build and test an x402/MCP tool</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-document-parsing"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/document-parsing.html" data-en="https://ai-for-money.psyverse.fun/en/projects/document-parsing.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">开源企业文档解析 MCP 接单方案</span><span lang="en">Open-source Docling MCP document pipeline</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-web-data-api"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/web-data-api.html" data-en="https://ai-for-money.psyverse.fun/en/projects/web-data-api.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">开源网页抓取与 x402 按次收费 API 方案</span><span lang="en">Self-hosted Crawl4AI &amp; x402 pay-per-call API</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-browser-automation"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/browser-automation.html" data-en="https://ai-for-money.psyverse.fun/en/projects/browser-automation.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">开源 AI 浏览器自动化与 RPA 替代方案</span><span lang="en">Open-source Browser Use RPA &amp; B2B automation</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-catalog-audit"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/catalog-audit.html" data-en="https://ai-for-money.psyverse.fun/en/projects/catalog-audit.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">电商商品助手</span><span lang="en">Ecommerce catalog assistant</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-lead-follow-up"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/lead-follow-up.html" data-en="https://ai-for-money.psyverse.fun/en/projects/lead-follow-up.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">企业客户跟进自动化</span><span lang="en">Business lead follow-up automation</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="afm-project-ai-app-qa"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/ai-app-qa.html" data-en="https://ai-for-money.psyverse.fun/en/projects/ai-app-qa.html" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong><span lang="zh-CN">AI 应用测试</span><span lang="en">AI application testing</span></strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-guide-research-brief"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/research-brief.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>如何用 AI 整理一份可核查的研究简报</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/research-brief.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>How to write a research brief with verifiable sources</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-guide-offline-tool"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/offline-tool.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>如何制作并验收一个离线 HTML 小工具</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/offline-tool.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>How to build and test an offline HTML tool</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-guide-brand-video"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/brand-video.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>如何用蓝果制作品牌短片并交付 SRT 字幕</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/brand-video.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>How to make a brand video in BlueFruit and deliver SRT captions</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-issue-fix"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/issue-fix.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>开源问题修复</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/issue-fix.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Open-source issue fixes</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-readonly-market-api"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/readonly-market-api.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>交易工具接口研究</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/readonly-market-api.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Trading API research</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-bluefruit-story"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/bluefruit-story.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>蓝果短剧制作</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/bluefruit-story.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>BlueFruit short-film production</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-content-workflow"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/content-workflow.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>内容工作流与工具替代</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/content-workflow.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Content workflows and tool alternatives</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-video-notes"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/video-notes.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>长视频研究与摘要</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/video-notes.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Long-form video research</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-digital-tool-kit"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/digital-tool-kit.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>数字工具产品分发</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/digital-tool-kit.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Digital product distribution</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-order-delivery"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/order-delivery.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>数字产品交付流程</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/order-delivery.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Digital product delivery</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-science-short"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/science-short.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>原创科普视频制作</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/science-short.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Original science videos</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-article-distribution"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/article-distribution.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>长文编辑与分发</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/article-distribution.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Long-form writing and publishing</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-client-brief"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/client-brief.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>客户需求整理</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/client-brief.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Customer requirements research</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-saas-prototype"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/saas-prototype.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>小型 SaaS 需求验证</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/saas-prototype.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Micro-SaaS validation</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-topic-newsletter"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/topic-newsletter.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>专题研究简报</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/topic-newsletter.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Research newsletters</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-review-analysis"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/review-analysis.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>电商评价研究</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/review-analysis.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>E-commerce review research</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-network-fees"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/network-fees.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>链上数据与费用研究</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/network-fees.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>On-chain data and fee research</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-ebook-production"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/ebook-production.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>原创电子书制作</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/ebook-production.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Original e-book production</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-science-graphic"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/science-graphic.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>科普信息图制作</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/science-graphic.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Science infographics</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-issue-triage"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/issue-triage.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>开源悬赏需求筛选</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/issue-triage.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Open-source bounty screening</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-launch-kit"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/launch-kit.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>产品发布准备</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/launch-kit.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Product launch preparation</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-podcast-captions"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/podcast-captions.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>播客摘要与字幕</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/podcast-captions.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Podcast summaries and captions</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-b2b-research"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/b2b-research.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>B2B 行业研究</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/b2b-research.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>B2B industry research</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-localization"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/localization.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>多语言网站本地化</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/localization.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Multilingual website localization</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-game-assets"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/game-assets.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>游戏素材制作</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/game-assets.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Game asset production</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-knowledge-base"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/knowledge-base.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>社群知识库与问答</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/knowledge-base.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Community knowledge bases</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-print-sample"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/print-sample.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>按需印刷项目验证</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/print-sample.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Print-on-demand validation</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-local-voice"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/local-voice.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>开源商用配音替代方案</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/local-voice.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Open-source commercial voiceover</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-mcp-tool"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/mcp-tool.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>制作并测试 x402/MCP 微工具</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/mcp-tool.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Build and test an x402/MCP tool</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-document-parsing"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/document-parsing.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>开源企业文档解析 MCP 接单方案</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/document-parsing.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Open-source Docling MCP document pipeline</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-web-data-api"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/web-data-api.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>开源网页抓取与 x402 按次收费 API 方案</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/web-data-api.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Self-hosted Crawl4AI &amp; x402 pay-per-call API</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-browser-automation"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/browser-automation.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>开源 AI 浏览器自动化与 RPA 替代方案</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/browser-automation.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Open-source Browser Use RPA &amp; B2B automation</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-catalog-audit"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/catalog-audit.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>电商商品助手</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/catalog-audit.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Ecommerce catalog assistant</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-lead-follow-up"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/lead-follow-up.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>企业客户跟进自动化</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/lead-follow-up.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>Business lead follow-up automation</strong><i aria-hidden="true">↗</i></a></li>
+<li id="afm-project-ai-app-qa"><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/projects/ai-app-qa.html" lang="zh-CN" hreflang="zh-CN" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>AI 应用测试</strong><i aria-hidden="true">↗</i></a><a data-source="AI for Money" href="https://ai-for-money.psyverse.fun/en/projects/ai-app-qa.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer"><b>AI for Money</b><strong>AI application testing</strong><i aria-hidden="true">↗</i></a></li>
 </ul>
 </section>
 <section id="tools" aria-labelledby="name-tools">
@@ -413,12 +503,12 @@ if ('serviceWorker' in navigator && ['psyverse.fun','localhost','127.0.0.1'].inc
 <li id="article-wordpress-com"><a data-source="WordPress.com" href="https://psyverse888.wordpress.com/2026/12/19/%e4%bf%9d%e5%ad%98%e5%90%8e%ef%bc%8c%e8%af%bb%e8%80%85%e8%83%bd%e7%9c%8b%e5%88%b0%e5%93%aa%e4%b8%80%e7%89%88%ef%bc%9f/" target="_blank" rel="noopener noreferrer"><b>WordPress.com</b><strong><span lang="zh-CN">保存后，读者能看到哪一版？</span><span lang="en">Which version can readers see after saving?</span></strong><i aria-hidden="true">↗</i></a></li>
 <li id="article-bluesky"><a data-source="Bluesky" href="https://bsky.app/profile/psyverse888.bsky.social/post/3n4ximliaas25" target="_blank" rel="noopener noreferrer"><b>Bluesky</b><strong><span lang="zh-CN">同一帖子有三个链接，怎么算？</span><span lang="en">Three links to one post still count as one publication</span></strong><i aria-hidden="true">↗</i></a></li>
 <li id="article-whitewind"><a data-source="WhiteWind" href="https://whtwnd.com/psyverse888.bsky.social/3n4ximmz7gq2p" target="_blank" rel="noopener noreferrer"><b>WhiteWind</b><strong><span lang="zh-CN">核对 AT Protocol 帖子的现场笔记</span><span lang="en">A short field note on checking AT Protocol posts</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="article-dochost" data-until="1798218960000"><a data-source="DocHost" href="https://dochost.co/d/oxk7g5kk" target="_blank" rel="noopener noreferrer"><b>DocHost</b><strong><span lang="zh-CN">发布与发现</span><span lang="en">Publication and discovery</span></strong><i aria-hidden="true">↗</i></a></li>
+<li id="article-dochost" data-until="1798218960000"><a data-source="DocHost" href="https://dochost.co/d/oxk7g5kk" target="_blank" rel="noopener noreferrer"><b>DocHost</b><strong><span lang="zh-CN">发布与发现</span><span lang="en">Publication and discovery</span></strong><small><span lang="zh-CN">有效期至</span><span lang="en">Expires</span> <time datetime="2026-12-26T01:16:00+08:00">2026-12-25 17:16 UTC</time></small><i aria-hidden="true">↗</i></a></li>
 <li id="article-txt-fyi"><a data-source="txt.fyi" href="https://txt.fyi/9e9db770251056aa77f93df1" target="_blank" rel="noopener noreferrer"><b>txt.fyi</b><strong><span lang="zh-CN">当笔记交到他人手中</span><span lang="en">When a note changes hands</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="article-markdown-bz" data-until="1806254160000"><a data-source="markdown.bz" href="https://markdown.bz/d/VAw-J78HhTzY2JIe" target="_blank" rel="noopener noreferrer"><b>markdown.bz</b><strong><span lang="zh-CN">如何检查有期限的文章</span><span lang="en">How to check an article with an expiration date</span></strong><i aria-hidden="true">↗</i></a></li>
+<li id="article-markdown-bz" data-until="1806254160000"><a data-source="markdown.bz" href="https://markdown.bz/d/VAw-J78HhTzY2JIe" target="_blank" rel="noopener noreferrer"><b>markdown.bz</b><strong><span lang="zh-CN">如何检查有期限的文章</span><span lang="en">How to check an article with an expiration date</span></strong><small><span lang="zh-CN">有效期至</span><span lang="en">Expires</span> <time datetime="2027-03-29T01:16:00+08:00">2027-03-28 17:16 UTC</time></small><i aria-hidden="true">↗</i></a></li>
 <li id="article-static-md"><a data-source="static.md" href="https://static.md/md/2jkPdz" target="_blank" rel="noopener noreferrer"><b>static.md</b><strong><span lang="zh-CN">快速检查 Markdown 导出结果</span><span lang="en">A quick Markdown export check</span></strong><i aria-hidden="true">↗</i></a></li>
 <li id="article-markdown-page"><a data-source="Markdown.page" href="https://markdown.page/IXAmvXlD" target="_blank" rel="noopener noreferrer"><b>Markdown.page</b><strong><span lang="zh-CN">跨语言版本的发文计数</span><span lang="en">Counting publications across languages</span></strong><i aria-hidden="true">↗</i></a></li>
-<li id="article-output-pub" data-until="1800206760000"><a data-source="Output.pub" href="https://output.pub/qwyjepp3" target="_blank" rel="noopener noreferrer"><b>Output.pub</b><strong><span lang="zh-CN">目录总数的小型审计</span><span lang="en">A small audit of catalog totals</span></strong><i aria-hidden="true">↗</i></a></li>
+<li id="article-output-pub" data-until="1800206760000"><a data-source="Output.pub" href="https://output.pub/qwyjepp3" target="_blank" rel="noopener noreferrer"><b>Output.pub</b><strong><span lang="zh-CN">目录总数的小型审计</span><span lang="en">A small audit of catalog totals</span></strong><small><span lang="zh-CN">有效期至</span><span lang="en">Expires</span> <time datetime="2027-01-18T01:26:00+08:00">2027-01-17 17:26 UTC</time></small><i aria-hidden="true">↗</i></a></li>
 <li id="article-markdrop"><a data-source="Markdrop" href="https://markdrop.in/BhfSLwy" target="_blank" rel="noopener noreferrer"><b>Markdrop</b><strong><span lang="zh-CN">记录发布结果，保护编辑密钥</span><span lang="en">Recording a publication without sharing its edit key</span></strong><i aria-hidden="true">↗</i></a></li>
 </ul>
 </section>
@@ -456,7 +546,7 @@ if ('serviceWorker' in navigator && ['psyverse.fun','localhost','127.0.0.1'].inc
     const category = [...section.querySelectorAll('h2 span')].map(el => el.textContent).join(' ');
     return {id,section,nav:nav.querySelector('[href="#' + id + '"]'), rows:[...section.querySelectorAll('li')].map(li => ({
       li, text:[category,li.textContent, ...[...li.querySelectorAll('a')].map(a => a.dataset.source)].join(' ').normalize('NFKC').toLowerCase(),
-      links:[...li.querySelectorAll('a')].map(a => ({a,site:a.dataset.source,original:a.href,english:a.dataset.en})),
+      links:[...li.querySelectorAll('a')].map(a => ({a,site:a.dataset.source,original:a.href,lang:a.lang})),
       until:Number(li.dataset.until || Infinity)
     }))};
   });
@@ -464,17 +554,19 @@ if ('serviceWorker' in navigator && ['psyverse.fun','localhost','127.0.0.1'].inc
   let active = '', en = false;
   const text = (zh,english) => en ? english : zh;
   // A platform filter should open that platform from the title, even for a mirror.
-  function showSource(links) {
+  function showSource(editions) {
+    // Only swap the visible title with an alternate platform. Keep translations separate.
+    const links = editions.filter(l => !l.lang || l.lang === page.lang);
+    if (links.length === 1) return;
     const selected = links.find(l => l.site === source.value) || links[0];
     const order = selected === links[0] ? links : [selected,...links.filter(l => l !== selected)];
     links.forEach(({a},i) => {
-      const {site,original,english} = order[i];
-      const target = en && english ? english : original;
-      if (a.href !== target) a.href = target;
+      const {site,original,lang} = order[i];
+      if (a.href !== original) a.href = original;
+      if (lang) a.hreflang = lang;
+      else a.removeAttribute('hreflang');
       if (a.dataset.source === site) return;
       a.dataset.source = site;
-      if (english) a.dataset.en = english;
-      else delete a.dataset.en;
       const label = site === 'BlueFruit' ? text('蓝果短剧',site) : site;
       if (i === 0) a.querySelector('b').textContent = label;
       else a.replaceChildren(label,a.querySelector('i'));
@@ -610,7 +702,7 @@ if ('serviceWorker' in navigator && ['psyverse.fun','localhost','127.0.0.1'].inc
     apply();
     $('browse').scrollIntoView();
     if (link.classList.contains('more')) {
-      const first = document.querySelector('section:not([hidden]) li:not([hidden]) a');
+      const first = document.querySelector('section:not([hidden]) li:not([hidden]) > a:is(:not([lang]),[lang="'+page.lang+'"])');
       first?.focus({preventScroll:true});
     }
   }

@@ -4,29 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Psyverse Studio · 分镜时间码校对 | Shot Timing Checker</title>
-<meta name="description" content="在浏览器中逐镜对照两份分镜表，找出时长偏差、漏镜与重叠，导出修改清单。Compare two shot lists locally and export timing differences.">
+<title>分镜时间码校对 · Shot Timing Checker | Psyverse Studio</title>
+<meta name="description" content="按镜号对照两份 CSV 分镜表，查找时长偏差、漏镜、空档和重叠，导出 TXT 修改清单。Compare two CSV shot lists in your browser and export a timing report.">
 <link rel="canonical" href="https://psyverse.fun/shot-checker">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Psyverse Studio · 分镜时间码校对 | Shot Timing Checker">
-<meta property="og:description" content="比较两份分镜表，找出时间码差异。Compare shot timings in your browser.">
+<meta property="og:title" content="分镜时间码校对 · Shot Timing Checker | Psyverse Studio">
+<meta property="og:description" content="按镜号对照两份 CSV 分镜表，查找时长偏差、漏镜、空档和重叠，导出 TXT 修改清单。Compare two CSV shot lists in your browser and export a timing report.">
 <meta property="og:url" content="https://psyverse.fun/shot-checker">
 <meta property="og:image" content="https://psyverse.fun/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="分镜时间码校对 · Shot Timing Checker | Psyverse Studio">
+<meta name="twitter:description" content="按镜号对照两份 CSV 分镜表，查找时长偏差、漏镜、空档和重叠，导出 TXT 修改清单。Compare two CSV shot lists in your browser and export a timing report.">
 <meta name="twitter:image" content="https://psyverse.fun/og.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Psyverse Studio · Shot Timing Checker",
+  "@id": "https://psyverse.fun/shot-checker#app",
+  "name": "分镜时间码校对",
+  "alternateName": "Shot Timing Checker",
   "url": "https://psyverse.fun/shot-checker",
   "image": "https://psyverse.fun/og.png",
-  "description": "在浏览器中逐镜对照两份分镜表，找出时长偏差、漏镜与重叠，导出修改清单。Compare two shot lists locally and export timing differences.",
+  "description": "按镜号对照两份 CSV 分镜表，查找时长偏差、漏镜、空档和重叠，导出 TXT 修改清单。Compare two CSV shot lists in your browser and export a timing report.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Any",
+  "browserRequirements": "JavaScript",
+  "isAccessibleForFree": true,
+  "featureList": [
+    "在浏览器内按镜号匹配两份 CSV 分镜表，每份最多 1,000 镜",
+    "比较起止时间与时长，标记漏镜、新增镜头、空档和重叠",
+    "导出含镜号和毫秒偏差的 TXT 修改清单"
+  ],
   "inLanguage": ["zh-CN", "en"],
-  "isPartOf": {"@id": "https://psyverse.fun/#website"}
+  "publisher": {"@id": "https://psyverse.fun/#organization"},
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://psyverse.fun/studio#page",
+    "name": "Psyverse Studio",
+    "url": "https://psyverse.fun/studio",
+    "isPartOf": {"@id": "https://psyverse.fun/#website"}
+  }
 }
 </script>
 <style>
@@ -52,6 +70,7 @@ h2 { font:500 26px/1.3 Georgia,"Songti SC",serif; }
 p,.muted { color:var(--dim); }
 p span { display:block; }
 html[data-lang="en"] .cn,html[data-lang="zh"] .en { display:none; }
+html:not([data-lang]) h1 .en { display:block; font-size:.7em; color:var(--dim); }
 html:not([data-lang]) h2 .en { font-size:.8em; color:var(--dim); }
 html:not([data-lang]) p .en { font-size:15px; }
 details { font-size:15px; margin:12px 0; }
@@ -91,6 +110,7 @@ footer { margin:26px 0; padding:22px 0; font-size:14px; border-top:1px solid var
   html:not([data-lang]) h2 .en { display:block; }
 }
 </style>
+<noscript><style>header nav,.cols,.actions,#result { display:none; }</style></noscript>
 </head>
 <body>
 <header>
@@ -102,9 +122,8 @@ footer { margin:26px 0; padding:22px 0; font-size:14px; border-top:1px solid var
   </nav>
 </header>
 <main>
-  <h1>Psyverse Studio</h1>
-  <h2><span class="cn">分镜时间码校对</span> <span class="en" lang="en">Shot timing checker</span></h2>
-  <p style="margin-top:12px"><span class="cn">同样是 45 秒，哪些镜头变了？对照两张分镜表，导出逐镜修改清单。</span><span class="en" lang="en">Both cuts run 45 seconds. Which shots changed? Compare the lists and export a report.</span></p>
+  <h1><span class="cn">分镜时间码校对</span> <span class="en" lang="en">Shot Timing Checker</span></h1>
+  <p><span class="cn">按镜号对照两份 CSV 分镜表，检查起止时间、时长、漏镜、新增镜头、空档和重叠，导出 TXT 修改清单。</span><span class="en" lang="en">Match shots by ID across two CSV lists. Check timing and duration changes, missing or new shots, gaps and overlaps. Export a plain text report.</span></p>
   <p><span class="cn">只在此浏览器内计算，不上传或自动保存表格。</span><span class="en" lang="en">Your lists stay in this tab. They are never uploaded or auto-saved.</span></p>
   <details>
     <summary><span class="cn">如何准备两份 CSV？</span> <span class="en" lang="en">CSV format</span></summary>
@@ -113,7 +132,12 @@ footer { margin:26px 0; padding:22px 0; font-size:14px; border-top:1px solid var
     <p class="cn">镜号由 1–48 个汉字、英文字母、数字、下划线或短横线组成，区分大小写和前导零。时间为从 0 开始的整数毫秒，结束须晚于开始。每表最多 24 小时、1,000 镜、10 万字符。不支持带引号或额外列的 CSV。</p>
     <p class="en" lang="en">IDs are case-sensitive, including leading zeros. Use 1–48 Chinese characters, ASCII letters, digits, underscores or hyphens. Enter nonnegative whole milliseconds with end after start. Limit each list to 24 hours, 1,000 shots and 100,000 characters. No quoted fields or extra columns.</p>
   </details>
-  <noscript>请启用 JavaScript 后在本机校对。Enable JavaScript to compare lists locally.</noscript>
+  <details id="example">
+    <summary><span class="cn">同样是 45 秒，哪些镜头变了？</span> <span class="en" lang="en">Both cuts run 45 seconds. What changed?</span></summary>
+    <p class="cn">在九镜示例中，8 镜的起点或终点变了，其中 5 镜的时长也变了。第 1 镜从 3 秒变为 5 秒，清单会标记「时长偏差 +2000 ms」。第 2 镜从第 3 秒移到第 5 秒开始，仍然持续 5 秒，只计入起止差异。</p>
+    <p class="en" lang="en">In the nine-shot example, eight shots start or end at a different time. Five of those also change duration. Shot 1 grows from 3 to 5 seconds (+2000 ms). Shot 2 starts at 5 seconds instead of 3 and still lasts 5 seconds, so it counts only as a timing change.</p>
+  </details>
+  <noscript><p>请启用 JavaScript 后在本机校对。<span lang="en">Enable JavaScript to compare lists locally.</span></p></noscript>
   <div class="cols">
     <div><label for="base"><b>01</b><span class="cn">基准分镜</span> <span class="en" lang="en">Reference</span></label>
       <textarea id="base" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea></div>

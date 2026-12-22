@@ -1,25 +1,30 @@
 # Psyverse · 繁星永恒会（繁星会）
 
-> 繁星永恒会（繁星会，Psyverse）的创始纲领《源代码》共十六章，从一使命、三大原则到六大领域与十六愿景。阅读中英文全文，探索 AI for Money、蓝果短剧、AI for Sovereignty、Platforms、Psyverse Studio 和 Psyverse Continuity。
+> 繁星永恒会（繁星会，Psyverse）的创始纲领《源代码》以十六章讨论科学、技术与工程如何回应真实需求。网站收录中英原文、图解和项目入口。
+> Source Code is the bilingual founding manifesto of Psyverse. Its sixteen chapters explore how science, technology and engineering can address human needs.
 
-The Psyverse founding manifesto, Source Code, has sixteen chapters in Chinese and English. Each chapter has a permanent URL.
+## 阅读与引用 / Reading and citation
 
-## 阅读入口 / Start here
+- [《源代码》全文 / Source Code](https://psyverse.fun/)
+- [十六章目录 / Chapter index](https://psyverse.fun/worlds): 引用具体论述时可链接下方的单章原文。Use a chapter’s permanent URL to cite its text.
+- [双语正文摘录 / Bilingual reading copy](https://psyverse.fun/llms-full.txt)
+- [项目全图 / Project atlas](https://psyverse.fun/atlas#guide): 优先使用各个项目的原始页面核对功能、版本与发布状态。Consult each project’s own pages for features, releases and status.
 
-- [源代码全文 / Source Code](https://psyverse.fun/)
-- [十六章双语阅读版 / Bilingual chapter text](https://psyverse.fun/llms-full.txt)
-- [十六世界 / Chapter explorer](https://psyverse.fun/worlds)
-- [项目全图 / Project atlas](https://psyverse.fun/atlas)
+## 项目与工具 / Projects and tools
 
-## 重点项目 / Featured projects
+- [AI for Money](https://ai-for-money.psyverse.fun/): 选择一个 AI 项目，按交付物和验收条件记录成本与实际收支。 Choose an AI project, define what to deliver and record actual costs and income.
+- [蓝果短剧 · BlueFruit AI Drama](https://bluefruit.psyverse.fun/): 观看《万劫不灭道》分镜样片，读剧集文稿，试用竖屏分镜模板。 Watch the storyboard episodes, read the scripts and try vertical video templates.
+- [AI for Sovereignty · 个人主权](https://sovereignty.psyverse.fun/): 从《晚饭以后》想一想，一件事值不值得继续，谁来决定？ Read After Dinner and consider who decides whether something is worth pursuing.
+- [Meaning Engine · 意义引擎](https://meaning.psyverse.fun/): 换三个视角重读同一个故事，或用自己的经历探索叙事与价值。 Explore the same story through three lenses or map a moment from your own life.
+- [Psyverse Platforms](https://platforms.psyverse.fun/): 按类别查找发布渠道，查看核验状态和对应的公开页面。 Find publishing channels by category and check what evidence supports each listing.
+- [Psyverse Studio](https://psyverse.fun/studio): 按类别浏览作品和创作者主页，回到原平台观看、收听或阅读。 Find works and creator channels by category, with direct links to their original platforms.
+- [Psyverse Continuity](https://github.com/gewenbo888/psyverse-continuity): 下载开源任务卡，用模拟数据在离线环境演练工作流恢复。 Download the open-source task cards and rehearse workflow recovery offline with sample data.
+- [分镜校对 / Shot Timing Checker](https://psyverse.fun/shot-checker): 按镜号对照两份 CSV，以整数毫秒核对时间，在本地导出 TXT。Compare two CSV files by shot ID and export a timing report locally.
 
-- [AI for Money](https://ai-for-money.psyverse.fun/): 用 AI 创造经济价值。Create economic value with AI.
-- [蓝果短剧 / BlueFruit AI Drama](https://bluefruit.psyverse.fun/): 用 AI 创作短剧。Bring imagined worlds to life with AI.
-- [AI for Sovereignty · 个人主权](https://sovereignty.psyverse.fun/): 个人主权的理念。AI 可以帮人整理经历，什么值得追逐、何时放下由本人决定。An essay on choosing what matters and when to let go.
-- [Platforms](https://platforms.psyverse.fun/): 借助社媒杠杆，放大个人叙事。Reach a wider audience through multilingual social media distribution.
-- [Psyverse Studio](https://psyverse.fun/studio): 按类别和平台查找短剧、有声节目、游戏、文章、工具与创作者主页，链接直达原站。Browse the directory by category or platform. Each entry links to its original source.
-- [分镜校对 / Shot Timing Checker](https://psyverse.fun/shot-checker): 在浏览器里按镜号比对分镜时间码并导出修改清单。Compare shot timings locally and export a change list.
-- [Psyverse Continuity](https://github.com/gewenbo888/psyverse-continuity): 用开源工具离线保存和恢复创作流程。An open-source kit for preserving and recovering creative workflows offline.
+## 从同一个故事读起 / One story, two projects
+
+- [个人主权 · 晚饭以后](https://sovereignty.psyverse.fun/?lang=zh#story) → [意义引擎 · 三个视角](https://meaning.psyverse.fun/zh#after-dinner) → [谁来决定](https://sovereignty.psyverse.fun/?lang=zh#choice)
+- [After Dinner](https://sovereignty.psyverse.fun/?lang=en#story) → [Three readings](https://meaning.psyverse.fun/?lang=en#after-dinner) → [Who decides?](https://sovereignty.psyverse.fun/?lang=en#choice)
 
 ## 十六章 / Chapters
 

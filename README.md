@@ -1,23 +1,35 @@
-# Gewenbo Manifesto — 一使命
+# Psyverse · 繁星永恒会《源代码》 / Source Code
 
-A bilingual manifesto in ascending order: 1 · 2 · 3 · 4 · 5 · 6 · 7 · 16.
+《源代码》是繁星永恒会的创始纲领。十六章从使命和价值观写到认知方法、技术探索与愿景。每章都有独立的中英文原文页，可以直接引用。
 
-[![Live Demo](https://img.shields.io/badge/demo-gewenbo--manifesto.vercel.app-c9a24b)](https://gewenbo-manifesto.vercel.app)
+Source Code is the founding manifesto of Psyverse. Its sixteen chapters explore values, ways of thinking and how science, technology and engineering can address human needs. Each chapter has a permanent bilingual page.
 
-## Overview
+[阅读全文 / Read the manifesto](https://psyverse.fun/) · [章节索引 / Chapters](https://psyverse.fun/worlds) · [八个项目 / Eight projects](https://psyverse.fun/atlas#guide) · [作品目录 / Studio](https://psyverse.fun/studio)
 
-A single-page bilingual (English / Chinese) manifesto site presenting a layered personal framework — each section adds one numerical layer to the last:
+## 十六章 / Chapters
 
-1. **One Mission** — 一使命
-2. **Two Identities** — 二重身份 (Creator × Seeker)
-3. **Three Core Principles** — 三大原则 (Truth · Goodness · Beauty · 真善美)
-4. **Four Integrations** — 四大融合 (Capitalism × Socialism, AI × Human, Quantum × Relativity, Digital × Physical)
-5. **Five Archetypes** — 五行人格 (Metal · Wood · Water · Fire · Earth, each paired with two archetypal figures)
-6. **Six Major Domains** — 六大领域 (Matter · Energy · Information · Biology · Consciousness · Space-Time)
-7. **Seven-Step Path** — 七步之道 (Anchor → Deepen → Breakthrough → Momentum → Cross-Domain → Integration → Inheritance)
-8. **Sixteen Visions** — 十六愿景 (Truth-seeking · Benevolence · Beauty-creation · World utility, four each)
+- [01 One Mission · 一使命](https://psyverse.fun/mission)
+- [02 Two Identities · 二重身份](https://psyverse.fun/identity)
+- [03 Three Core Principles · 三大原则](https://psyverse.fun/principles)
+- [04 Four Integrations · 四大融合](https://psyverse.fun/integrations)
+- [05 Five Archetypes · 五行人格](https://psyverse.fun/archetypes)
+- [06 Six Major Domains · 六大领域](https://psyverse.fun/domains)
+- [07 Deep Series Framework · 深度系列](https://psyverse.fun/deep-series)
+- [08 Eight Major Hubs · 八大枢纽](https://psyverse.fun/hubs)
+- [09 Ontological Matrix · 存在之矩阵](https://psyverse.fun/matrix)
+- [10 Ten Major Breakthroughs · 十大突破](https://psyverse.fun/breakthroughs)
+- [11 Eleven Approaches to AGI · 十一种通往AGI之路](https://psyverse.fun/agi)
+- [12 Twelve Organizational Purposes · 十二组织宗旨](https://psyverse.fun/purposes)
+- [13 Thirteen-Step Navigation · 十三步导航](https://psyverse.fun/navigation)
+- [14 Fourteen Cultural Concepts · 十四文化观](https://psyverse.fun/cultures)
+- [15 Fifteen Belief Aggregations · 十五信仰集合](https://psyverse.fun/beliefs)
+- [16 Sixteen Visions · 十六愿景](https://psyverse.fun/visions)
 
-Every section includes a distinct geometric motif — a single dot for One, a duality for Two, a triangle for Three, a quadrant for Four, a five-element wheel for Five, a grid for Six, a staircase for Seven, a 4×4 matrix for Sixteen.
+## 引用 / Citation
+
+请链接对应章节。下列文本提供索引与摘录，图示和交互内容见原文。
+
+Use the chapter links above for citations. The [reading guide](https://psyverse.fun/llms.txt) and [bilingual extracts](https://psyverse.fun/llms-full.txt) complement the illustrated, interactive originals.
 
 ## Design & Tech
 
@@ -29,7 +41,8 @@ Every section includes a distinct geometric motif — a single dot for One, a du
 
 ## Links
 
-- [Live Site](https://gewenbo-manifesto.vercel.app)
+- [Sitemap](https://psyverse.fun/sitemap.xml)
+- [Live Site](https://psyverse.fun/)
 - [GitHub Repository](https://github.com/gewenbo888/gewenbo-manifesto)
 
 ## x402 APIs — Listed on PayAPI Market
@@ -54,6 +67,8 @@ Requires Node.js 20 or later. No dependency installation is needed.
 ```sh
 npm run dev
 ```
+
+Run `node scripts/check-seo.mjs` and `python3 scripts/reading-copy.py --check` to verify the public pages, guides and reading copy.
 
 Open http://127.0.0.1:4174. The preview server supports the same extensionless HTML routes as Vercel. Override the port with `PORT=4175 npm run dev`.
 

@@ -24,16 +24,6 @@
   addEventListener('pageshow', showResume);
   addEventListener('storage', showResume);
   const guide = document.getElementById('contents');
-  const groups = guide.querySelectorAll('nav > div');
-  const groupEnds = [3, 7, 11, 16];
-  navLinks.forEach((link, index) => {
-    const entry = link.cloneNode(true);
-    if (entry.hash === '#agi') {
-      entry.querySelector('.cn').textContent = '通往 AGI 之路';
-      entry.querySelector('.en').textContent = 'Paths to AGI';
-    }
-    groups[groupEnds.findIndex(end => index < end)].append(entry);
-  });
   guide.addEventListener('toggle', measure);
   document.querySelectorAll('a[href="#contents"]').forEach(link => {
     link.addEventListener('click', () => { guide.open = true; });

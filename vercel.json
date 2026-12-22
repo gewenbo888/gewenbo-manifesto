@@ -14,13 +14,6 @@
   ],
   "routes": [
     {
-      "src": "^/README[.]md$",
-      "headers": {
-        "Location": "https://github.com/gewenbo888/gewenbo-manifesto/blob/main/README.md"
-      },
-      "status": 302
-    },
-    {
       "src": "^/(?:index(?:[.]html)?)?$",
       "has": [
         {
@@ -55,6 +48,28 @@
       "dest": "/sovereignty-sitemap.xml"
     },
     {
+      "src": "^/llms[.]txt$",
+      "has": [
+        {
+          "type": "host",
+          "value": "sovereignty.psyverse.fun"
+        }
+      ],
+      "dest": "/sovereignty-llms.txt",
+      "override": true
+    },
+    {
+      "src": "^/og[.]png$",
+      "has": [
+        {
+          "type": "host",
+          "value": "sovereignty.psyverse.fun"
+        }
+      ],
+      "dest": "/sovereignty-og.png",
+      "override": true
+    },
+    {
       "src": "^/(.+)$",
       "has": [
         {
@@ -68,6 +83,13 @@
       "headers": {
         "X-Robots-Tag": "noindex"
       }
+    },
+    {
+      "src": "^/README[.]md$",
+      "headers": {
+        "Location": "https://github.com/gewenbo888/gewenbo-manifesto/blob/main/README.md"
+      },
+      "status": 302
     }
   ]
 }

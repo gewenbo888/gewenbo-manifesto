@@ -63,7 +63,8 @@ for number, slug in enumerate(chapters, 1):
     reader.feed(re.search(r'<main\b[^>]*>(.*?)</main>', page, re.S)[1])
     body = reader.text()
     assert len(body) > 1000 and reader.skip == 0, slug
-    parts.extend([f"## {number:02} {article['headline']}\n{article['url']}", body])
+    parts.extend([f"## {number:02} {article['headline']}\n{article['url']}",
+                  f"> 导读 / Overview — {article['description']}", body])
 target = ROOT / 'llms-full.txt'
 content = '\n\n'.join(parts) + '\n'
 if '--check' in sys.argv:

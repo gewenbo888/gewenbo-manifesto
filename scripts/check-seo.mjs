@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const linkedData = page => JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const root = 'https://psyverse.fun/';
 const guide = read('llms.txt');
 const urls = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
@@ -47,11 +48,58 @@ for (const [i, url] of chapters.entries()) {
   assert.deepEqual(links, [chapters.at(i - 1), chapters[(i + 1) % chapters.length]], url);
   const article = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(article.position, i + 1);
+  for (const page of ['index.html', 'worlds.html']) {
+    const entry = linkedData(read(page)).hasPart[i];
+    assert.equal(entry.name, article.headline);
+    assert.equal(entry['@id'], article['@id']);
+  }
   const crumbs = article.mainEntityOfPage.breadcrumb.itemListElement;
   assert.deepEqual(crumbs.map(c => c.item), [root, root + 'worlds', url]);
   assert.deepEqual(crumbs.map(c => c.position), [1, 2, 3]);
 }
 console.log('Chapter links and breadcrumb paths verified');
 assert.deepEqual(read('sitemap.txt').trim().split(/\r?\n/), urls, 'Keep both sitemap formats in sync');
+
+// The chapter index and project directory must work before JavaScript runs.
+const hrefs = block => [...block.matchAll(/<a\b[^>]* href="([^"]+)"/g)].map(m => m[1]);
+const home = read('index.html');
+const toc = hrefs(home.split('id="contents">')[1].split('</details>')[0]);
+assert.equal(new Set(toc).size, chapters.length);
+assert.deepEqual(toc, hrefs(home.split('id="chapters"')[1].split('</nav>')[0]).filter(href => href.startsWith('#')));
+for (const anchor of toc) assert.ok(home.includes('id="' + anchor.slice(1) + '"'), anchor);
+const directory = read('atlas.html');
+const list = linkedData(directory).mainEntity;
+const projects = hrefs(directory.split('id="guide">')[1].split('</details>')[0]).map(href => new URL(href, root).href);
+assert.equal(new Set(projects).size, 8);
+assert.equal(list.numberOfItems, projects.length);
+assert.deepEqual(list.itemListElement.map(item => item.url), projects);
+for (const [index, item] of list.itemListElement.entries()) {
+  assert.equal(item.position, index + 1);
+  assert.ok(guide.includes('](' + item.url + ')'), item.url);
+}
+const publisherId = root + '#organization';
+for (const file of ['index', 'worlds', 'atlas', 'studio', 'shot-checker', 'sovereignty']) {
+  assert.equal(linkedData(read(file + '.html')).publisher['@id'], publisherId, file);
+}
+const article = read('sovereignty.html');
+const origin = 'https://sovereignty.psyverse.fun/';
+const resource = linkedData(article);
+assert.equal(resource.url, origin);
+assert.equal(resource.image, origin + 'og.png');
+assert.ok(article.includes('rel="canonical" href="' + origin + '"'));
+assert.ok(read('sovereignty-robots.txt').includes('Sitemap: ' + origin + 'sitemap.xml'));
+assert.ok(read('sovereignty-sitemap.xml').includes('<loc>' + origin + '</loc>'));
+for (const section of resource.hasPart) {
+  const fragment = new URL(section.url).hash;
+  assert.ok(fragment && article.includes('id="' + fragment.slice(1) + '"') && read('sovereignty-llms.txt').includes(fragment), fragment);
+}
+const routes = JSON.parse(read('vercel.json')).routes;
+for (const path of ['robots.txt', 'sitemap.xml', 'llms.txt', 'og.png']) {
+  const route = routes.find(r => new RegExp(r.src).test('/' + path));
+  assert.ok(route.has.some(test => test.type === 'host' && test.value === new URL(origin).host));
+  assert.equal(route.dest, '/sovereignty-' + path);
+  assert.ok(readFileSync(new URL('..' + route.dest, import.meta.url)).length > 0);
+}
+console.log('Static navigation, project links, publisher and Sovereignty routes verified');
 
 await import('./studio.mjs');
