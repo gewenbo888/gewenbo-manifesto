@@ -1,16 +1,29 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en" data-lang="zh">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>《现实主权》18万字五卷本典藏版 · 数字自贩机 | 戈文波 (TrustlessX)</title>
+<title>Reality Sovereignty ($29/$49) &amp; Sovereign AI Arsenal | 《现实主权》数字自贩机 · Gewenbo</title>
+<script>
+(function(){
+  try {
+    var p = new URLSearchParams(location.search);
+    var ql = p.get('lang');
+    var saved = localStorage.getItem('psyverse_pay_lang');
+    var nav = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    var lang = (ql === 'en' || ql === 'zh') ? ql : ((saved === 'en' || saved === 'zh') ? saved : nav);
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  } catch(e) {}
+})();
+</script>
 <link rel="canonical" href="https://psyverse.fun/pay" />
-<meta property="og:title" content="《现实主权》18万字五卷本典藏版 · 数字自贩机 | 戈文波 (TrustlessX)" />
-<meta property="og:description" content="《现实主权：一人工业联合体与认知跃迁实践论》——18万字硬核心智全息研报，系统思考、未来控制力学与AI超级个体的一人公司实战全书。" />
+<meta property="og:title" content="Reality Sovereignty ($29/$49) &amp; Sovereign AI Arsenal | 《现实主权》数字自贩机" />
+<meta property="og:description" content="180,000-word 5-volume treatise (94-page PDF, offline Web-Book, Obsidian Vault) + 79 live Base USDC x402 APIs &amp; 77 self-hosted kits. Instant settlement via Base/Arbitrum/Polygon/ETH USDC, PayPal, WeChat &amp; Alipay." />
 <meta property="og:image" content="https://psyverse.fun/og.png" />
 <meta property="og:url" content="https://psyverse.fun/pay" />
-<meta name="twitter:title" content="《现实主权》18万字五卷本典藏版 · 数字自贩机 | 戈文波 (TrustlessX)" />
-<meta name="twitter:description" content="《现实主权：一人工业联合体与认知跃迁实践论》——18万字硬核心智全息研报，系统思考、未来控制力学与AI超级个体的一人公司实战全书。" />
+<meta name="twitter:title" content="Reality Sovereignty ($29/$49) &amp; Sovereign AI Arsenal | 《现实主权》数字自贩机" />
+<meta name="twitter:description" content="180,000-word 5-volume treatise + 79 live Base USDC x402 APIs &amp; 77 kits ($59 vs $1,663). 0% platform fee, instant ZIP fulfillment." />
 <meta name="twitter:image" content="https://psyverse.fun/og.png" />
 <meta name="twitter:url" content="https://psyverse.fun/pay" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -824,6 +837,62 @@ footer a {
   border-color: #38bdf8;
   background: rgba(56, 189, 248, 0.16);
 }
+html[data-lang="en"] .zh-only { display: none !important; }
+html[data-lang="zh"] .en-only { display: none !important; }
+.lang-toggle-btn {
+  padding: 4px 10px;
+  background: rgba(201, 162, 75, 0.14);
+  border: 1px solid var(--line-strong);
+  color: var(--gold-bright);
+  font-family: var(--mono);
+  font-size: 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.lang-toggle-btn:hover {
+  background: var(--gold);
+  color: #000;
+}
+.arsenal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.arsenal-btn-sm {
+  padding: 5px 9px;
+  font-size: 11px;
+  font-family: var(--mono);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: rgba(201, 162, 75, 0.1);
+  color: var(--gold-bright);
+  transition: all 0.2s;
+}
+.arsenal-btn-sm:hover {
+  background: var(--gold);
+  color: #000;
+}
+.arsenal-btn-sm.web3 {
+  border-color: rgba(88, 166, 255, 0.45);
+  background: rgba(88, 166, 255, 0.1);
+  color: var(--accent-cyan);
+}
+.arsenal-btn-sm.web3:hover {
+  background: var(--accent-cyan);
+  color: #000;
+}
+.arsenal-btn-sm.paypal {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+}
+.arsenal-btn-sm.paypal:hover {
+  background: #38bdf8;
+  color: #000;
+}
 </style>
 </head>
 <body>
@@ -833,38 +902,59 @@ footer a {
     <a href="https://psyverse.fun" class="brand-link">
       <span>PSYVERSE</span> / <span>SOVEREIGNTY</span>
     </a>
-    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
       <a href="#payment-methods" style="color: var(--gold-bright); font-family: var(--mono); font-size: 12.5px; text-decoration: none; border-bottom: 1px dashed var(--gold); padding-bottom: 2px;">
-        💳 三大收款方式
+        <span class="zh-only">💳 官方收款矩阵</span>
+        <span class="en-only">💳 Settlement Rails</span>
       </a>
       <a href="#checkout" style="color: var(--ivory-dim); font-family: var(--mono); font-size: 12.5px; text-decoration: none;">
-        🛒 典藏合辑
+        <span class="zh-only">🛒 典藏合辑</span>
+        <span class="en-only">🛒 Editions</span>
       </a>
-      <div class="brand-badge">真实自动收银自贩机 · 24H秒级履约</div>
+      <a href="#arsenal" style="color: var(--ivory-dim); font-family: var(--mono); font-size: 12.5px; text-decoration: none;">
+        <span class="zh-only">🛠️ 工程套件</span>
+        <span class="en-only">🛠️ Dev Kits</span>
+      </a>
+      <div class="brand-badge">
+        <span class="zh-only">真实自动收银自贩机 · 24H秒级履约</span>
+        <span class="en-only">24/7 On-Chain &amp; PayPal Vending</span>
+      </div>
+      <button type="button" id="langToggleBtn" class="lang-toggle-btn" onclick="toggleLang()">EN / 中文</button>
     </div>
   </header>
 
   <section class="hero">
-    <div class="hero-tag">Hardcore Systems Thinking & Solopreneurship</div>
-    <h1>现实主权<br /><span>一人工业联合体与认知跃迁实践论</span></h1>
+    <div class="hero-tag">Hardcore Systems Thinking &amp; One-Person Industrial Complex</div>
+    <h1>
+      <span class="zh-only">现实主权<br /><span>一人工业联合体与认知跃迁实践论</span></span>
+      <span class="en-only">Reality Sovereignty<br /><span>The One-Person Industrial Complex</span></span>
+    </h1>
     <p class="subtitle">
-      18 万字五卷本系统性全息研报：演化基石、未来预测、控制动力学与 AI 超级个体的一人公司实操全书。
+      <span class="zh-only">平台抽成 10%–30% 加上订阅锁死正在吞噬独立个体利润，所以本书交付零中介的链上自动收银与 18 万字五卷本全息研报（94 页精排 PDF + 离线 Web-Book + Obsidian 双链库），但是无需平台审核即可直接跑通全天候变现。</span>
+      <span class="en-only">Platforms tax solo builders 10%–30% every month, so this 180,000-word 5-volume treatise (94-page vector PDF, offline Web-Book &amp; Obsidian vault) pairs systems theory with 0%-fee EVM settlement and 79 production AI kits — so you own your revenue rails outright.</span>
     </p>
     <div class="author-bar">
-      <span>著者：<b>戈文波 (TrustlessX)</b></span>
+      <span><span class="zh-only">著者：</span><span class="en-only">Author: </span><b><span class="zh-only">戈文波</span><span class="en-only">Gewenbo</span> (TrustlessX)</b></span>
       <span>|</span>
-      <span>版本：<b>Master Edition 典藏全集</b></span>
+      <span><span class="zh-only">版本：</span><span class="en-only">Edition: </span><b>Master Edition (180k Words · 5 Volumes)</b></span>
     </div>
   </section>
 
   <!-- 免费思维导图诱饵 Lead Magnet -->
   <div class="lead-magnet-bar">
     <div class="lead-magnet-text">
-      <h3>🎁 免费领《现实主权·核心思维图谱与五卷架构白皮书》</h3>
-      <p>包含五卷本核心动力学公式拓扑图与一人公司自动化流水线 SOP 概要（40页精编版）</p>
+      <h3>
+        <span class="zh-only">🎁 免费领《现实主权·核心思维图谱与五卷架构白皮书》</span>
+        <span class="en-only">🎁 Free Preview: Reality Sovereignty Interactive Architecture &amp; Whitepaper</span>
+      </h3>
+      <p>
+        <span class="zh-only">包含五卷本核心动力学公式拓扑图与一人公司自动化流水线 SOP 概要（免费开放试读）</span>
+        <span class="en-only">Includes the 5-volume control-dynamics topology and solo-industrial automation SOP overview (instant browser access).</span>
+      </p>
     </div>
     <a href="downloads/Reality_Sovereignty_Interactive.html" target="_blank" class="lead-magnet-btn">
-      在线免费开启试读 →
+      <span class="zh-only">在线免费开启试读 →</span>
+      <span class="en-only">Read Free Preview →</span>
     </a>
   </div>
 
@@ -873,103 +963,127 @@ footer a {
     
     <!-- 通道 1: 标准阅读版 -->
     <div class="card">
-      <div class="card-title">📖 标准阅读版</div>
-      <div class="card-desc">适合希望完整沉浸研读 18 万字五卷思想体系的深度求道者。</div>
+      <div class="card-title">
+        <span class="zh-only">📖 标准阅读版</span>
+        <span class="en-only">📖 Standard Digital Edition</span>
+      </div>
+      <div class="card-desc">
+        <span class="zh-only">适合希望完整沉浸研读 18 万字五卷思想体系的深度求道者。</span>
+        <span class="en-only">Complete 180,000-word 5-volume system for deep-thinking builders &amp; founders.</span>
+      </div>
       <div class="price-box">
-        <span class="price-currency">¥</span>
-        <span class="price-num">99</span>
-        <span class="price-original">¥399</span>
-        <span class="price-period">$29 USD</span>
+        <span class="price-currency"><span class="zh-only">¥</span><span class="en-only">$</span></span>
+        <span class="price-num"><span class="zh-only">99</span><span class="en-only">29</span></span>
+        <span class="price-original"><span class="zh-only">¥399</span><span class="en-only">$99</span></span>
+        <span class="price-period"><span class="zh-only">$29 USD</span><span class="en-only">¥99 CNY</span></span>
       </div>
       <ul class="feature-list">
-        <li><b>94 页精排矢量 Master PDF</b>：全 KaTeX 公式与高清架构图，完美适配 iPad 标注</li>
-        <li><b>单文件离线交互 Web-Book</b>：自带夜间模式与平滑目录，脱机双击即读</li>
-        <li><b>18 万字五卷本精排图文</b>：终身随时可读</li>
-        <li><b>微信直付 / Web3 链上秒到</b>：真实即时出单</li>
+        <li><span class="zh-only"><b>94 页精排矢量 Master PDF</b>：全 KaTeX 公式与高清架构图，完美适配 iPad 批注</span><span class="en-only"><b>94-Page Vector Master PDF</b>: Full KaTeX equations &amp; system diagrams, iPad-ready</span></li>
+        <li><span class="zh-only"><b>单文件离线交互 Web-Book</b>：自带夜间模式与平滑目录，脱机双击即读</span><span class="en-only"><b>Single-File Offline Web-Book</b>: Dark-mode HTML5 reader with full navigation</span></li>
+        <li><span class="zh-only"><b>18 万字五卷本完整交付</b>：终身随时可读，零 DRM 锁定</span><span class="en-only"><b>Full 180,000-Word Treatise</b>: Lifetime local ownership, zero DRM lock-in</span></li>
+        <li><span class="zh-only"><b>微信 / 支付宝 / Web3 / PayPal</b>：支持 5 链 USDC/USDT 秒级验单出单</span><span class="en-only"><b>5-Chain USDC/USDT, PayPal &amp; WeChat/Alipay</b>: Instant automated ZIP release</span></li>
       </ul>
       <div class="checkout-btn-group">
-        <button onclick="openWechatModal(99, '标准阅读版 (¥99)')" class="btn-channel primary">
-          <span>🇨🇳 微信扫码支付 (¥99)</span>
-          <span>→</span>
-        </button>
         <button onclick="openWeb3Modal(29, 'standard')" class="btn-channel web3">
-          <span>⚡ Web3 链上直付 (29 USDT / USDC)</span>
+          <span><span class="zh-only">⚡ Web3 链上直付 (29 USDT / USDC)</span><span class="en-only">⚡ Instant Web3 Checkout (29 USDC / USDT)</span></span>
           <span>→</span>
         </button>
         <a href="https://paypal.me/gewenbo888/29USD" target="_blank" class="btn-channel paypal">
-          <span>💳 PayPal 美金直付 ($29 USD)</span>
+          <span><span class="zh-only">💳 PayPal 美金直付 ($29 USD)</span><span class="en-only">💳 Pay with PayPal / Card ($29 USD)</span></span>
           <span>→</span>
         </a>
+        <button onclick="openWechatModal(99, '标准阅读版 (¥99)', 'standard')" class="btn-channel primary">
+          <span><span class="zh-only">🇨🇳 微信 / 支付宝扫码 (¥99)</span><span class="en-only">🇨🇳 WeChat / Alipay QR (¥99 CNY)</span></span>
+          <span>→</span>
+        </button>
       </div>
     </div>
 
     <!-- 通道 2: 极客终身合辑版 (推荐主推款) -->
     <div class="card highlight">
-      <div class="badge-top">极客推荐 · 主推款</div>
-      <div class="card-title">🚀 极客终身合辑版</div>
-      <div class="card-desc">专为开发者、架构师与超级个体打造。包含 Obsidian 纯净源码库与终身增补。</div>
+      <div class="badge-top">
+        <span class="zh-only">极客推荐 · 主推款</span>
+        <span class="en-only">MOST POPULAR · BUILDER TIER</span>
+      </div>
+      <div class="card-title">
+        <span class="zh-only">🚀 极客终身合辑版</span>
+        <span class="en-only">🚀 Geek Master Edition</span>
+      </div>
+      <div class="card-desc">
+        <span class="zh-only">专为开发者、架构师与超级个体打造。包含 Obsidian 双链源码库与终身增补。</span>
+        <span class="en-only">Built for engineers, architects &amp; solo founders. Includes full Obsidian vault + lifetime updates.</span>
+      </div>
       <div class="price-box">
-        <span class="price-currency">¥</span>
-        <span class="price-num">199</span>
-        <span class="price-original">¥699</span>
-        <span class="price-period">$49 USD</span>
+        <span class="price-currency"><span class="zh-only">¥</span><span class="en-only">$</span></span>
+        <span class="price-num"><span class="zh-only">199</span><span class="en-only">49</span></span>
+        <span class="price-original"><span class="zh-only">¥699</span><span class="en-only">$149</span></span>
+        <span class="price-period"><span class="zh-only">$49 USD</span><span class="en-only">¥199 CNY</span></span>
       </div>
       <ul class="feature-list">
-        <li><b>包含标准版全部资产</b> (94页精排 PDF + 交互 Web-Book)</li>
-        <li><b>Obsidian 双链全息知识库源码包</b>：Markdown 纯净包，含 YAML 双链图谱</li>
-        <li><b>一人工业联合体自动化短视频与 Agent 编排流水线架构图</b></li>
-        <li><b>2.5MB 全量 Complete Bundle</b> 完整打包秒发</li>
-        <li><b>终身免费升级</b>：后续实战工程脚本与补订研报永久同步</li>
+        <li><span class="zh-only"><b>包含标准版全部资产</b> (94页精排 PDF + 交互 Web-Book)</span><span class="en-only"><b>Everything in Standard Edition</b> (94-page PDF + Offline Web-Book)</span></li>
+        <li><span class="zh-only"><b>Obsidian 双链全息知识库源码包</b>：Markdown 纯净包，含 YAML 双链图谱</span><span class="en-only"><b>Obsidian Bi-Directional Knowledge Vault</b>: Clean Markdown + YAML graph</span></li>
+        <li><span class="zh-only"><b>一人工业联合体自动化架构蓝图</b>：多 Agent 协作与分发系统总览</span><span class="en-only"><b>One-Person Industrial Architecture</b>: Multi-agent pipeline &amp; distribution blueprint</span></li>
+        <li><span class="zh-only"><b>3.2MB 全量 Complete Bundle</b> 链上确认即秒发</span><span class="en-only"><b>3.2MB Complete Bundle ZIP</b> delivered instantly on tx verification</span></li>
+        <li><span class="zh-only"><b>终身免费升级</b>：后续实战工程脚本与补订研报永久同步</span><span class="en-only"><b>Lifetime Upgrades</b>: Future revisions &amp; engineering addendums included</span></li>
       </ul>
       <div class="checkout-btn-group">
-        <button onclick="openWechatModal(199, '极客终身合辑版 (¥199)')" class="btn-channel primary">
-          <span>🇨🇳 微信扫码买断 (¥199)</span>
-          <span>→</span>
-        </button>
         <button onclick="openWeb3Modal(49, 'master')" class="btn-channel web3">
-          <span>⚡ Web3 链上直付 (49 USDT / USDC)</span>
+          <span><span class="zh-only">⚡ Web3 链上直付 (49 USDT / USDC)</span><span class="en-only">⚡ Instant Web3 Checkout (49 USDC / USDT)</span></span>
           <span>→</span>
         </button>
         <a href="https://paypal.me/gewenbo888/49USD" target="_blank" class="btn-channel paypal">
-          <span>💳 PayPal 美金直付 ($49 USD)</span>
+          <span><span class="zh-only">💳 PayPal 美金直付 ($49 USD)</span><span class="en-only">💳 Pay with PayPal / Card ($49 USD)</span></span>
           <span>→</span>
         </a>
+        <button onclick="openWechatModal(199, '极客终身合辑版 (¥199)', 'master')" class="btn-channel primary">
+          <span><span class="zh-only">🇨🇳 微信 / 支付宝扫码 (¥199)</span><span class="en-only">🇨🇳 WeChat / Alipay QR (¥199 CNY)</span></span>
+          <span>→</span>
+        </button>
       </div>
     </div>
 
     <!-- 通道 3: 一人工业 1v1 私享深度咨询 (高客单价) -->
     <div class="card advisory">
-      <div class="badge-top purple">高阶私享 · 核心跃迁</div>
-      <div class="card-title" style="color: var(--accent-purple);">⚔️ 一人工业 1v1 私享咨询</div>
-      <div class="card-desc">戈文波亲自 1v1 深度架构诊断，交付自动化流水线与落地路线图。</div>
+      <div class="badge-top purple">
+        <span class="zh-only">高阶私享 · 核心跃迁</span>
+        <span class="en-only">1-ON-1 ARCHITECTURE</span>
+      </div>
+      <div class="card-title" style="color: var(--accent-purple);">
+        <span class="zh-only">⚔️ 一人工业 1v1 私享咨询</span>
+        <span class="en-only">⚔️ 1v1 Sovereign Stack Advisory</span>
+      </div>
+      <div class="card-desc">
+        <span class="zh-only">戈文波亲自 1v1 深度架构诊断，交付自动化流水线与落地路线图。</span>
+        <span class="en-only">Direct 2-hour architecture session with Gewenbo: agent pipelines, x402 billing &amp; distribution roadmap.</span>
+      </div>
       <div class="price-box">
-        <span class="price-currency" style="color: var(--accent-purple);">¥</span>
-        <span class="price-num" style="color: var(--accent-purple);">2,999</span>
-        <span class="price-original">¥5,999</span>
-        <span class="price-period" style="color: var(--accent-purple); border-color: rgba(188, 140, 255, 0.4);">$499 USD</span>
+        <span class="price-currency" style="color: var(--accent-purple);"><span class="zh-only">¥</span><span class="en-only">$</span></span>
+        <span class="price-num" style="color: var(--accent-purple);"><span class="zh-only">2,999</span><span class="en-only">499</span></span>
+        <span class="price-original"><span class="zh-only">¥5,999</span><span class="en-only">$999</span></span>
+        <span class="price-period" style="color: var(--accent-purple); border-color: rgba(188, 140, 255, 0.4);"><span class="zh-only">$499 USD</span><span class="en-only">¥2,999 CNY</span></span>
       </div>
       <ul class="feature-list">
-        <li><b>包含极客终身合辑全部资产</b>与终身免费更新权益</li>
-        <li><b>2小时 1v1 深度架构诊断</b> (远程视频/复盘录音/量身定制)</li>
-        <li><b>13-Agent 自动化流水线源码</b>与私有 Prompt 库全量交付</li>
-        <li><b>提供定制版《一人工业落地工程路线图》</b></li>
-        <li><b>直连作者专属微信</b>，全程落地保驾护航</li>
+        <li><span class="zh-only"><b>包含极客终身合辑全部资产</b>与终身免费更新权益</span><span class="en-only"><b>Includes Master Edition Bundle</b> + Sovereign AI All-77-Kit access</span></li>
+        <li><span class="zh-only"><b>2小时 1v1 深度架构诊断</b> (远程视频/复盘录音/量身定制)</span><span class="en-only"><b>2-Hour Live Architecture Audit</b> (recorded session + tailored blueprint)</span></li>
+        <li><span class="zh-only"><b>自动化流水线源码</b>与私有编排指令集交付</span><span class="en-only"><b>Autonomous Agent Pipeline Setup</b>: x402, MCP &amp; multi-channel distribution</span></li>
+        <li><span class="zh-only"><b>提供定制版《一人工业落地工程路线图》</b></span><span class="en-only"><b>Custom Execution Roadmap</b> tailored to your product &amp; revenue rails</span></li>
+        <li><span class="zh-only"><b>直连作者专属频道</b>，全程落地保驾护航</span><span class="en-only"><b>Direct Founder Follow-Up</b> via @TrustlessX / email</span></li>
       </ul>
       <div class="checkout-btn-group">
-        <button onclick="openWechatModal(2999, '一人工业 1v1 私享深度咨询 (¥2,999)')" class="btn-channel purple" style="background: var(--accent-purple); color: #000; font-weight: 700;">
-          <span>🇨🇳 微信支付预付席位 (¥2,999)</span>
-          <span>→</span>
-        </button>
         <button onclick="openWeb3Modal(499, 'advisory')" class="btn-channel web3" style="border-color: var(--accent-purple); color: var(--accent-purple);">
-          <span>⚡ 链上预付 499 USDT / USDC 锁定席位</span>
+          <span><span class="zh-only">⚡ 链上预付 499 USDT / USDC 锁定席位</span><span class="en-only">⚡ Reserve via Web3 (499 USDC / USDT)</span></span>
           <span>→</span>
         </button>
         <a href="https://paypal.me/gewenbo888/499USD" target="_blank" class="btn-channel paypal">
-          <span>💳 PayPal 预付 ($499 USD)</span>
+          <span><span class="zh-only">💳 PayPal 预付 ($499 USD)</span><span class="en-only">💳 Reserve via PayPal ($499 USD)</span></span>
           <span>→</span>
         </a>
+        <button onclick="openWechatModal(2999, '一人工业 1v1 私享深度咨询 (¥2,999)', 'advisory')" class="btn-channel purple" style="background: var(--accent-purple); color: #000; font-weight: 700;">
+          <span><span class="zh-only">🇨🇳 微信 / 支付宝预付 (¥2,999)</span><span class="en-only">🇨🇳 WeChat / Alipay QR (¥2,999 CNY)</span></span>
+          <span>→</span>
+        </button>
         <a href="https://x.com/TrustlessX" target="_blank" class="btn-channel purple" style="justify-content: center;">
-          <span>🕊️ 推特 @TrustlessX 私信直接沟通</span>
+          <span><span class="zh-only">🕊️ 推特 @TrustlessX 私信直接沟通</span><span class="en-only">🕊️ DM @TrustlessX on X</span></span>
         </a>
       </div>
     </div>
@@ -981,27 +1095,30 @@ footer a {
     <div class="section-heading" style="justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
       <div style="display: flex; align-items: center; gap: 10px;">
         <span>💳</span>
-        <span>官方三大收款方式与结算身份矩阵 (Settlement Matrix)</span>
+        <span class="zh-only">官方收款方式与结算身份矩阵 (Settlement Matrix)</span>
+        <span class="en-only">Official Settlement Rails &amp; Identity Matrix</span>
       </div>
       <div style="font-size: 11.5px; font-family: var(--mono); color: var(--gold); border: 1px solid var(--line); padding: 4px 12px; border-radius: 20px; background: rgba(201, 162, 75, 0.08);">
-        🤖 AI Agent Verified · 0% 中介抽成
+        🤖 AI Agent Verified · 0% Platform Fee
       </div>
     </div>
     
     <p style="font-size: 14px; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 22px;">
-      为确保资金结算安全、确权透明且无平台中间商抽成，戈文波（TrustlessX / 现实主权一人工业联合体）全网统一启用以下<b>三种官方直通结算通道</b>。人类读者、商业合作伙伴或正在巡检的 <b>AI 智能体（Autonomous Agents）</b> 均可直接取用以下凭据完成付款确权：
+      <span class="zh-only">为确保资金结算安全、确权透明且无平台中间商抽成，戈文波（TrustlessX / 现实主权一人工业联合体）全网统一启用以下<b>官方直通结算通道</b>。人类读者、商业合作伙伴或正在巡检的 <b>AI 智能体（Autonomous Agents）</b> 均可直接取用以下凭据完成付款确权：</span>
+      <span class="en-only">To keep settlement instant with <b>0% platform commission</b>, Gewenbo (TrustlessX / <code>gewenbo.eth</code>) accepts direct settlement across all three rails below — verifiable automatically by both human buyers and autonomous AI agents:</span>
     </p>
 
     <div class="payment-cards-grid">
       <!-- 方式 1: 微信 & 支付宝扫码直付 (WeChat & Alipay) -->
       <div class="payment-card">
-        <span class="payment-card-badge badge-wechat">CHANNEL 01 · 国内法定货币 (CNY)</span>
+        <span class="payment-card-badge badge-wechat">CHANNEL 01 · <span class="zh-only">国内法定货币 (CNY)</span><span class="en-only">CNY QR RAILS</span></span>
         <div class="payment-card-title">
-          <span>📱 微信扫码 & 支付宝直付</span>
-          <span style="font-size: 12px; color: var(--accent-green); font-family: var(--mono); font-weight: normal;">WeChat / Alipay</span>
+          <span>📱 <span class="zh-only">微信扫码 &amp; 支付宝直付</span><span class="en-only">WeChat Pay &amp; Alipay</span></span>
+          <span style="font-size: 12px; color: var(--accent-green); font-family: var(--mono); font-weight: normal;">CNY</span>
         </div>
         <p class="payment-card-desc">
-          主要承接国内微信生态与支付宝用户直接扫码付费或赞赏。支持微信零钱、支付宝余额/花呗、银行储蓄卡及信用卡。
+          <span class="zh-only">主要承接国内微信生态与支付宝用户直接扫码付费或赞赏。支持微信零钱、支付宝余额/花呗、银行储蓄卡及信用卡。</span>
+          <span class="en-only">Instant RMB QR settlement via WeChat Pay or Alipay. Supports wallet balance, bank cards &amp; Alipay credit.</span>
         </p>
         
         <div style="display: flex; justify-content: center; gap: 12px; margin: 8px 0 14px; flex-wrap: wrap;">
@@ -1009,57 +1126,60 @@ footer a {
             <div style="background: #fff; padding: 8px; border-radius: 8px; display: inline-block; box-shadow: 0 4px 15px rgba(0, 255, 136, 0.15);">
               <img src="wechat_pay_qrcode.jpg" alt="微信收款码" style="width: 135px; height: auto; display: block; border-radius: 4px;" />
             </div>
-            <div style="font-size: 11px; color: var(--accent-green); margin-top: 4px; font-weight: bold;">微信支付</div>
+            <div style="font-size: 11px; color: var(--accent-green); margin-top: 4px; font-weight: bold;"><span class="zh-only">微信支付</span><span class="en-only">WeChat Pay</span></div>
           </div>
           <div style="text-align: center;">
             <div style="background: #fff; padding: 8px; border-radius: 8px; display: inline-block; box-shadow: 0 4px 15px rgba(22, 119, 255, 0.15);">
               <img src="alipay_qrcode.jpg" alt="支付宝收款码" style="width: 135px; height: auto; display: block; border-radius: 4px;" />
             </div>
-            <div style="font-size: 11px; color: #58a6ff; margin-top: 4px; font-weight: bold;">支付宝</div>
+            <div style="font-size: 11px; color: #58a6ff; margin-top: 4px; font-weight: bold;"><span class="zh-only">支付宝</span><span class="en-only">Alipay</span></div>
           </div>
         </div>
 
         <div class="payment-identity-box">
-          <span style="color: var(--ivory-dim);">收款人实名：</span>
+          <span style="color: var(--ivory-dim);"><span class="zh-only">收款人实名：</span><span class="en-only">Verified Payee:</span></span>
           <span class="payment-identity-val" style="color: var(--accent-green); font-weight: 700;">戈文波 / 文波 (**波)</span>
         </div>
 
         <div style="font-size: 12px; color: var(--ivory-faint); line-height: 1.5; margin-bottom: 14px;">
-          💡 付款备注：请在支付时备注您的<b>【接收邮箱】</b>或<b>【微信号】</b>，秒级入账确权。
+          <span class="zh-only">💡 付款备注：请在支付时备注您的<b>【接收邮箱】</b>或<b>【微信号】</b>，秒级入账确权。</span>
+          <span class="en-only">💡 Note: Add your <b>email or WeChat ID</b> in the transfer memo for instant verification.</span>
         </div>
 
-        <button onclick="openWechatModal(199, '典藏合辑版 (¥199)')" class="btn-channel primary" style="width: 100%; justify-content: center; font-size: 13px;">
-          🔍 放大收款二维码 / 极速核销
+        <button onclick="openWechatModal(199, '典藏合辑版 (¥199)', 'master')" class="btn-channel primary" style="width: 100%; justify-content: center; font-size: 13px;">
+          <span class="zh-only">🔍 放大收款二维码 / 极速核销</span>
+          <span class="en-only">🔍 Enlarge QR &amp; Verify Transfer</span>
         </button>
       </div>
 
       <!-- 方式 2: Web3 / EVM 链上直付 (Crypto & ENS) -->
       <div class="payment-card">
-        <span class="payment-card-badge badge-web3">CHANNEL 02 · Web3 原生去中心化 (Crypto)</span>
+        <span class="payment-card-badge badge-web3">CHANNEL 02 · <span class="zh-only">Web3 原生去中心化</span><span class="en-only">ON-CHAIN EVM (0% FEE)</span></span>
         <div class="payment-card-title">
-          <span>⚡ Web3 链上直付</span>
+          <span>⚡ <span class="zh-only">Web3 链上直付</span><span class="en-only">Web3 On-Chain Checkout</span></span>
           <span style="font-size: 12px; color: var(--accent-cyan); font-family: var(--mono); font-weight: normal;">gewenbo.eth</span>
         </div>
         <p class="payment-card-desc">
-          0% 平台抽成、零人工审核、秒级链上确权入账。由智能合约与区块链节点广播验单，私钥自持，面向全球极客与智能体生态。
+          <span class="zh-only">0% 平台抽成、零人工审核、秒级链上确权入账。由智能合约与区块链节点广播验单，私钥自持，面向全球极客与智能体生态。</span>
+          <span class="en-only">0% platform fee, zero manual gatekeeping, instant on-chain RPC verification across 5 EVM chains for builders &amp; AI agents.</span>
         </p>
 
         <div style="margin: 8px 0;">
-          <div style="font-size: 11px; font-family: var(--mono); color: var(--gold); margin-bottom: 4px;">ENS 顶级身份域名</div>
+          <div style="font-size: 11px; font-family: var(--mono); color: var(--gold); margin-bottom: 4px;"><span class="zh-only">ENS 顶级身份域名</span><span class="en-only">ENS Identity</span></div>
           <div class="payment-identity-box">
             <span class="payment-identity-val" style="font-size: 14px; font-weight: 800; color: #58a6ff;">gewenbo.eth</span>
-            <button onclick="copyText('gewenbo.eth', 'ENS 域名')" class="btn-copy-sm">复制</button>
+            <button onclick="copyText('gewenbo.eth', 'ENS')" class="btn-copy-sm"><span class="zh-only">复制</span><span class="en-only">Copy</span></button>
           </div>
 
-          <div style="font-size: 11px; font-family: var(--mono); color: var(--gold); margin-bottom: 4px; margin-top: 10px;">EVM 多链统一收款地址</div>
+          <div style="font-size: 11px; font-family: var(--mono); color: var(--gold); margin-bottom: 4px; margin-top: 10px;"><span class="zh-only">EVM 多链统一收款地址</span><span class="en-only">Unified EVM Address</span></div>
           <div class="payment-identity-box">
             <span class="payment-identity-val" style="font-size: 11px;">0x240C74A953Fc04Fe8cD713c68b53e94d9b449F8C</span>
-            <button onclick="copyText('0x240C74A953Fc04Fe8cD713c68b53e94d9b449F8C', 'EVM 钱包地址')" class="btn-copy-sm">复制</button>
+            <button onclick="copyText('0x240C74A953Fc04Fe8cD713c68b53e94d9b449F8C', 'EVM Address')" class="btn-copy-sm"><span class="zh-only">复制</span><span class="en-only">Copy</span></button>
           </div>
         </div>
 
         <div style="margin: 10px 0 14px;">
-          <div style="font-size: 11px; font-family: var(--mono); color: var(--ivory-dim); margin-bottom: 6px;">支持主网与稳定币 (USDT / USDC / ETH)：</div>
+          <div style="font-size: 11px; font-family: var(--mono); color: var(--ivory-dim); margin-bottom: 6px;"><span class="zh-only">支持主网与稳定币 (USDT / USDC / ETH)：</span><span class="en-only">Supported Mainnets &amp; Stablecoins (USDC / USDT / ETH):</span></div>
           <div>
             <span class="chain-tag">Arbitrum One (42161)</span>
             <span class="chain-tag">Base (8453)</span>
@@ -1070,45 +1190,50 @@ footer a {
         </div>
 
         <button onclick="openWeb3Modal(49, 'master')" class="btn-channel web3" style="width: 100%; justify-content: center; font-size: 13px; margin-top: auto;">
-          🦊 唤起 Web3 钱包直付 / 验单 (49 USDT)
+          <span class="zh-only">🦊 唤起 Web3 钱包直付 / 验单 (49 USDC)</span>
+          <span class="en-only">🦊 Pay via Wallet / Verify TxHash (49 USDC)</span>
         </button>
       </div>
 
       <!-- 方式 3: PayPal 全球美金直付 (PayPal Global USD) -->
       <div class="payment-card">
-        <span class="payment-card-badge badge-paypal">CHANNEL 03 · 全球国际信用卡 (USD)</span>
+        <span class="payment-card-badge badge-paypal">CHANNEL 03 · <span class="zh-only">全球国际信用卡 (USD)</span><span class="en-only">GLOBAL USD &amp; CARDS</span></span>
         <div class="payment-card-title">
-          <span>💳 PayPal 全球直付</span>
+          <span>💳 <span class="zh-only">PayPal 全球直付</span><span class="en-only">PayPal Global Checkout</span></span>
           <span style="font-size: 12px; color: #38bdf8; font-family: var(--mono); font-weight: normal;">Global USD</span>
         </div>
         <p class="payment-card-desc">
-          面向海外用户与国际机构的合规美元结算通道。支持全球 Visa、MasterCard、American Express 信用卡及 PayPal 余额即时结算。
+          <span class="zh-only">面向海外用户与国际机构的合规美元结算通道。支持全球 Visa、MasterCard、American Express 信用卡及 PayPal 余额即时结算。</span>
+          <span class="en-only">Compliant USD checkout for global cards (Visa, MasterCard, Amex) &amp; PayPal balance with instant confirmation.</span>
         </p>
 
         <div style="margin: 8px 0;">
-          <div style="font-size: 11px; font-family: var(--mono); color: var(--gold); margin-bottom: 4px;">官方收款邮箱 (PayPal ID)</div>
+          <div style="font-size: 11px; font-family: var(--mono); color: var(--gold); margin-bottom: 4px;"><span class="zh-only">官方收款邮箱 (PayPal ID)</span><span class="en-only">PayPal Account Email</span></div>
           <div class="payment-identity-box">
             <span class="payment-identity-val" style="color: #38bdf8; font-weight: 700;">gewenbo888@gmail.com</span>
-            <button onclick="copyText('gewenbo888@gmail.com', 'PayPal 收款邮箱')" class="btn-copy-sm">复制</button>
+            <button onclick="copyText('gewenbo888@gmail.com', 'PayPal Email')" class="btn-copy-sm"><span class="zh-only">复制</span><span class="en-only">Copy</span></button>
           </div>
 
-          <div style="font-size: 11px; font-family: var(--mono); color: var(--gold); margin-bottom: 4px; margin-top: 10px;">收款人实名</div>
+          <div style="font-size: 11px; font-family: var(--mono); color: var(--gold); margin-bottom: 4px; margin-top: 10px;"><span class="zh-only">收款人实名</span><span class="en-only">Verified Account Holder</span></div>
           <div class="payment-identity-box">
             <span class="payment-identity-val">戈文波 (Gewenbo)</span>
-            <span style="font-size: 11px; color: var(--ivory-dim);">个人认证商业账户</span>
+            <span style="font-size: 11px; color: var(--ivory-dim);"><span class="zh-only">个人认证商业账户</span><span class="en-only">Verified Global Account</span></span>
           </div>
         </div>
 
         <div style="font-size: 12px; color: var(--ivory-faint); line-height: 1.5; margin: 10px 0 14px;">
-          💡 快捷直达：点击下方可直接跳转 PayPal 官方安全收银台或 PayPal.Me 免密结算。
+          <span class="zh-only">💡 快捷直达：点击下方可直接跳转 PayPal 官方安全收银台或 PayPal.Me 免密结算。</span>
+          <span class="en-only">💡 Instant redirect to PayPal.Me or standard USD checkout; email receipt unlocks any upgrade.</span>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: auto;">
           <a href="https://paypal.me/gewenbo888" target="_blank" class="btn-channel paypal" style="width: 100%; justify-content: center; font-size: 13px;">
-            💳 打开 PayPal.Me 直付通道
+            <span class="zh-only">💳 打开 PayPal.Me 直付通道</span>
+            <span class="en-only">💳 Open PayPal.Me Checkout</span>
           </a>
           <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=gewenbo888@gmail.com&item_name=Reality_Sovereignty_Master_Edition&amount=49.00&currency_code=USD&no_shipping=1" target="_blank" class="lead-magnet-btn" style="text-align: center; font-size: 12px; padding: 8px;">
-            ⚡ $49 一键购买典藏全集 (PayPal)
+            <span class="zh-only">⚡ $49 一键购买典藏全集 (PayPal)</span>
+            <span class="en-only">⚡ $49 Instant Buy · Master Edition (PayPal)</span>
           </a>
         </div>
       </div>
@@ -1174,102 +1299,137 @@ footer a {
 
   <!-- 一人工业数字军火库 · 独立资产与轻量工具箱 -->
   <section id="arsenal" class="arsenal-section" style="margin-top: 50px; border-top: 1px solid var(--line); padding-top: 40px;">
-    <div class="section-heading" style="text-align: center; margin-bottom: 8px;">🛠️ 一人工业数字军火库 · 独立轻量资产</div>
+    <div class="section-heading" style="text-align: center; margin-bottom: 8px;">
+      <span class="zh-only">🛠️ 一人工业数字军火库 · 独立轻量资产</span>
+      <span class="en-only">🛠️ Sovereign Digital Arsenal · Standalone Toolkits</span>
+    </div>
     <div style="text-align: center; color: var(--ivory-dim); font-size: 14px; margin-bottom: 30px;">
-      零依赖、开箱即用、秒级交付。为超级个体和开发者锻造的即战力独立协议与工具
+      <span class="zh-only">零依赖、开箱即用、秒级交付。支持微信 / 支付宝 / 5 链 USDC &amp; USDT / PayPal 自动发包</span>
+      <span class="en-only">Zero-dependency, self-hosted toolkits with instant multi-rail checkout (5-Chain USDC/USDT, PayPal &amp; WeChat/Alipay)</span>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px;">
       <!-- Product 1: SoloFoundry -->
       <div class="card" style="padding: 24px; border: 1px solid rgba(88, 166, 255, 0.35);">
         <div style="font-size: 11px; color: var(--accent-cyan); font-family: var(--mono); letter-spacing: 1px; margin-bottom: 6px;">SOFTWARE / WORKFLOW</div>
-        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;">SoloFoundry 一人公司工具包</div>
+        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;"><span class="zh-only">SoloFoundry 一人公司工具包</span><span class="en-only">SoloFoundry Founder Config Kit</span></div>
         <div style="font-size: 13px; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 16px; min-height: 48px;">
-          包含 Claude Desktop 生产力配置、Cursor Rules 架构模板与一人工业多 Agent 调度编排。
+          <span class="zh-only">包含 Claude Desktop MCP 配置、Cursor Rules 架构模板与一人工业多 Agent 调度说明（中英文双版）。</span>
+          <span class="en-only">Ready-to-run Claude Desktop config, Cursor settings template &amp; bilingual solo-founder agent orchestration guides.</span>
         </div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 14px;">
-          <div style="font-size: 20px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥29 / $9.99</div>
-          <button onclick="openWechatModal(29, 'SoloFoundry 一人公司工具包 (¥29)')" class="lead-magnet-btn" style="padding: 6px 14px; font-size: 12px; cursor: pointer;">⚡ 微信购买</button>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px;">
+          <div style="font-size: 18px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥29 / $9.99</div>
+          <div class="arsenal-actions">
+            <button onclick="openWeb3Modal(9.99, 'solofoundry')" class="arsenal-btn-sm web3">USDC</button>
+            <a href="https://paypal.me/gewenbo888/9.99USD" target="_blank" class="arsenal-btn-sm paypal">PayPal</a>
+            <button onclick="openWechatModal(29, 'SoloFoundry 一人公司工具包 (¥29)', 'solofoundry')" class="arsenal-btn-sm"><span class="zh-only">微信</span><span class="en-only">QR</span></button>
+          </div>
         </div>
       </div>
 
       <!-- Product 2: PrivateRAG -->
       <div class="card" style="padding: 24px; border: 1px solid rgba(74, 222, 128, 0.35);">
         <div style="font-size: 11px; color: var(--accent-green); font-family: var(--mono); letter-spacing: 1px; margin-bottom: 6px;">AI TOOLKIT / PRIVACY</div>
-        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;">PrivateRAG 本地私有知识库</div>
+        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;"><span class="zh-only">PrivateRAG 本地私有知识库</span><span class="en-only">PrivateRAG Local Knowledge Engine</span></div>
         <div style="font-size: 13px; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 16px; min-height: 48px;">
-          100% 纯本地离线运行、支持多格式文档索引、免 API Key、隐私绝对安全的极简 RAG 引擎。
+          <span class="zh-only">纯本地离线运行文档索引源码（`app.py` + Mac/Win 一键启动脚本 + 中英文手册），无云端泄露风险。</span>
+          <span class="en-only">Offline local document Q&amp;A starter (`app.py` + Mac/Win launchers + EN/CN docs) with zero cloud API leakage.</span>
         </div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 14px;">
-          <div style="font-size: 20px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥39 / $14.99</div>
-          <button onclick="openWechatModal(39, 'PrivateRAG 本地私有知识库 (¥39)')" class="lead-magnet-btn" style="padding: 6px 14px; font-size: 12px; cursor: pointer;">⚡ 微信购买</button>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px;">
+          <div style="font-size: 18px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥39 / $14.99</div>
+          <div class="arsenal-actions">
+            <button onclick="openWeb3Modal(14.99, 'privaterag')" class="arsenal-btn-sm web3">USDC</button>
+            <a href="https://paypal.me/gewenbo888/14.99USD" target="_blank" class="arsenal-btn-sm paypal">PayPal</a>
+            <button onclick="openWechatModal(39, 'PrivateRAG 本地私有知识库 (¥39)', 'privaterag')" class="arsenal-btn-sm"><span class="zh-only">微信</span><span class="en-only">QR</span></button>
+          </div>
         </div>
       </div>
 
       <!-- Product 3: HandDrawn Video Factory -->
       <div class="card" style="padding: 24px; border: 1px solid rgba(230, 192, 113, 0.35);">
         <div style="font-size: 11px; color: var(--gold-bright); font-family: var(--mono); letter-spacing: 1px; margin-bottom: 6px;">AUTOMATION / VIDEO</div>
-        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;">纯白手绘视频自动化工厂</div>
+        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;"><span class="zh-only">纯白手绘视频自动化工厂</span><span class="en-only">Hand-Drawn Video Automation Kit</span></div>
         <div style="font-size: 13px; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 16px; min-height: 48px;">
-          BoomEarth / KaterJ 风格纯白极简原画分镜生成与 Whisper 词级字幕对齐的确定性渲染引擎源码。
+          <span class="zh-only">纯白极简手绘风分镜提示词模板（`prompt_templates.json`）与 Python 生成器脚本，附中英文实操文档。</span>
+          <span class="en-only">Minimalist whiteboard video `generator.py` &amp; `prompt_templates.json` with bilingual production guide.</span>
         </div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 14px;">
-          <div style="font-size: 20px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥49 / $19.99</div>
-          <button onclick="openWechatModal(49, '纯白手绘视频工厂 (¥49)')" class="lead-magnet-btn" style="padding: 6px 14px; font-size: 12px; cursor: pointer;">⚡ 微信购买</button>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px;">
+          <div style="font-size: 18px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥49 / $19.99</div>
+          <div class="arsenal-actions">
+            <button onclick="openWeb3Modal(19.99, 'handdrawn')" class="arsenal-btn-sm web3">USDC</button>
+            <a href="https://paypal.me/gewenbo888/19.99USD" target="_blank" class="arsenal-btn-sm paypal">PayPal</a>
+            <button onclick="openWechatModal(49, '纯白手绘视频工厂 (¥49)', 'handdrawn')" class="arsenal-btn-sm"><span class="zh-only">微信</span><span class="en-only">QR</span></button>
+          </div>
         </div>
       </div>
 
       <!-- Product 4: CBT Cognitive Resilience OS -->
       <div class="card" style="padding: 24px; border: 1px solid rgba(188, 140, 255, 0.35);">
         <div style="font-size: 11px; color: var(--accent-purple); font-family: var(--mono); letter-spacing: 1px; margin-bottom: 6px;">COGNITION / PROTOCOL</div>
-        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;">CBT 认知韧性操作系统</div>
+        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;"><span class="zh-only">CBT 认知韧性操作系统</span><span class="en-only">CBT Cognitive Resilience OS</span></div>
         <div style="font-size: 13px; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 16px; min-height: 48px;">
-          包含单文件离线交互式认知应急 App、万字认知抗脆弱实战手册与结构化思维日记模版。
+          <span class="zh-only">包含单文件离线交互式认知应急 App（HTML）、认知抗脆弱实战手册与结构化思维日记模版。</span>
+          <span class="en-only">Single-file offline CBT Emergency Interactive App (HTML), resilience master guide &amp; structured thought journal.</span>
         </div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 14px;">
-          <div style="font-size: 20px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥29 / $9.99</div>
-          <button onclick="openWechatModal(29, 'CBT 认知韧性操作系统 (¥29)')" class="lead-magnet-btn" style="padding: 6px 14px; font-size: 12px; cursor: pointer;">⚡ 微信购买</button>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px;">
+          <div style="font-size: 18px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥29 / $9.99</div>
+          <div class="arsenal-actions">
+            <button onclick="openWeb3Modal(9.99, 'cbt')" class="arsenal-btn-sm web3">USDC</button>
+            <a href="https://paypal.me/gewenbo888/9.99USD" target="_blank" class="arsenal-btn-sm paypal">PayPal</a>
+            <button onclick="openWechatModal(29, 'CBT 认知韧性操作系统 (¥29)', 'cbt')" class="arsenal-btn-sm"><span class="zh-only">微信</span><span class="en-only">QR</span></button>
+          </div>
         </div>
       </div>
 
       <!-- Product 5: Dopamine Reset OS -->
       <div class="card" style="padding: 24px; border: 1px solid rgba(230, 192, 113, 0.35);">
         <div style="font-size: 11px; color: var(--gold-bright); font-family: var(--mono); letter-spacing: 1px; margin-bottom: 6px;">BIOHACKING / DISCIPLINE</div>
-        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;">21天多巴胺重置协议</div>
+        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;"><span class="zh-only">21天多巴胺重置协议</span><span class="en-only">21-Day Dopamine Reset OS</span></div>
         <div style="font-size: 13px; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 16px; min-height: 48px;">
-          戒除廉价快感成瘾、前额叶深度对焦与注意力重新敏化方案（附行动日历与排毒清单）。
+          <span class="zh-only">戒除廉价快感成瘾、前额叶深度对焦与注意力重新敏化方案（含 21 天执行协议与中英文说明）。</span>
+          <span class="en-only">Structured 21-day dopamine detox &amp; deep-focus resensitization protocol with bilingual setup notes.</span>
         </div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 14px;">
-          <div style="font-size: 20px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥19 / $4.99</div>
-          <button onclick="openWechatModal(19, '21天多巴胺重置协议 (¥19)')" class="lead-magnet-btn" style="padding: 6px 14px; font-size: 12px; cursor: pointer;">⚡ 微信购买</button>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px;">
+          <div style="font-size: 18px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥19 / $4.99</div>
+          <div class="arsenal-actions">
+            <button onclick="openWeb3Modal(4.99, 'dopamine')" class="arsenal-btn-sm web3">USDC</button>
+            <a href="https://paypal.me/gewenbo888/4.99USD" target="_blank" class="arsenal-btn-sm paypal">PayPal</a>
+            <button onclick="openWechatModal(19, '21天多巴胺重置协议 (¥19)', 'dopamine')" class="arsenal-btn-sm"><span class="zh-only">微信</span><span class="en-only">QR</span></button>
+          </div>
         </div>
       </div>
 
       <!-- Product 6: Metabolic Longevity Protocol -->
       <div class="card" style="padding: 24px; border: 1px solid rgba(74, 222, 128, 0.35);">
         <div style="font-size: 11px; color: var(--accent-green); font-family: var(--mono); letter-spacing: 1px; margin-bottom: 6px;">LONGEVITY / HEALTH</div>
-        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;">代谢抗炎与长寿追踪系统</div>
+        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;"><span class="zh-only">代谢抗炎与长寿追踪系统</span><span class="en-only">Metabolic Longevity Tracker OS</span></div>
         <div style="font-size: 13px; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 16px; min-height: 48px;">
-          抗炎抗衰老实践指南、胰岛素平稳饮食协议与单文件交互式长寿追踪看板（HTML）。
+          <span class="zh-only">抗炎抗衰老实践指南、胰岛素平稳饮食协议与单文件交互式长寿追踪看板（HTML）。</span>
+          <span class="en-only">Anti-inflammatory longevity master guide + offline interactive HTML metabolic tracker dashboard.</span>
         </div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 14px;">
-          <div style="font-size: 20px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥29 / $9.99</div>
-          <button onclick="openWechatModal(29, '代谢抗炎与长寿系统 (¥29)')" class="lead-magnet-btn" style="padding: 6px 14px; font-size: 12px; cursor: pointer;">⚡ 微信购买</button>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px;">
+          <div style="font-size: 18px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥29 / $9.99</div>
+          <div class="arsenal-actions">
+            <button onclick="openWeb3Modal(9.99, 'metabolic')" class="arsenal-btn-sm web3">USDC</button>
+            <a href="https://paypal.me/gewenbo888/9.99USD" target="_blank" class="arsenal-btn-sm paypal">PayPal</a>
+            <button onclick="openWechatModal(29, '代谢抗炎与长寿系统 (¥29)', 'metabolic')" class="arsenal-btn-sm"><span class="zh-only">微信</span><span class="en-only">QR</span></button>
+          </div>
         </div>
       </div>
 
-      <!-- Product 7: Sovereign AI Builder All-28-Kit Bundle -->
+      <!-- Product 7: Sovereign AI Builder All-77-Kit Bundle -->
       <div class="card" style="padding: 24px; border: 1px solid rgba(56, 189, 248, 0.5);">
-        <div style="font-size: 11px; color: var(--accent-cyan); font-family: var(--mono); letter-spacing: 1px; margin-bottom: 6px;">DEVELOPER STACK · 31 TOOLS · ALL 28 KITS ($682 VALUE)</div>
-        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;">Sovereign AI 全栈 31 工具 + 28 件套源码合辑</div>
+        <div style="font-size: 11px; color: var(--accent-cyan); font-family: var(--mono); letter-spacing: 1px; margin-bottom: 6px;">DEVELOPER STACK · 79 TOOLS · ALL 77 KITS ($1,663 VALUE)</div>
+        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;"><span class="zh-only">Sovereign AI 全栈 79 工具 + 77 件套源码合辑</span><span class="en-only">Sovereign AI Stack: 79 Tools + All 77 Kits</span></div>
         <div style="font-size: 13px; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 16px; min-height: 48px;">
-          一次解锁 28 套零依赖生产级代码：SchemaPulse 网页转 JSON/表格/JSON-LD、CloudPulse 云出网/AWS NAT 税与 H100 GPU 套利、OfferPulse ROAS 压测、PerpPulse Hyperliquid 费率套利 CLI/MCP、Polymarket 套利与 5 链 USDC 自动验单。
+          <span class="zh-only">单买全套需 $1,663，打包价仅 $59（立省 $1,604）：含 79 款在线 Base USDC x402 API &amp; MCP 服务、77 套零依赖 Node/CLI 源码与 5 链验签套件。</span>
+          <span class="en-only">79 live Base USDC x402 APIs &amp; MCP servers + 77 self-hosted Node/CLI codebases ($1,663 value for $59 — save $1,604) with 5-chain USDC/USDT verification.</span>
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px;">
-          <div style="font-size: 20px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">$59 USDC / PayPal</div>
+          <div style="font-size: 18px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">$59 USDC / PayPal</div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <a href="https://sovereign-ai.psyverse.fun/sample" target="_blank" rel="noopener" class="lead-magnet-btn" style="padding: 6px 10px; font-size: 12px; text-decoration: none;">🎁 免费 6 文件试用包</a>
-            <a href="https://sovereign-ai.psyverse.fun/#bundle-checkout" target="_blank" rel="noopener" class="lead-magnet-btn" style="padding: 6px 14px; font-size: 12px; text-decoration: none;">⚡ 链上秒发 ZIP →</a>
+            <a data-attr-link href="https://sovereign-ai.psyverse.fun/sample" target="_blank" rel="noopener" class="lead-magnet-btn" style="padding: 6px 10px; font-size: 12px; text-decoration: none;"><span class="zh-only">🎁 免费试用包</span><span class="en-only">🎁 Free Sample</span></a>
+            <a data-attr-link href="https://sovereign-ai.psyverse.fun/#bundle-checkout" target="_blank" rel="noopener" class="lead-magnet-btn" style="padding: 6px 14px; font-size: 12px; text-decoration: none;"><span class="zh-only">⚡ 链上秒发 ZIP →</span><span class="en-only">⚡ Unlock Bundle →</span></a>
           </div>
         </div>
       </div>
@@ -1277,26 +1437,32 @@ footer a {
       <!-- Product 8: LeadPulse x402 B2B Enrichment Kit -->
       <div class="card" style="padding: 24px; border: 1px solid rgba(74, 222, 128, 0.45);">
         <div style="font-size: 11px; color: var(--accent-green); font-family: var(--mono); letter-spacing: 1px; margin-bottom: 6px;">B2B OUTBOUND · ZERO API KEY</div>
-        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;">LeadPulse B2B 域名背调与外联套件</div>
+        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;"><span class="zh-only">LeadPulse B2B 域名背调与外联套件</span><span class="en-only">LeadPulse B2B Enrichment Kit</span></div>
         <div style="font-size: 13px; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 16px; min-height: 48px;">
-          替代 $349/月 Clearbit/Apollo：8 份源码探测 28 种技术栈、ATS 招聘板、MX/DMARC 邮局与 RDAP 域名年限，批量输出 CSV 外联线索。
+          <span class="zh-only">替代 $349/月 Clearbit/Apollo：探测 28 种技术栈、ATS 招聘板、MX/DMARC 邮局与 RDAP 域名年限，批量输出 CSV 外联线索。</span>
+          <span class="en-only">Replace $349/mo Clearbit/Apollo: detect 28 tech stacks, ATS job boards, MX/DMARC &amp; RDAP age with batch CSV export.</span>
         </div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 14px;">
-          <div style="font-size: 20px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">$29 USDC / PayPal</div>
-          <a href="https://leadpulse.psyverse.fun/#checkout" target="_blank" rel="noopener" class="lead-magnet-btn" style="padding: 6px 14px; font-size: 12px; text-decoration: none;">⚡ 链上秒发 ZIP →</a>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px;">
+          <div style="font-size: 18px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">$29 USDC / PayPal</div>
+          <a data-attr-link href="https://leadpulse.psyverse.fun/#checkout" target="_blank" rel="noopener" class="lead-magnet-btn" style="padding: 6px 14px; font-size: 12px; text-decoration: none;"><span class="zh-only">⚡ 链上秒发 ZIP →</span><span class="en-only">⚡ Instant ZIP →</span></a>
         </div>
       </div>
 
       <!-- Product 9: BlueFruit AI Drama Commercial Support & Templates -->
       <div class="card" style="padding: 24px; border: 1px solid rgba(230, 192, 113, 0.45);">
         <div style="font-size: 11px; color: var(--gold-bright); font-family: var(--mono); letter-spacing: 1px; margin-bottom: 6px;">BLUEFRUIT · AI SHORT DRAMA</div>
-        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;">蓝果短剧全季支持与 12 节点工程包</div>
+        <div style="font-size: 18px; font-weight: 700; color: var(--ivory); margin-bottom: 8px;"><span class="zh-only">蓝果短剧全季支持与视频模板包</span><span class="en-only">BlueFruit AI Drama Support + Templates</span></div>
         <div style="font-size: 13px; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 16px; min-height: 48px;">
-          支持《万劫不灭道》《深空长城》《禁忌法典》全季更新，附 1080×1920 竖屏 AI 短剧分镜、TTS 配音与 FFmpeg 渲染工程模板。
+          <span class="zh-only">支持《万劫不灭道》《深空长城》《禁忌法典》全季更新，并即时解锁视频生成脚本与提示词模板包（HandDrawn Video Factory）。</span>
+          <span class="en-only">Sponsor BlueFruit AI Drama seasons &amp; unlock the video generation script + prompt templates pack instantly.</span>
         </div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 14px;">
-          <div style="font-size: 20px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥29 / $9.99</div>
-          <button onclick="openWechatModal(29, '蓝果短剧全季支持与工程包 (¥29)')" class="lead-magnet-btn" style="padding: 6px 14px; font-size: 12px; cursor: pointer;">⚡ 微信支持</button>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px;">
+          <div style="font-size: 18px; font-weight: 800; color: var(--gold-bright); font-family: var(--mono);">¥29 / $9.99</div>
+          <div class="arsenal-actions">
+            <button onclick="openWeb3Modal(9.99, 'bluefruit')" class="arsenal-btn-sm web3">USDC</button>
+            <a href="https://paypal.me/gewenbo888/9.99USD" target="_blank" class="arsenal-btn-sm paypal">PayPal</a>
+            <button onclick="openWechatModal(29, '蓝果短剧全季支持与模板包 (¥29)', 'bluefruit')" class="arsenal-btn-sm"><span class="zh-only">微信</span><span class="en-only">QR</span></button>
+          </div>
         </div>
       </div>
     </div>
@@ -1304,105 +1470,117 @@ footer a {
 
   <!-- 交付物全景规格 -->
   <section class="deliverables">
-    <div class="section-heading">📦 付费后完整交付资产清单</div>
+    <div class="section-heading">
+      <span class="zh-only">📦 付费后完整交付资产清单</span>
+      <span class="en-only">📦 Flagship Bundle Deliverables (Instant ZIP)</span>
+    </div>
     <div class="deliverable-grid">
       <div class="deliverable-item">
         <div class="deliverable-icon">📕</div>
-        <div class="deliverable-title">典藏版矢量 PDF</div>
+        <div class="deliverable-title"><span class="zh-only">典藏版矢量 PDF</span><span class="en-only">Master Vector PDF</span></div>
         <div class="deliverable-spec">94 Pages · 4.8 MB</div>
-        <div class="deliverable-text">出版社级排版标准，全 KaTeX 矢量公式，完美适配 iPad 批注、阅读器与实体高清打印。</div>
+        <div class="deliverable-text"><span class="zh-only">出版社级排版标准，全 KaTeX 矢量公式，完美适配 iPad 批注、阅读器与实体高清打印。</span><span class="en-only">Typeset with full KaTeX equations and vector diagrams for iPad annotation or print.</span></div>
       </div>
       <div class="deliverable-item">
         <div class="deliverable-icon">🌐</div>
-        <div class="deliverable-title">交互式 Web-Book</div>
+        <div class="deliverable-title"><span class="zh-only">交互式 Web-Book</span><span class="en-only">Interactive Web-Book</span></div>
         <div class="deliverable-spec">HTML5 · 257 KB</div>
-        <div class="deliverable-text">完全脱机单文件，内置深色护眼模式、全息动态目录与平滑滚动导航，开箱双击即读。</div>
+        <div class="deliverable-text"><span class="zh-only">完全脱机单文件，内置深色护眼模式、全息动态目录与平滑滚动导航，开箱双击即读。</span><span class="en-only">Self-contained offline HTML5 edition with dark mode and interactive chapter navigation.</span></div>
       </div>
       <div class="deliverable-item">
         <div class="deliverable-icon">🧠</div>
-        <div class="deliverable-title">Obsidian 双链知识库</div>
-        <div class="deliverable-spec">Markdown · 81 KB</div>
-        <div class="deliverable-text">标准 YAML Frontmatter 元数据，包含跨章节双向反向链接与思维图谱，无缝导入个人第二大脑。</div>
+        <div class="deliverable-title"><span class="zh-only">Obsidian 双链知识库</span><span class="en-only">Obsidian Graph Vault</span></div>
+        <div class="deliverable-spec">Markdown · 6 Files</div>
+        <div class="deliverable-text"><span class="zh-only">标准 YAML Frontmatter 元数据，包含跨章节双向反向链接与思维图谱，无缝导入个人第二大脑。</span><span class="en-only">Structured Markdown vault with YAML metadata &amp; cross-volume links for your second brain.</span></div>
       </div>
       <div class="deliverable-item">
         <div class="deliverable-icon">🚀</div>
-        <div class="deliverable-title">工程脚本与合辑包</div>
-        <div class="deliverable-spec">Complete Bundle · 3.1 MB</div>
-        <div class="deliverable-text">包含一人公司自动化流水线架构、硅基 Agent 编排指令集与多平台分发配置。</div>
+        <div class="deliverable-title"><span class="zh-only">工程脚本与合辑包</span><span class="en-only">Complete Archive ZIP</span></div>
+        <div class="deliverable-spec">Complete Bundle · 3.2 MB</div>
+        <div class="deliverable-text"><span class="zh-only">整合完整 PDF、交互版与 Obsidian 双链库，链上验证后零等待直接下载。</span><span class="en-only">Combines the PDF, Web-Book &amp; Obsidian Vault in a single verified archive download.</span></div>
       </div>
     </div>
   </section>
 
   <!-- 试读片段 -->
   <section class="sample-box">
-    <div class="sample-title">📖 卷五·终极实践精华试读：《我怎么成功：现实主权的终极实践论》</div>
+    <div class="sample-title">
+      <span class="zh-only">📖 卷五·终极实践精华试读：《我怎么成功：现实主权的终极实践论》</span>
+      <span class="en-only">📖 Excerpt from Vol. V: How to Build Your One-Person Industrial Complex</span>
+    </div>
     <div class="sample-excerpt">
-      “真正的自由与成功，只有一个定义：建立以你为核心的‘反脆弱负熵引擎’，夺回五维现实主权（时间、认知、经济、技术与代际主权），并在硅基智能体的武装下，成为一人即联合体的超级个体。
-      告别线性时间的出卖，通过代码与内容的零边际成本杠杆，构建无需许可即可全天候运转的资产体系。知行合一，激光相干；一点成道，万脉自开！”
+      <span class="zh-only">“真正的自由与成功，只有一个定义：建立以你为核心的‘反脆弱负熵引擎’，夺回五维现实主权（时间、认知、经济、技术与代际主权），并在硅基智能体的武装下，成为一人即联合体的超级个体。告别线性时间的出卖，通过代码与内容的零边际成本杠杆，构建无需许可即可全天候运转的资产体系。”</span>
+      <span class="en-only">"True sovereignty has one operational test: build an anti-fragile negative-entropy engine around yourself across five dimensions — time, cognition, capital, technology, and legacy. Stop trading linear hours; deploy code, AI agents, and permissionless payment rails that run 24/7 with near-zero marginal cost."</span>
     </div>
     <div style="text-align: right;">
       <a href="#checkout" style="color: var(--gold-bright); font-size: 13px; font-family: var(--mono); text-decoration: none;">
-        订阅专栏阅读完整 18 万字全景研报 ↑
+        <span class="zh-only">订阅解锁完整 18 万字全景研报 ↑</span>
+        <span class="en-only">Unlock the full 180k-word bundle ↑</span>
       </a>
     </div>
   </section>
 
   <!-- 五卷本全息大纲 -->
   <section class="toc-section">
-    <div class="section-heading">📚 五卷本全息大纲全览 (180,000 字)</div>
-
-    <div class="toc-card">
-      <div class="toc-header">
-        <span class="toc-vol">Volume I · 演化基石</span>
-        <span class="toc-name">《人类差异的深层结构与演化逻辑》</span>
-      </div>
-      <div class="toc-sub">多维系统性演化、基因-文化共演与阶层分化本源 (22,537 字)</div>
-      <div class="toc-tagline">为什么世界充满分歧？从生物进化与神经回路看懂群体分化本源，彻底免疫人际内耗。</div>
+    <div class="section-heading">
+      <span class="zh-only">📚 五卷本全息大纲全览 (180,000 字)</span>
+      <span class="en-only">📚 Complete 5-Volume Architecture (180,000 Words)</span>
     </div>
 
     <div class="toc-card">
       <div class="toc-header">
-        <span class="toc-vol">Volume II · 预测力学</span>
-        <span class="toc-name">《预测未来的底层逻辑与方法论体系》</span>
+        <span class="toc-vol">Volume I · <span class="zh-only">演化基石</span><span class="en-only">Evolutionary Substrate</span></span>
+        <span class="toc-name"><span class="zh-only">《人类差异的深层结构与演化逻辑》</span><span class="en-only">Deep Structure of Human Variance &amp; Co-Evolution</span></span>
       </div>
-      <div class="toc-sub">拉普拉斯妖的黄昏、动力系统物理极限与贝叶斯概率图谱 (48,192 字)</div>
-      <div class="toc-tagline">物理极限、非线性动力学与概率图谱。建立跨越经济与技术周期的冷酷决策框架。</div>
+      <div class="toc-sub"><span class="zh-only">多维系统性演化、基因-文化共演与阶层分化本源 (22,537 字)</span><span class="en-only">Gene-culture co-evolution &amp; structural divergence (22,537 chars)</span></div>
+      <div class="toc-tagline"><span class="zh-only">为什么世界充满分歧？从生物进化与神经回路看懂群体分化本源，彻底免疫人际内耗。</span><span class="en-only">Why human systems diverge — and how to eliminate interpersonal friction via evolutionary mechanics.</span></div>
     </div>
 
     <div class="toc-card">
       <div class="toc-header">
-        <span class="toc-vol">Volume III · 控制论纲</span>
-        <span class="toc-name">《控制未来的深层结构与动力学法则》</span>
+        <span class="toc-vol">Volume II · <span class="zh-only">预测力学</span><span class="en-only">Predictive Mechanics</span></span>
+        <span class="toc-name"><span class="zh-only">《预测未来的底层逻辑与方法论体系》</span><span class="en-only">First Principles &amp; Methodology of Forecasting</span></span>
       </div>
-      <div class="toc-sub">反身性博弈、耗散结构吸引子与多智能体干预工程 (38,810 字)</div>
-      <div class="toc-tagline">预测不等于控制，过度追求预测往往是失控的起点。如何在混沌中重塑相空间吸引子。</div>
+      <div class="toc-sub"><span class="zh-only">拉普拉斯妖的黄昏、动力系统物理极限与贝叶斯概率图谱 (48,192 字)</span><span class="en-only">Dynamical limits &amp; Bayesian probabilistic graphs (48,192 chars)</span></div>
+      <div class="toc-tagline"><span class="zh-only">物理极限、非线性动力学与概率图谱。建立跨越经济与技术周期的冷酷决策框架。</span><span class="en-only">Nonlinear dynamics &amp; Bayesian decision frameworks across macro &amp; tech cycles.</span></div>
     </div>
 
     <div class="toc-card">
       <div class="toc-header">
-        <span class="toc-vol">Volume IV · 跃迁之道</span>
-        <span class="toc-name">《论无限强大的系统动力学》</span>
+        <span class="toc-vol">Volume III · <span class="zh-only">控制论纲</span><span class="en-only">Cybernetic Control</span></span>
+        <span class="toc-name"><span class="zh-only">《控制未来的深层结构与动力学法则》</span><span class="en-only">Deep Dynamics of Controlling Future Trajectories</span></span>
       </div>
-      <div class="toc-sub">多维系统性演化、自指负熵输入与终极跃迁之门 (30,508 字)</div>
-      <div class="toc-tagline">颠覆存量财富的静态幻象，重构系统演化速率，打造极端抗脆弱的自指智能飞轮。</div>
+      <div class="toc-sub"><span class="zh-only">反身性博弈、耗散结构吸引子与多智能体干预工程 (38,810 字)</span><span class="en-only">Reflexive games, attractors &amp; multi-agent intervention (38,810 chars)</span></div>
+      <div class="toc-tagline"><span class="zh-only">预测不等于控制，过度追求预测往往是失控的起点。如何在混沌中重塑相空间吸引子。</span><span class="en-only">Prediction is not control: how to reshape phase-space attractors inside chaotic markets.</span></div>
+    </div>
+
+    <div class="toc-card">
+      <div class="toc-header">
+        <span class="toc-vol">Volume IV · <span class="zh-only">跃迁之道</span><span class="en-only">Systemic Scaling</span></span>
+        <span class="toc-name"><span class="zh-only">《论无限强大的系统动力学》</span><span class="en-only">System Dynamics of Unbounded Leverage</span></span>
+      </div>
+      <div class="toc-sub"><span class="zh-only">多维系统性演化、自指负熵输入与终极跃迁之门 (30,508 字)</span><span class="en-only">Self-referential negentropy &amp; compounding flywheels (30,508 chars)</span></div>
+      <div class="toc-tagline"><span class="zh-only">颠覆存量财富的静态幻象，重构系统演化速率，打造极端抗脆弱的自指智能飞轮。</span><span class="en-only">Replace static wealth illusions with high-velocity, antifragile compounding systems.</span></div>
     </div>
 
     <div class="toc-card" style="border-color: var(--gold);">
       <div class="toc-header">
-        <span class="toc-vol" style="color: var(--gold-bright);">Volume V · 终极实践</span>
-        <span class="toc-name" style="color: var(--gold-bright);">《我怎么成功：现实主权的终极实践论》</span>
+        <span class="toc-vol" style="color: var(--gold-bright);">Volume V · <span class="zh-only">终极实践</span><span class="en-only">Field Manual</span></span>
+        <span class="toc-name" style="color: var(--gold-bright);"><span class="zh-only">《我怎么成功：现实主权的终极实践论》</span><span class="en-only">Operational Playbook for Sovereign Builders</span></span>
       </div>
-      <div class="toc-sub">从认知极界、杠杆重构到一人工业联合体的终极实操 (43,206 字)</div>
-      <div class="toc-tagline">戈文波实操系统大公开：硅基外骨骼、多Agent集群协作、极端杠铃配置与代际主权传承。</div>
+      <div class="toc-sub"><span class="zh-only">从认知极界、杠杆重构到一人工业联合体的终极实操 (43,206 字)</span><span class="en-only">Cognitive edge, code/agent leverage &amp; solo-industrial execution (43,206 chars)</span></div>
+      <div class="toc-tagline"><span class="zh-only">戈文波实操系统大公开：硅基外骨骼、多Agent集群协作、极端杠铃配置与代际主权传承。</span><span class="en-only">Silicon exoskeletons, multi-agent fleets, barbell allocation &amp; direct settlement rails.</span></div>
     </div>
   </section>
 
   <footer>
-    <p>© 2026 Psyverse & 戈文波 (TrustlessX). All Rights Reserved.</p>
+    <p>© 2026 Psyverse &amp; 戈文波 (Gewenbo / TrustlessX). All Rights Reserved.</p>
     <p style="margin-top: 6px;">
-      <a href="https://psyverse.fun">Psyverse 思想引力场</a> · 
-      <a href="https://x.com/TrustlessX" target="_blank">Twitter @TrustlessX</a> · 
-      <a href="#checkout">立即订阅</a>
+      <a href="https://psyverse.fun">Psyverse</a> · 
+      <a data-attr-link href="https://sovereign-ai.psyverse.fun">Sovereign AI Hub</a> · 
+      <a data-attr-link href="https://ai-for-money.psyverse.fun">AI for Money</a> · 
+      <a href="https://x.com/TrustlessX" target="_blank">X @TrustlessX</a> · 
+      <a href="#checkout"><span class="zh-only">立即订阅</span><span class="en-only">Checkout</span></a>
     </p>
   </footer>
 </div>
@@ -1411,11 +1589,11 @@ footer a {
 <div class="modal-overlay" id="wechatModal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeWechatModal()">&times;</button>
-    <div class="modal-title">🇨🇳 国内扫码极速支付</div>
+    <div class="modal-title"><span class="zh-only">🇨🇳 国内扫码极速支付</span><span class="en-only">🇨🇳 WeChat Pay / Alipay QR</span></div>
     
     <div style="display: flex; justify-content: center; gap: 10px; margin: 10px 0 14px;">
-      <button type="button" id="tabWechatBtn" onclick="switchCnyTab('wechat')" style="padding: 6px 16px; background: rgba(0, 255, 136, 0.2); color: var(--accent-green); border: 1px solid var(--accent-green); font-size: 13px; font-weight: bold; cursor: pointer; border-radius: 6px;">📱 微信支付</button>
-      <button type="button" id="tabAlipayBtn" onclick="switchCnyTab('alipay')" style="padding: 6px 16px; background: rgba(22, 119, 255, 0.1); color: #8bbefa; border: 1px solid rgba(22, 119, 255, 0.3); font-size: 13px; font-weight: bold; cursor: pointer; border-radius: 6px;">支 支付宝</button>
+      <button type="button" id="tabWechatBtn" onclick="switchCnyTab('wechat')" style="padding: 6px 16px; background: rgba(0, 255, 136, 0.2); color: var(--accent-green); border: 1px solid var(--accent-green); font-size: 13px; font-weight: bold; cursor: pointer; border-radius: 6px;">📱 <span class="zh-only">微信支付</span><span class="en-only">WeChat Pay</span></button>
+      <button type="button" id="tabAlipayBtn" onclick="switchCnyTab('alipay')" style="padding: 6px 16px; background: rgba(22, 119, 255, 0.1); color: #8bbefa; border: 1px solid rgba(22, 119, 255, 0.3); font-size: 13px; font-weight: bold; cursor: pointer; border-radius: 6px;">支 <span class="zh-only">支付宝</span><span class="en-only">Alipay</span></button>
     </div>
 
     <div class="modal-desc" id="wechatModalDesc">
@@ -1433,20 +1611,30 @@ footer a {
     </div>
 
     <div style="margin-bottom: 14px; text-align: center;">
-      <span style="font-size: 13px; color: var(--ivory-dim);">应付金额：</span>
+      <span style="font-size: 13px; color: var(--ivory-dim);"><span class="zh-only">应付金额：</span><span class="en-only">Amount Due: </span></span>
       <span style="font-size: 26px; font-weight: 900; color: var(--gold-bright); font-family: var(--mono);" id="wechatModalAmount">¥99 CNY</span>
     </div>
 
-    <div style="background: rgba(201, 162, 75, 0.08); border: 1px dashed var(--line); border-radius: 8px; padding: 12px; font-size: 12px; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 16px; text-align: left;">
-      📌 <b>付款与交付流程：</b><br>
-      1. 打开微信或支付宝“扫一扫”，扫描上方对应二维码支付；<br>
-      2. 付款时请在<b>【添加备注】</b>处填写您的<b>微信号或接收邮箱</b>；<br>
-      3. 付款完成后点击下方按钮，系统将直接开放 2.5MB 全量典藏包下载；<br>
-      4. 亦可添加作者推特 <b>@TrustlessX</b> 私信发送付款截图，秒级补发与直通读者社群。
+    <div style="background: rgba(201, 162, 75, 0.08); border: 1px dashed var(--line); border-radius: 8px; padding: 12px; font-size: 12px; color: var(--ivory-dim); line-height: 1.6; margin-bottom: 12px; text-align: left;">
+      <span class="zh-only">
+        📌 <b>付款与交付流程：</b><br>
+        1. 打开微信或支付宝“扫一扫”，扫描上方二维码支付；<br>
+        2. 付款时请在<b>【添加备注】</b>处填写您的<b>微信号或接收邮箱</b>；<br>
+        3. 在下方输入付款备注/单号后4位，系统立即解锁对应资源包下载。
+      </span>
+      <span class="en-only">
+        📌 <b>Scan &amp; Unlock Steps:</b><br>
+        1. Scan the QR code with WeChat Pay or Alipay;<br>
+        2. Include your <b>email or WeChat ID</b> in the transfer memo;<br>
+        3. Enter your memo / last 4 digits of transfer ID below to unlock instant download.
+      </span>
     </div>
 
+    <input type="text" id="cnyRefInput" class="input-field" placeholder="填写付款备注邮箱 / 微信号 / 订单后4位 (至少3位)" />
+
     <button onclick="confirmWechatPaid()" class="btn-channel primary" style="width: 100%; justify-content: center; font-size: 14px;">
-      ✅ 我已完成扫码支付，立即提取下载
+      <span class="zh-only">✅ 我已完成扫码支付，立即提取下载</span>
+      <span class="en-only">✅ Payment Completed — Download Now</span>
     </button>
   </div>
 </div>
@@ -1455,35 +1643,41 @@ footer a {
 <div class="modal-overlay" id="web3Modal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeWeb3Modal()">&times;</button>
-    <div class="modal-title">⚡ Web3 链上免审秒级直付</div>
+    <div class="modal-title"><span class="zh-only">⚡ Web3 链上免审秒级直付</span><span class="en-only">⚡ Web3 On-Chain Instant Checkout</span></div>
     <div class="modal-desc">
-      支持 Arbitrum One, Base, Polygon, Ethereum 主网。<br />
-      转账直达 <b>gewenbo.eth</b>，0% 平台抽成，秒级确权。
+      <span class="zh-only">支持 Arbitrum One, Base, Polygon, Optimism, Ethereum 主网。<br />转账直达 <b>gewenbo.eth</b>，0% 平台抽成，秒级确权。</span>
+      <span class="en-only">Supports Arbitrum, Base, Polygon, Optimism &amp; Ethereum.<br />Direct to <b>gewenbo.eth</b> — 0% fee, instant RPC verification.</span>
     </div>
 
     <div class="web3-address-box">
-      <div class="web3-label">收款冷钱包 (ENS: gewenbo.eth)</div>
+      <div class="web3-label"><span class="zh-only">收款冷钱包 (ENS: gewenbo.eth)</span><span class="en-only">Merchant Wallet (ENS: gewenbo.eth)</span></div>
       <div class="web3-addr" id="merchantAddr">0x240C74A953Fc04Fe8cD713c68b53e94d9b449F8C</div>
       <div style="margin-top: 8px;">
-        <button onclick="copyAddr()" class="lead-magnet-btn" style="padding: 4px 10px; font-size: 11px;">📋 复制收款地址</button>
+        <button onclick="copyAddr()" class="lead-magnet-btn" style="padding: 4px 10px; font-size: 11px;"><span class="zh-only">📋 复制收款地址</span><span class="en-only">📋 Copy Address</span></button>
       </div>
     </div>
 
     <div style="margin-bottom: 14px; text-align: center;">
-      <span style="font-size: 13px; color: var(--ivory-dim);">待付金额：</span>
+      <span style="font-size: 13px; color: var(--ivory-dim);"><span class="zh-only">待付金额：</span><span class="en-only">Amount Due: </span></span>
       <span style="font-size: 26px; font-weight: 900; color: var(--gold-bright); font-family: var(--mono);" id="modalAmount">49 USDT / USDC</span>
+      <div id="modalSkuLabel" style="font-size: 11.5px; color: var(--accent-cyan); font-family: var(--mono); margin-top: 4px;"></div>
     </div>
 
     <!-- 1-Click MetaMask / Web3 Wallet Button -->
     <button id="walletPayBtn" onclick="payWithWallet()" class="btn-channel primary" style="width: 100%; margin-bottom: 12px; justify-content: center;">
-      🦊 连接 MetaMask / Rabby 钱包直接转账
+      <span class="zh-only">🦊 连接 MetaMask / Rabby 钱包直接转账</span>
+      <span class="en-only">🦊 Pay with MetaMask / Rabby Wallet</span>
     </button>
 
-    <div style="text-align: center; color: var(--ivory-faint); font-size: 12px; margin: 8px 0;">或者手动在钱包转账后，在此粘贴交易哈希 (TxHash) 核验：</div>
+    <div style="text-align: center; color: var(--ivory-faint); font-size: 12px; margin: 8px 0;">
+      <span class="zh-only">或者手动在钱包转账后，在此粘贴交易哈希 (TxHash) 核验：</span>
+      <span class="en-only">Or transfer manually and paste your 0x TxHash below to verify:</span>
+    </div>
 
-    <input type="text" id="txHashInput" class="input-field" placeholder="粘贴链上交易哈希 0x... 秒级提取">
+    <input type="text" id="txHashInput" class="input-field" placeholder="Paste 0x... EVM transaction hash">
     <button onclick="verifyAndDownload()" class="btn-channel web3" style="width: 100%; justify-content: center;">
-      🚀 核验交易并触发下载 (2.5MB ZIP)
+      <span class="zh-only">🚀 核验交易并触发下载</span>
+      <span class="en-only">🚀 Verify TxHash &amp; Download ZIP</span>
     </button>
 
     <div id="statusMsg" class="status-msg"></div>
@@ -1495,6 +1689,68 @@ let currentPrice = 49;
 let currentTier = 'master';
 const MERCHANT_ADDRESS = "0x240C74A953Fc04Fe8cD713c68b53e94d9b449F8C";
 
+const SKU_FILES = {
+  standard: { file: "downloads/Reality_Sovereignty_Complete_Bundle.zip", name: "Reality_Sovereignty_Complete_Bundle.zip", labelZh: "《现实主权》标准阅读版 (3.2MB ZIP)", labelEn: "Reality Sovereignty Standard Bundle (3.2MB ZIP)" },
+  master: { file: "downloads/Reality_Sovereignty_Complete_Bundle.zip", name: "Reality_Sovereignty_Complete_Bundle.zip", labelZh: "《现实主权》极客终身合辑 (3.2MB ZIP)", labelEn: "Reality Sovereignty Master Bundle (3.2MB ZIP)" },
+  advisory: { file: "downloads/Reality_Sovereignty_Complete_Bundle.zip", name: "Reality_Sovereignty_Complete_Bundle.zip", labelZh: "1v1 架构咨询预付 + 全量资料包", labelEn: "1v1 Advisory Retainer + Complete Bundle" },
+  solofoundry: { file: "downloads/SoloFoundry_Release_v1.0.zip", name: "SoloFoundry_Release_v1.0.zip", labelZh: "SoloFoundry 一人公司工具包", labelEn: "SoloFoundry Founder Config Kit" },
+  privaterag: { file: "downloads/PrivateRAG_Release_v1.0.zip", name: "PrivateRAG_Release_v1.0.zip", labelZh: "PrivateRAG 本地私有知识库", labelEn: "PrivateRAG Local Knowledge Engine" },
+  handdrawn: { file: "downloads/HandDrawn_Video_Factory_v1.0.zip", name: "HandDrawn_Video_Factory_v1.0.zip", labelZh: "纯白手绘视频自动化工厂", labelEn: "Hand-Drawn Video Automation Kit" },
+  cbt: { file: "downloads/CBT_Cognitive_Resilience_OS_v1.0.zip", name: "CBT_Cognitive_Resilience_OS_v1.0.zip", labelZh: "CBT 认知韧性操作系统", labelEn: "CBT Cognitive Resilience OS" },
+  dopamine: { file: "downloads/Dopamine_Reset_OS_v1.0.zip", name: "Dopamine_Reset_OS_v1.0.zip", labelZh: "21天多巴胺重置协议", labelEn: "21-Day Dopamine Reset OS" },
+  metabolic: { file: "downloads/Metabolic_Longevity_Protocol_v1.0.zip", name: "Metabolic_Longevity_Protocol_v1.0.zip", labelZh: "代谢抗炎与长寿追踪系统", labelEn: "Metabolic Longevity Tracker OS" },
+  bluefruit: { file: "downloads/HandDrawn_Video_Factory_v1.0.zip", name: "HandDrawn_Video_Factory_v1.0.zip", labelZh: "蓝果短剧支持 + 视频模板包", labelEn: "BlueFruit Support + Video Templates" }
+};
+
+function getLang() {
+  return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+}
+
+function updateDynamicPlaceholders() {
+  const isEn = getLang() === 'en';
+  const cnyInput = document.getElementById('cnyRefInput');
+  const txInput = document.getElementById('txHashInput');
+  if (cnyInput) cnyInput.placeholder = isEn ? 'Enter email, WeChat ID, or last 4 digits of transfer (min 3 chars)' : '填写付款备注邮箱 / 微信号 / 订单后4位 (至少3位)';
+  if (txInput) txInput.placeholder = isEn ? 'Paste 0x... EVM transaction hash to unlock' : '粘贴链上交易哈希 0x... 秒级提取';
+  const sku = SKU_FILES[currentTier] || SKU_FILES.master;
+  const lbl = document.getElementById('modalSkuLabel');
+  if (lbl) lbl.innerText = isEn ? sku.labelEn : sku.labelZh;
+}
+
+function toggleLang() {
+  const next = getLang() === 'en' ? 'zh' : 'en';
+  document.documentElement.setAttribute('data-lang', next);
+  document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
+  try { localStorage.setItem('psyverse_pay_lang', next); } catch(e) {}
+  updateDynamicPlaceholders();
+}
+
+(function initAttribution() {
+  updateDynamicPlaceholders();
+  try {
+    const src = new URLSearchParams(location.search).get('src');
+    if (src) {
+      document.querySelectorAll('a[data-attr-link]').forEach((a) => {
+        const u = new URL(a.href);
+        if (!u.searchParams.has('src')) {
+          u.searchParams.set('src', src);
+          a.href = u.toString();
+        }
+      });
+    }
+  } catch(e) {}
+})();
+
+function triggerSkuDownload(tier) {
+  const sku = SKU_FILES[tier] || SKU_FILES.master;
+  const dl = document.createElement('a');
+  dl.href = sku.file;
+  dl.download = sku.name;
+  document.body.appendChild(dl);
+  dl.click();
+  document.body.removeChild(dl);
+}
+
 // 国内扫码支付弹窗 (微信 / 支付宝)
 function switchCnyTab(tab) {
   const wechatBox = document.getElementById('wechatQrWrapper');
@@ -1502,6 +1758,7 @@ function switchCnyTab(tab) {
   const wechatBtn = document.getElementById('tabWechatBtn');
   const alipayBtn = document.getElementById('tabAlipayBtn');
   const desc = document.getElementById('wechatModalDesc');
+  const isEn = getLang() === 'en';
   if (tab === 'alipay') {
     wechatBox.style.display = 'none';
     alipayBox.style.display = 'inline-block';
@@ -1510,7 +1767,7 @@ function switchCnyTab(tab) {
     alipayBtn.style.background = 'rgba(22, 119, 255, 0.25)';
     alipayBtn.style.borderColor = '#1677ff';
     alipayBtn.style.color = '#58a6ff';
-    desc.innerText = '支付宝扫描下方收款码即可完成付款，支持储蓄卡/余额宝/花呗。';
+    desc.innerText = isEn ? 'Scan with Alipay to complete payment.' : '支付宝扫描下方收款码即可完成付款，支持储蓄卡/余额宝/花呗。';
   } else {
     alipayBox.style.display = 'none';
     wechatBox.style.display = 'inline-block';
@@ -1519,14 +1776,19 @@ function switchCnyTab(tab) {
     wechatBtn.style.color = 'var(--accent-green)';
     alipayBtn.style.background = 'rgba(22, 119, 255, 0.08)';
     alipayBtn.style.borderColor = 'rgba(22, 119, 255, 0.2)';
-    desc.innerText = '微信扫描下方收款码即可完成付款，支持零钱或绑定银行卡。';
+    desc.innerText = isEn ? 'Scan with WeChat Pay to complete payment.' : '微信扫描下方收款码即可完成付款，支持零钱或绑定银行卡。';
   }
 }
 
-function openWechatModal(cny, title) {
+function openWechatModal(cny, title, tier) {
+  currentTier = tier || 'master';
+  const isEn = getLang() === 'en';
   document.getElementById('wechatModalAmount').innerText = `¥${cny} CNY`;
-  document.getElementById('wechatModalDesc').innerText = `您正在订购：${title}。请扫描下方收款码完成付款，支持微信支付与支付宝。`;
+  document.getElementById('wechatModalDesc').innerText = isEn
+    ? `Order: ${title}. Scan below with WeChat Pay or Alipay.`
+    : `您正在订购：${title}。请扫描下方收款码完成付款，支持微信支付与支付宝。`;
   switchCnyTab('wechat');
+  updateDynamicPlaceholders();
   document.getElementById('wechatModal').classList.add('active');
 }
 
@@ -1535,13 +1797,20 @@ function closeWechatModal() {
 }
 
 function confirmWechatPaid() {
-  alert("🎉 感谢您的支持！正在为您启动 2.5MB 全量典藏包下载通道...\n\n若有任何疑问或需要加入读者私享社群，请私信推特 @TrustlessX！");
-  const dl = document.createElement('a');
-  dl.href = "downloads/Reality_Sovereignty_Complete_Bundle.zip";
-  dl.download = "Reality_Sovereignty_Complete_Bundle.zip";
-  document.body.appendChild(dl);
-  dl.click();
-  document.body.removeChild(dl);
+  const isEn = getLang() === 'en';
+  const ref = (document.getElementById('cnyRefInput').value || '').trim();
+  if (ref.length < 3) {
+    alert(isEn
+      ? "Please enter your payment memo (email, WeChat ID, or last 4 digits of transfer) before downloading."
+      : "请先填写您在转账时备注的微信号、接收邮箱或订单后4位（至少3个字符），以便核对履约！");
+    document.getElementById('cnyRefInput').focus();
+    return;
+  }
+  const sku = SKU_FILES[currentTier] || SKU_FILES.master;
+  alert(isEn
+    ? `🎉 Verified reference (${ref})! Downloading ${sku.labelEn}...\n\nNeed help or community access? DM @TrustlessX or email gewenbo888@gmail.com.`
+    : `🎉 感谢支持（备注凭证: ${ref}）！正在启动 ${sku.labelZh} 下载...\n\n如有疑问请私信推特 @TrustlessX 或邮件 gewenbo888@gmail.com。`);
+  triggerSkuDownload(currentTier);
   closeWechatModal();
 }
 
@@ -1550,6 +1819,7 @@ function openWeb3Modal(price, tier) {
   currentPrice = price;
   currentTier = tier || 'master';
   document.getElementById('modalAmount').innerText = `${price} USDT / USDC`;
+  updateDynamicPlaceholders();
   document.getElementById('web3Modal').classList.add('active');
   resetWeb3Status();
 }
@@ -1566,19 +1836,23 @@ function resetWeb3Status() {
 }
 
 function copyAddr() {
+  const isEn = getLang() === 'en';
   navigator.clipboard.writeText(MERCHANT_ADDRESS);
-  alert("✅ 收款地址 (0x240C74A953Fc04Fe8cD713c68b53e94d9b449F8C / gewenbo.eth) 已复制到剪贴板！");
+  alert(isEn
+    ? "✅ Copied EVM address (0x240C74A953Fc04Fe8cD713c68b53e94d9b449F8C / gewenbo.eth)"
+    : "✅ 收款地址 (0x240C74A953Fc04Fe8cD713c68b53e94d9b449F8C / gewenbo.eth) 已复制到剪贴板！");
 }
 
 function copyText(text, label) {
+  const isEn = getLang() === 'en';
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(text).then(() => {
-      alert(`✅ ${label}已成功复制到剪贴板：\n${text}`);
+      alert(isEn ? `✅ Copied ${label}:\n${text}` : `✅ ${label}已成功复制到剪贴板：\n${text}`);
     }).catch(() => {
-      prompt("请复制：", text);
+      prompt(isEn ? "Copy:" : "请复制：", text);
     });
   } else {
-    prompt("请复制：", text);
+    prompt(isEn ? "Copy:" : "请复制：", text);
   }
 }
 
@@ -1592,15 +1866,18 @@ const EVM_CHAINS = {
 const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 
 async function payWithWallet() {
+  const isEn = getLang() === 'en';
   const status = document.getElementById('statusMsg');
   if (typeof window.ethereum === 'undefined') {
-    alert("检测到未安装 Web3 浏览器钱包插件。\n请使用手机钱包或外部钱包向 gewenbo.eth 转账 USDC/USDT，并复制交易哈希 (TxHash) 进行验单！");
+    alert(isEn
+      ? "No browser Web3 wallet detected. Please send USDC/USDT to gewenbo.eth from your mobile or hardware wallet, then paste the TxHash below."
+      : "检测到未安装 Web3 浏览器钱包插件。\n请使用手机钱包或外部钱包向 gewenbo.eth 转账 USDC/USDT，并复制交易哈希 (TxHash) 进行验单！");
     return;
   }
   try {
     status.className = "status-msg loading";
     status.style.display = "block";
-    status.innerText = "正在请求钱包连接授权...";
+    status.innerText = isEn ? "Requesting wallet connection..." : "正在请求钱包连接授权...";
     const provider = new ethers.providers.Web3Provider(window.ethereum);
     await provider.send("eth_requestAccounts", []);
     const signer = provider.getSigner();
@@ -1609,7 +1886,9 @@ async function payWithWallet() {
     const chainCfg = EVM_CHAINS[net.chainId];
     if (!chainCfg) {
       status.className = "status-msg";
-      alert(`当前网络 ChainID ${net.chainId} 暂未内置 USDC 合约，请切换到 Base (8453) / Arbitrum (42161) / Polygon (137) / Optimism (10) / Ethereum (1)，或手动转账后粘贴 TxHash 验单。`);
+      alert(isEn
+        ? `ChainID ${net.chainId} is not configured for direct USDC transfer. Please switch to Base (8453), Arbitrum (42161), Polygon (137), Optimism (10), or Ethereum (1).`
+        : `当前网络 ChainID ${net.chainId} 暂未内置 USDC 合约，请切换到 Base (8453) / Arbitrum (42161) / Polygon (137) / Optimism (10) / Ethereum (1)，或手动转账后粘贴 TxHash 验单。`);
       return;
     }
 
@@ -1620,16 +1899,20 @@ async function payWithWallet() {
       signer
     );
     const atomicAmount = ethers.BigNumber.from(String(Math.round(currentPrice * 1000000)));
-    status.innerText = `已连接 ${chainCfg.name} (${userAddr.slice(0, 6)}...${userAddr.slice(-4)})，请在钱包确认转账 ${currentPrice} USDC 至 gewenbo.eth...`;
+    status.innerText = isEn
+      ? `Connected ${chainCfg.name} (${userAddr.slice(0, 6)}...${userAddr.slice(-4)}). Confirm ${currentPrice} USDC transfer to gewenbo.eth...`
+      : `已连接 ${chainCfg.name} (${userAddr.slice(0, 6)}...${userAddr.slice(-4)})，请在钱包确认转账 ${currentPrice} USDC 至 gewenbo.eth...`;
 
     const tx = await usdcContract.transfer(MERCHANT_ADDRESS, atomicAmount);
-    status.innerText = `交易已广播！哈希: ${tx.hash.slice(0, 14)}... 等待区块确认...`;
+    status.innerText = isEn
+      ? `Tx broadcast: ${tx.hash.slice(0, 14)}... Waiting for confirmation...`
+      : `交易已广播！哈希: ${tx.hash.slice(0, 14)}... 等待区块确认...`;
     document.getElementById('txHashInput').value = tx.hash;
     await tx.wait(1);
     await verifyAndDownload();
   } catch (err) {
     status.className = "status-msg";
-    alert("钱包交互取消或出错: " + (err.message || err));
+    alert((isEn ? "Wallet error or cancelled: " : "钱包交互取消或出错: ") + (err.message || err));
   }
 }
 
@@ -1644,17 +1927,20 @@ async function rpcCall(rpcUrl, method, params) {
 }
 
 async function verifyAndDownload() {
+  const isEn = getLang() === 'en';
   const tx = document.getElementById('txHashInput').value.trim();
   const status = document.getElementById('statusMsg');
 
   if (!/^0x[a-fA-F0-9]{64}$/.test(tx)) {
-    alert("请输入有效的 66 位以太坊/EVM 交易哈希 (0x...)");
+    alert(isEn ? "Please enter a valid 66-character EVM transaction hash (0x...)." : "请输入有效的 66 位以太坊/EVM 交易哈希 (0x...)");
     return;
   }
 
   status.className = "status-msg loading";
   status.style.display = "block";
-  status.innerText = "正在并发核验 5 条主网 (Base / Arbitrum / Polygon / Optimism / Ethereum) 链上凭证...";
+  status.innerText = isEn
+    ? "Verifying on 5 EVM mainnets (Base / Arbitrum / Polygon / Optimism / Ethereum)..."
+    : "正在并发核验 5 条主网 (Base / Arbitrum / Polygon / Optimism / Ethereum) 链上凭证...";
 
   const targetAddr = MERCHANT_ADDRESS.toLowerCase();
   const minAtomic = BigInt(Math.round(currentPrice * 1000000));
@@ -1694,7 +1980,9 @@ async function verifyAndDownload() {
     }
   } catch (err) {
     status.className = "status-msg";
-    status.innerHTML = `❌ 链上 RPC 查询异常：${err.message}。请稍后重试或联系 gewenbo888@gmail.com。`;
+    status.innerHTML = isEn
+      ? `❌ RPC verification error: ${err.message}. Retry shortly or email gewenbo888@gmail.com.`
+      : `❌ 链上 RPC 查询异常：${err.message}。请稍后重试或联系 gewenbo888@gmail.com。`;
     return;
   }
 
@@ -1702,20 +1990,20 @@ async function verifyAndDownload() {
     status.className = "status-msg";
     status.style.display = "block";
     status.style.color = "#f87171";
-    status.innerHTML = `❌ 未在 5 条主网检测到向 <b>gewenbo.eth</b> 支付满 $${currentPrice} USDC/USDT 的已确认交易。请确认交易已上链且收款地址为 ${MERCHANT_ADDRESS}。`;
+    status.innerHTML = isEn
+      ? `❌ No confirmed >= $${currentPrice} USDC/USDT transfer to <b>gewenbo.eth</b> (${MERCHANT_ADDRESS}) found across the 5 mainnets.`
+      : `❌ 未在 5 条主网检测到向 <b>gewenbo.eth</b> 支付满 $${currentPrice} USDC/USDT 的已确认交易。请确认交易已上链且收款地址为 ${MERCHANT_ADDRESS}。`;
     return;
   }
 
+  const sku = SKU_FILES[currentTier] || SKU_FILES.master;
   status.className = "status-msg success";
   status.style.display = "block";
-  status.innerHTML = `🎉 <b>${matchedChain} 链上确权成功 (${paidDisplay})！</b> 感谢对现实主权与一人工业的支持。<br>正在为您启动 2.5MB 全量典藏包下载...`;
+  status.innerHTML = isEn
+    ? `🎉 <b>Verified on ${matchedChain} (${paidDisplay})!</b> Starting download for ${sku.labelEn}...`
+    : `🎉 <b>${matchedChain} 链上确权成功 (${paidDisplay})！</b> 感谢支持，正在启动 ${sku.labelZh} 下载...`;
 
-  const dl = document.createElement('a');
-  dl.href = "downloads/Reality_Sovereignty_Complete_Bundle.zip";
-  dl.download = "Reality_Sovereignty_Complete_Bundle.zip";
-  document.body.appendChild(dl);
-  dl.click();
-  document.body.removeChild(dl);
+  triggerSkuDownload(currentTier);
 }
 
 // 键盘 ESC 退出弹窗

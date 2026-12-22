@@ -1,9 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en" data-lang="zh">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>戈文波 (Gewenbo) 官方统一收款通道 | Official Payment & Settlement Hub</title>
+<title>Gewenbo Official Payment &amp; Settlement Hub | 戈文波官方统一收款通道</title>
+<script>
+(function(){
+  try {
+    var p = new URLSearchParams(location.search);
+    var ql = p.get('lang');
+    var saved = localStorage.getItem('psyverse_pay_lang');
+    var nav = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    var lang = (ql === 'en' || ql === 'zh') ? ql : ((saved === 'en' || saved === 'zh') ? saved : nav);
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  } catch(e) {}
+})();
+</script>
 <link rel="canonical" href="https://psyverse.fun/payment" />
 <meta property="og:title" content="戈文波 (Gewenbo) 官方统一收款通道 | Official Payment &amp; Settlement Hub" />
 <meta property="og:description" content="戈文波 (Gewenbo / gewenbo.eth) 官方统一收款通道与结算身份协议。纯收款方式展示，无商业产品混杂，提供微信支付、以太坊多链Web3与PayPal全球结算方式，支持AI智能体机器读取。" />
@@ -415,6 +428,19 @@ footer a:hover {
   opacity: 1;
   transform: translateY(0);
 }
+html[data-lang="en"] .zh-only { display: none !important; }
+html[data-lang="zh"] .en-only { display: none !important; }
+.lang-toggle-btn {
+  padding: 5px 12px;
+  background: rgba(201, 162, 75, 0.14);
+  border: 1px solid var(--line-strong);
+  color: var(--gold-bright);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.lang-toggle-btn:hover { background: var(--gold); color: #000; }
 </style>
 </head>
 <body>
@@ -423,22 +449,35 @@ footer a:hover {
 
   <!-- Header -->
   <header>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+      <a href="https://psyverse.fun/" style="color:var(--gold-bright); font-family:var(--mono); font-size:0.82rem; text-decoration:none;">← PSYVERSE</a>
+      <button type="button" class="lang-toggle-btn" onclick="toggleLang()">EN / 中文</button>
+    </div>
     <div class="badge-tag">
       <span class="badge-dot"></span>
       VERIFIED FINANCIAL IDENTITY · OFFICIAL PAYMENT HUB
     </div>
-    <h1>戈文波 官方统一收款通道</h1>
-    <p class="subtitle">Official Settlement & Payment Gateway · For Humans & AI Agents</p>
+    <h1>
+      <span class="zh-only">戈文波 官方统一收款通道</span>
+      <span class="en-only">Gewenbo · Official Settlement Hub</span>
+    </h1>
+    <p class="subtitle">Official Settlement &amp; Payment Gateway · For Humans &amp; AI Agents</p>
   </header>
 
   <!-- Clear separation notice -->
   <div class="notice-box">
     <div style="font-size: 1.3rem;">⚡</div>
     <div>
-      <strong>纯收款结算凭据声明：</strong>
-      本页面为戈文波（Gewenbo / TrustlessX / <code>gewenbo.eth</code>）公开的<strong>唯一官方独立收款与清算接口</strong>。
-      本页面<strong>仅包含收款方式与身份凭证，不包含任何售卖商品、定价或电商捆绑</strong>。
-      专供商务合作打赏、项目研发结算、以及自主智能体（AI Agents / Hermes / OMP / Pi）进行自动化对账确权。
+      <span class="zh-only">
+        <strong>纯收款结算凭据声明：</strong>
+        本页面为戈文波（Gewenbo / TrustlessX / <code>gewenbo.eth</code>）公开的<strong>唯一官方独立收款与清算接口</strong>。
+        本页面<strong>仅包含收款方式与身份凭证，不包含任何售卖商品、定价或电商捆绑</strong>。
+        专供商务合作打赏、项目研发结算、以及自主智能体（AI Agents / Hermes / OMP / Pi）进行自动化对账确权。
+      </span>
+      <span class="en-only">
+        <strong>Pure Settlement Identity (No Product Bundling):</strong>
+        This is the canonical payment identity endpoint for Gewenbo (TrustlessX / <code>gewenbo.eth</code>). It contains <strong>only verified payment rails</strong> for consulting retainers, sponsorships, and autonomous AI agent settlement — with 0% platform cut. Looking for digital books or dev kits? Visit <a href="https://psyverse.fun/pay" style="color:var(--gold-bright);">psyverse.fun/pay</a> or <a href="https://sovereign-ai.psyverse.fun" style="color:var(--gold-bright);">sovereign-ai.psyverse.fun</a>.
+      </span>
     </div>
   </div>
 
@@ -569,7 +608,8 @@ footer a:hover {
       </div>
 
       <button class="action-btn" onclick="copyText('0x240C74A953Fc04Fe8cD713c68b53e94d9b449F8C')">
-        一键复制 EVM 链上收款地址
+        <span class="zh-only">一键复制 EVM 链上收款地址</span>
+        <span class="en-only">Copy Unified EVM Address</span>
       </button>
     </div>
 
@@ -615,7 +655,8 @@ footer a:hover {
       </div>
 
       <a href="https://paypal.me/gewenbo888" target="_blank" rel="noopener noreferrer" class="action-btn">
-        前往 PayPal 立即付款 ↗
+        <span class="zh-only">前往 PayPal 立即付款 ↗</span>
+        <span class="en-only">Pay via PayPal.Me ↗</span>
       </a>
     </div>
 
@@ -728,6 +769,13 @@ function copyText(txt) {
 function copyJsonPayload() {
   const code = document.getElementById('jsonContent').innerText;
   copyText(code);
+}
+function toggleLang() {
+  const cur = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+  const next = cur === 'en' ? 'zh' : 'en';
+  document.documentElement.setAttribute('data-lang', next);
+  document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
+  try { localStorage.setItem('psyverse_pay_lang', next); } catch(e) {}
 }
 </script>
 
