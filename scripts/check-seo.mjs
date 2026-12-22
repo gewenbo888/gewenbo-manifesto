@@ -77,6 +77,8 @@ for (const [index, item] of list.itemListElement.entries()) {
   assert.equal(item.position, index + 1);
   assert.ok(guide.includes('](' + item.url + ')'), item.url);
 }
+// BlueFruit links to this section from its footer and bilingual source guide.
+assert.equal([...read('pay.html').matchAll(/\bid="arsenal"/g)].length, 1, root + 'pay#arsenal');
 const publisherId = root + '#organization';
 for (const file of ['index', 'worlds', 'atlas', 'studio', 'shot-checker', 'sovereignty']) {
   assert.equal(linkedData(read(file + '.html')).publisher['@id'], publisherId, file);
