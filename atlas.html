@@ -1023,6 +1023,7 @@ const PSYVERSE_MAP = {
   'sprint.psyverse.fun': 'sprintpulse-x402',
   'statement.psyverse.fun': 'statementpulse-x402',
   'basesignal.psyverse.fun': 'basesignal-x402',
+  'replay.psyverse.fun': 'replaypulse-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -1122,7 +1123,7 @@ const categoryProjects = {
     'namescope-x402', 'depguard-x402', 'mailpulse-x402', 'cloudpulse-x402',
     'schemapulse-x402', 'asc-config-x402', 'errorpulse-x402', 'triagepulse-x402',
     'consentpulse-x402', 'canaryhook-x402', 'cvepulse-x402', 'docpulse-x402',
-    'sprintpulse-x402', 'statementpulse-x402',
+    'sprintpulse-x402', 'statementpulse-x402', 'replaypulse-x402',
   ],
   'Data & Research': [
     'hypothesis-protocol', 'global-atlas-lake', 'y-haplogroups', 'gear-rank',
@@ -1182,6 +1183,7 @@ const keywords = {
   'sprintpulse-x402': '敏捷 冲刺 迭代 速率 周期 DORA 阻塞 依赖图 负载分配 sprint velocity cycle time blocker graph',
   'statementpulse-x402': '银行流水 对账 财务 记账 复式记账 CSV OFX QBO QIF MT940 camt.053 Stripe 手续费 bank statement reconciliation ledger',
   'basesignal-x402': 'Base DeFi 信号 巨鲸 USDC eth_getLogs 付款前审计 ETH ONDO KAITO DEGEN AERO VIRTUAL receiver audit whale flow',
+  'replaypulse-x402': '工作流 重试 回放 幂等 重复扣款 追踪 审计 workflow replay retry idempotency duplicate effect diff fixtures temporal langgraph',
 };
 
 function normalizeSearch(text) {
@@ -1412,6 +1414,7 @@ const TITLE_OVERRIDES = {
   'sprintpulse-x402': 'SprintPulse x402 · 零依赖敏捷冲刺速率预测、DORA 交付周期分位数与依赖阻塞图负载分配 ($0.002–$0.003 Base USDC)',
   'statementpulse-x402': 'StatementPulse x402 · 零依赖多格式银行流水 (CSV/OFX/QBO/MT940/camt.053) 标准化、3轮发票对账与复式记账导出 ($0.002–$0.003 Base USDC)',
   'basesignal-x402': 'BaseSignal x402 · Base DeFi 实时交易信号、USDC 巨鲸链上流向与付款前收款地址安全审计 ($0.002 Base USDC)',
+  'replaypulse-x402': 'ReplayPulse x402 · 确定性工作流重试/回放轨迹审计、重复副作用与基准漂移对比 ($0.002–$0.003 Base USDC)',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
