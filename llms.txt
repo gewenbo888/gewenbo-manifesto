@@ -10,16 +10,19 @@
 - [双语正文摘录 / Bilingual reading copy](https://psyverse.fun/llms-full.txt)
 - [项目全图 / Project atlas](https://psyverse.fun/atlas#guide): 优先使用各个项目的原始页面核对功能、版本与发布状态。Consult each project’s own pages for features, releases and status.
 
-## 项目与工具 / Projects and tools
+## 七个核心项目 / Seven core projects
 
 - [AI for Potential · 繁星计划](https://potential.psyverse.fun/): 旗舰项目。从真实经历里发现能力线索，用小实验验证，再回顾结果。Psyverse’s flagship helps you explore your strengths through small experiments and reflection. [English](https://potential.psyverse.fun/?lang=en) · [使用与隐私说明 / Guide and privacy](https://potential.psyverse.fun/llms.txt)
 - [AI for Money](https://ai-for-money.psyverse.fun/): 选择一个 AI 项目，按交付物和验收条件记录成本与实际收支。 Choose an AI project, define what to deliver and record actual costs and income.
 - [蓝果短剧 · BlueFruit AI Drama](https://bluefruit.psyverse.fun/): 观看《万劫不灭道》分镜样片，读剧集文稿，试用竖屏分镜模板。 Watch the storyboard episodes, read the scripts and try vertical video templates.
 - [AI for Sovereignty · 个人主权](https://sovereignty.psyverse.fun/): 从《晚饭以后》想一想，一件事值不值得继续，谁来决定？ Read After Dinner and consider who decides whether something is worth pursuing.
-- [Meaning Engine · 意义引擎](https://meaning.psyverse.fun/): 换三个视角重读同一个故事，或用自己的经历探索叙事与价值。 Explore the same story through three lenses or map a moment from your own life.
 - [Psyverse Platforms](https://platforms.psyverse.fun/): 按类别查找发布渠道，查看核验状态和对应的公开页面。 Find publishing channels by category and check what evidence supports each listing.
 - [Psyverse Studio](https://psyverse.fun/studio): 按类别浏览作品和创作者主页，回到原平台观看、收听或阅读。 Find works and creator channels by category, with direct links to their original platforms.
 - [Psyverse Continuity](https://github.com/gewenbo888/psyverse-continuity): 下载开源任务卡，用模拟数据在离线环境演练工作流恢复。 Download the open-source task cards and rehearse workflow recovery offline with sample data.
+
+## 相关工具 / Related tools
+
+- [Meaning Engine · 意义引擎](https://meaning.psyverse.fun/): 换三个视角重读同一个故事，或用自己的经历探索叙事与价值。 Explore the same story through three lenses or map a moment from your own life.
 - [分镜校对 / Shot Timing Checker](https://psyverse.fun/shot-checker): 按镜号对照两份 CSV，以整数毫秒核对时间，在本地导出 TXT。Compare two CSV files by shot ID and export a timing report locally.
 
 ## 从同一个故事读起 / One story, two projects

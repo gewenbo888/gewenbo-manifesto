@@ -208,8 +208,8 @@ html[data-lang="en"] .flagship-intro .en { font-size: inherit; }
 @media (min-width: 681px) {
   .mission-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 4px; }
 }
-@media (min-width: 1120px) {
-  .mission-projects { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 961px) {
+  .mission-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .mission-projects a { display: grid; align-content: start; gap: 5px; padding: 18px 0; border-top: 1px solid var(--line); }
 .mission-projects strong { color: var(--gold); font: 500 19px/1.5 var(--reading); }

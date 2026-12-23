@@ -8,7 +8,7 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Psyverse site guide" />
 <meta property="og:url" content="https://psyverse.fun/atlas" />
 <meta name="twitter:title" content="Psyverse Atlas · 繁星会项目全图" />
-<meta name="twitter:description" content="繁星会项目全图，按用途浏览九个重点项目，搜索站点、筛选类别并查看可用的访问统计。Explore nine Psyverse projects, then search the wider directory by topic." />
+<meta name="twitter:description" content="繁星会项目全图，按用途浏览七个核心项目，搜索站点、筛选类别并查看可用的访问统计。Explore seven core Psyverse projects, then search the wider directory by topic." />
 <meta name="twitter:image" content="https://psyverse.fun/og.png" />
 <meta name="twitter:url" content="https://psyverse.fun/atlas" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -19,7 +19,7 @@
   "@id": "https://psyverse.fun/atlas#page",
   "url": "https://psyverse.fun/atlas",
   "name": "Psyverse Atlas · 繁星会项目全图",
-  "description": "繁星会项目全图，按用途浏览九个重点项目，搜索站点、筛选类别并查看可用的访问统计。Explore nine Psyverse projects, then search the wider directory by topic.",
+  "description": "繁星会项目全图，按用途浏览七个核心项目，搜索站点、筛选类别并查看可用的访问统计。Explore seven core Psyverse projects, then search the wider directory by topic.",
   "image": "https://psyverse.fun/og.png",
   "isPartOf": {
     "@id": "https://psyverse.fun/#website",
@@ -88,8 +88,8 @@
   "mainEntity": {
     "@type": "ItemList",
     "@id": "https://psyverse.fun/atlas#guide",
-    "name": "九个重点项目 · Nine featured projects",
-    "numberOfItems": 9,
+    "name": "七个核心项目 · Seven core projects",
+    "numberOfItems": 7,
     "itemListElement": [
       {
         "@type": "ListItem",
@@ -100,48 +100,36 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Psyverse · 繁星永恒会",
-        "url": "https://psyverse.fun/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
         "name": "AI for Money",
         "url": "https://ai-for-money.psyverse.fun/"
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 3,
         "name": "蓝果短剧 · BlueFruit AI Drama",
         "url": "https://bluefruit.psyverse.fun/"
       },
       {
         "@type": "ListItem",
-        "position": 5,
+        "position": 4,
         "name": "AI for Sovereignty · 个人主权",
         "url": "https://sovereignty.psyverse.fun/"
       },
       {
         "@type": "ListItem",
-        "position": 6,
-        "name": "Meaning Engine · 意义引擎",
-        "url": "https://meaning.psyverse.fun/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 7,
+        "position": 5,
         "name": "Psyverse Platforms",
         "url": "https://platforms.psyverse.fun/"
       },
       {
         "@type": "ListItem",
-        "position": 8,
+        "position": 6,
         "name": "Psyverse Studio",
         "url": "https://psyverse.fun/studio"
       },
       {
         "@type": "ListItem",
-        "position": 9,
+        "position": 7,
         "name": "Psyverse Continuity",
         "url": "https://github.com/gewenbo888/psyverse-continuity"
       }
@@ -149,9 +137,9 @@
   }
 }
 </script>
-<meta name="description" content="繁星会项目全图，按用途浏览九个重点项目，搜索站点、筛选类别并查看可用的访问统计。Explore nine Psyverse projects, then search the wider directory by topic." />
+<meta name="description" content="繁星会项目全图，按用途浏览七个核心项目，搜索站点、筛选类别并查看可用的访问统计。Explore seven core Psyverse projects, then search the wider directory by topic." />
 <meta property="og:title" content="Psyverse Atlas · 繁星会项目全图" />
-<meta property="og:description" content="繁星会项目全图，按用途浏览九个重点项目，搜索站点、筛选类别并查看可用的访问统计。Explore nine Psyverse projects, then search the wider directory by topic." />
+<meta property="og:description" content="繁星会项目全图，按用途浏览七个核心项目，搜索站点、筛选类别并查看可用的访问统计。Explore seven core Psyverse projects, then search the wider directory by topic." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://psyverse.fun/og.png" />
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
@@ -345,6 +333,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 120px 32px 80px; }
 .project-guide summary:hover, .project-guide a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .project-guide ol { list-style: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 40px; padding: 6px 0; }
 .project-guide li { border-top: 1px solid var(--line); padding-block: 15px; }
+.project-guide li:first-child { grid-column: 1 / -1; }
 .project-guide li span { display: block; margin-top: 4px; }
 .project-guide a { color: var(--gold-deep); font-size: 17px; font-weight: 500; }
 .project-guide a::after { content: " →"; }
@@ -667,14 +656,11 @@ footer a:hover { color: var(--gold); }
     <span class="en" lang="en">Find a tool for your next project, read the original essays or explore finished work.</span>
   </p>
   <details class="project-guide" id="guide">
-    <summary><span class="cn">九个重点项目，按用途选入口</span> <span class="en">Nine featured projects and where to start</span></summary>
+    <summary><span class="cn">七个核心项目，按用途选入口</span> <span class="en">Seven core projects and where to start</span></summary>
     <ol>
       <li><a href="https://potential.psyverse.fun/">AI for Potential · 繁星计划</a>
         <span class="cn" lang="zh-CN">从一件亲身经历里寻找能力线索，选个小实验，回来记录实际结果。</span>
         <span class="en" lang="en">Spot a possible strength in your own story, try a small experiment and record what happened.</span></li>
-      <li><a href="/">Psyverse · 繁星永恒会</a>
-        <span class="cn" lang="zh-CN">读《源代码》十六章中英原文，从使命、真善美读到六大领域与十六愿景。</span>
-        <span class="en" lang="en">Read the sixteen chapters of Source Code, the founding manifesto of Psyverse.</span></li>
       <li><a href="https://ai-for-money.psyverse.fun/">AI for Money</a>
         <span class="cn" lang="zh-CN">选择一个 AI 项目，按交付物和验收条件记录成本与实际收支。</span>
         <span class="en" lang="en">Choose an AI project, define what to deliver and record actual costs and income.</span></li>
@@ -684,9 +670,6 @@ footer a:hover { color: var(--gold); }
       <li><a href="https://sovereignty.psyverse.fun/">AI for Sovereignty · 个人主权</a>
         <span class="cn" lang="zh-CN">从《晚饭以后》想一想，一件事值不值得继续，谁来决定？</span>
         <span class="en" lang="en">Read After Dinner and consider who decides whether something is worth pursuing.</span></li>
-      <li><a href="https://meaning.psyverse.fun/">Meaning Engine · 意义引擎</a>
-        <span class="cn" lang="zh-CN">换三个视角重读同一个故事，或用自己的经历探索叙事与价值。</span>
-        <span class="en" lang="en">Explore the same story through three lenses or map a moment from your own life.</span></li>
       <li><a href="https://platforms.psyverse.fun/">Psyverse Platforms</a>
         <span class="cn" lang="zh-CN">按类别查找发布渠道，查看核验状态和对应的公开页面。</span>
         <span class="en" lang="en">Find publishing channels by category and check what evidence supports each listing.</span></li>
@@ -730,6 +713,7 @@ footer a:hover { color: var(--gold); }
   <div>© 2026 · psyverse.fun · 全图</div>
   <div>
     <a href="/">Manifesto</a>
+    <a href="https://meaning.psyverse.fun/"><span class="cn">意义引擎</span> <span class="en">Meaning Engine</span></a>
     <a href="https://hub.psyverse.fun" target="_blank" rel="noopener">Hub</a>
     <a href="https://blog.psyverse.fun" target="_blank" rel="noopener">Blog</a>
     <a href="https://github.com/gewenbo888" target="_blank" rel="noopener">GitHub</a>
@@ -1056,10 +1040,11 @@ const projectLinks = new Map([
   ['psyverse-studio', 'https://psyverse.fun/studio'],
   ['psyverse-continuity', 'https://github.com/gewenbo888/psyverse-continuity'],
 ]);
-const featured = ['ai-for-potential', 'ai-for-money', 'bluefruit', 'ai-for-sovereignty', 'psyverse-platforms', 'psyverse-studio', 'psyverse-continuity', 'meaning-engine', 'gewenbo-manifesto'];
+const featured = ['ai-for-potential', 'ai-for-money', 'bluefruit', 'ai-for-sovereignty', 'psyverse-platforms', 'psyverse-studio', 'psyverse-continuity'];
 const GROUP_LABELS = {
   All: '全部',
   'Core': '核心项目',
+  'Psyverse': '社区与资源',
   'AI & Agents': 'AI 与智能体',
   'Business & Economy': '商业与经济',
   'Science & Technology': '科学与技术',
@@ -1072,8 +1057,9 @@ const GROUP_LABELS = {
 
 // Each registered project has one primary category. Extra topics remain searchable.
 const categoryProjects = {
-  'Core': [
-    'ai-for-potential', 'ai-for-money', 'bluefruit', 'ai-for-sovereignty', 'psyverse-studio', 'psyverse-continuity', 'gewenbo-manifesto', 'gewenbo-hub',
+  'Core': featured,
+  'Psyverse': [
+    'gewenbo-manifesto', 'gewenbo-hub',
     'gewenbo-links', 'gewenbo-blog', 'psyverse-os', 'psy-protocol-site',
     'psy-killer-apps', 'psy-civilization',
   ],
@@ -1088,7 +1074,7 @@ const categoryProjects = {
     'modelpulse-x402', 'a2apulse-x402', 'agentread-x402', 'contextdiet-x402',
   ],
   'Business & Economy': [
-    'gewenbo-store', 'psyverse-platforms', 'crypto-kol', 'chinese-crypto-kols',
+    'gewenbo-store', 'crypto-kol', 'chinese-crypto-kols',
     'saas-rank', 'intelligence-market', 'influence-os', 'future-economy',
     'positioning-theory', 'tokenmargin-radar', 'payrail-radar', 'saasstack-radar',
     'yieldpulse-x402', 'invoicemint-x402', 'pricecraft-x402', 'filingpulse-x402',
@@ -1183,7 +1169,7 @@ const keywords = {
   'ai-for-money': '赚钱 变现 收入 副业 接单 数字产品 源码 工作流 技术交付 收支测算 AI赚钱 aiformoney.fun vibeearning.fun monetization income freelance digital products workflows',
   'bluefruit': '蓝果短剧 蓝果剧场 影视 视频 剧集 科幻 幻想 样片 万劫不灭道 创作 AI短剧 blue fruit drama film fiction video',
   'gewenbo-manifesto': '繁星会 繁星永恒会 源代码 十六章 真善美 六大领域 manifesto source code',
-  'sovereign-ai': '数字产品 源码 变现 开发工具 MCP x402 developer kits',
+  'sovereign-ai': '自主搭建 AI 工具 源码 开发工具 MCP x402 developer kits',
   'litho-psyverse': '半导体 芯片 semiconductor lithography',
   'ai-tools-guide-henna': '人工智能 工具导航 AI工具',
   'prompt-vault-two-sooty': '提示词 提示工程 prompts',
@@ -1357,7 +1343,7 @@ const TITLE_OVERRIDES = {
   'cosmos-to-code': 'Cosmos to Code · 从宇宙到代码',
   'seven-tongues': 'Seven Tongues · 七语',
   'tech-cosmos': 'Tech Cosmos · 科技宇宙',
-  'sovereign-ai': 'Sovereign AI Hub · 硅基开发者变现总站',
+  'sovereign-ai': 'Sovereign AI Hub · 自主搭建与改造 AI 工具',
   'mcp-shield-x402': 'MCP Shield x402 · MCP 安全扫描',
   'tokenmargin-radar': 'TokenMargin Radar · LLM 成本雷达',
   'payrail-radar': 'PayRail Radar · 支付通道费率雷达',
@@ -1399,7 +1385,7 @@ const TITLE_OVERRIDES = {
   'consentpulse-x402': 'ConsentPulse x402 · 零密钥网站追踪像素、预同意 Cookie 泄露与 Google Consent Mode v2 合规审计官',
   'arxivpulse-x402': 'ArxivPulse x402 · 零密钥 ArXiv 论文检索、BibTeX/Obsidian 编译器与 RAG 分块预言机',
   'contextdiet-x402': 'ContextDiet x402 · 零密钥 JSON 列式压缩、RAG/日志去重与网页 Markdown/BM25 蒸馏预言机',
-  'canaryhook-x402': 'CanaryHook x402 · $0.001 x402 结算金丝雀、多平台 Webhook 验签调试与 GitHub 供应链蜜罐雷达',
+  'canaryhook-x402': 'CanaryHook x402 · 结算金丝雀、多平台 Webhook 验签调试与 GitHub 供应链蜜罐雷达',
   'gaspulse-x402': 'GasPulse x402 · Base L2 费率分位预言机、5 链 Tx 美元精算与零密钥 ERC-20 余额扫描',
   'solpulse-x402': 'SolPulse x402 · 零密钥 Solana 优先费分位预言机、Jito 小费地板与 SPL Mint 貔貅审计',
   'entitypulse-x402': 'EntityPulse x402 · 零密钥巴西 CNPJ 商事核验、全球 GLEIF LEI 与供应商 KYB 域名可信审计官',
@@ -1409,32 +1395,32 @@ const TITLE_OVERRIDES = {
   'swappulse-x402': 'SwapPulse x402 · 零密钥 Base/EVM DEX 聚合报价与可执行 Calldata、ERC-20/721 totalSupply 探针与池深度滑点预言机',
   'quantpulse-x402': 'QuantPulse x402 · 零密钥 BTC/ETH/SOL 60分钟概率预测、RSI/EMA/ATR 量化信号与恐慌贪婪/稳定币宏观周期预言机',
   'bridgepulse-x402': 'BridgePulse x402 · 零密钥跨链桥聚合比价与 Calldata (Relay/DLN/LI.FI)、稳定币脱锚雷达与收益搬砖回本计算器',
-  'sanctionpulse-x402': 'SanctionPulse x402 · 零密钥美国财政部 OFAC SDN 加密钱包/实体制裁筛查、25 目标批量 AML 与转账前合规存证 ($0.005 Base USDC)',
-  'modelpulse-x402': 'ModelPulse x402 · 零密钥 HuggingFace 开源模型显存量化精算、Pickle/开源协议体检与 OpenRouter 自建盈亏平衡点 ($0.003 Base USDC)',
-  'solswap-x402': 'SolSwap x402 · 零密钥 Solana Jupiter v1 聚合报价、无托管 VersionedTransaction 交易构建与 1x/5x/20x 滑点风控 ($0.002 Base USDC)',
-  'a2apulse-x402': 'A2APulse x402 · 零密钥 Google A2A Agent Card、MCP Server Card 与 x402 payTo 钱包防劫持跨协议体检与生成器 ($0.002 Base USDC)',
-  'appstorepulse-x402': 'AppStorePulse x402 · 零密钥 Apple App Store 产品情报、ASO 搜索饱和度排行与 1-2★ 差评痛点挖掘机 ($0.002–$0.004 Base USDC)',
-  'tonpulse-x402': 'TonPulse x402 · 零密钥 TON DEX (Ston.fi/DeDust) 聚合报价、Jetton 增发/撤权安全审计与钱包垃圾空投过滤 ($0.002–$0.003 Base USDC)',
-  'searchpulse-x402': 'SearchPulse x402 · 零密钥零膨胀 AI Web 搜索、多源科技资讯脉冲与 StackOverflow/GitHub 开发问答 ($0.002–$0.003 Base USDC)',
-  'whalepulse-x402': 'WhalePulse x402 · 零密钥 Polymarket Data API v2 聪明钱 PnL 榜、巨鲸持仓/胜率/HHI 体检与跟单共识雷达 ($0.01–$0.02 Base USDC)',
-  'fundpulse-x402': 'FundPulse x402 · 零密钥 SEC EDGAR 13F-HR 顶级机构鲸鱼持仓汇总、QoQ 增减仓差分与多基金抱团共识 ($0.01–$0.02 Base USDC)',
-  'hazardpulse-x402': 'HazardPulse x402 · 零密钥 USGS 地震目录、NASA EONET 自然灾害、NOAA 极端天气预警与 0-100 供应链半径风险评分 ($0.002–$0.003 Base USDC)',
-  'weatherpulse-x402': 'WeatherPulse x402 · 零密钥全球天气预报、US/EU AQI 空气质量、1 年历史气候异常与 0-100 出行风险评分 ($0.002–$0.003 Base USDC)',
-  'calendarpulse-x402': 'CalendarPulse x402 · 零密钥全球 110+ 国银行节假日、T+1/T+2 结算工作日求解器与 DST 全球交易所开闭市状态 ($0.001–$0.002 Base USDC)',
-  'fxpulse-x402': 'FxPulse x402 · 零密钥 ECB + 200+ 币种实时汇率换算、ISO 4217 最小精度取整、30d 波动率与美国财政部基准利率/报税汇率 ($0.001–$0.002 Base USDC)',
-  'brasilpulse-x402': 'BrasilPulse x402 · 零密钥巴西 CNPJ 企业尽调（BrasilAPI + ReceitaWS 容灾）、CEP/IBGE + Mercosul NCM 关税与央行 Selic/CDI/ISPB Pix 银行目录 ($0.001–$0.002 Base USDC)',
-  'chinapulse-x402': 'ChinaPulse x402 · 零密钥中国国家统计局宏观 (PMI/CPI/PPI/M2/GDP/海关)、实时 A 股/港股/中概行情、国务院节假日/调休时钟与 GB 32100 统一社会信用代码 KYB ($0.001–$0.002 Base USDC)',
-  'medpulse-x402': 'MedPulse x402 · 零密钥美国 CMS NPPES NPI 医疗/牙医机构核验、OpenFDA 药品标签/召回/不良反应与 ClinicalTrials.gov v2 临床试验管线 ($0.002–$0.003 Base USDC)',
-  'govpulse-x402': 'GovPulse x402 · 零密钥美国 USASpending.gov v2 联邦合同检索、12位 SAM UEI 承包商画像与 Federal Register 法规/征求意见倒计时 ($0.002–$0.003 Base USDC)',
-  'kalshipulse-x402': 'KalshiPulse x402 · 零密钥美国 CFTC Kalshi 预测市场赔率、二元 L2 订单簿 VWAP 滑点与 Polymarket 跨平台套利雷达 ($0.002–$0.005 Base USDC)',
-  'vatpulse-x402': 'VatPulse x402 · 零密钥欧盟 VIES 税号核验、ISO 13616 IBAN/BIC/SEPA 校验与欧洲央行 EuroFX B2B 反向征税发票合规 ($0.002–$0.005 Base USDC)',
-  'cvepulse-x402': 'CVEPulse x402 · 零密钥 CISA KEV 活跃利用漏洞、FIRST EPSS 30 天利用概率、NVD CVSS 与 OSV 补丁分级 ($0.002–$0.004 Base USDC)',
-  'tariffpulse-x402': 'TariffPulse x402 · 零密钥美国 USITC HTS 关税编码检索、FTA/MPF/HMF 税费、22 国最低免税额与多 SKU 落地成本分摊 ($0.002–$0.005 Base USDC)',
-  'docpulse-x402': 'DocPulse x402 · 零依赖纯 Node DOCX/XLSX 表格提取、PDF AcroForm 表单字段检查与损坏 PDF XRef 修复 ($0.002–$0.003 Base USDC)',
-  'sprintpulse-x402': 'SprintPulse x402 · 零依赖敏捷冲刺速率预测、DORA 交付周期分位数与依赖阻塞图负载分配 ($0.002–$0.003 Base USDC)',
-  'statementpulse-x402': 'StatementPulse x402 · 零依赖多格式银行流水 (CSV/OFX/QBO/MT940/camt.053) 标准化、3轮发票对账与复式记账导出 ($0.002–$0.003 Base USDC)',
-  'basesignal-x402': 'BaseSignal x402 · Base DeFi 实时交易信号、USDC 巨鲸链上流向与付款前收款地址安全审计 ($0.002 Base USDC)',
-  'replaypulse-x402': 'ReplayPulse x402 · 确定性工作流重试/回放轨迹审计、重复副作用与基准漂移对比 ($0.002–$0.003 Base USDC)',
+  'sanctionpulse-x402': 'SanctionPulse x402 · 零密钥美国财政部 OFAC SDN 加密钱包/实体制裁筛查、25 目标批量 AML 与转账前合规存证',
+  'modelpulse-x402': 'ModelPulse x402 · 零密钥 HuggingFace 开源模型显存量化精算、Pickle/开源协议体检与 OpenRouter 自建盈亏平衡点',
+  'solswap-x402': 'SolSwap x402 · 零密钥 Solana Jupiter v1 聚合报价、无托管 VersionedTransaction 交易构建与 1x/5x/20x 滑点风控',
+  'a2apulse-x402': 'A2APulse x402 · 零密钥 Google A2A Agent Card、MCP Server Card 与 x402 payTo 钱包防劫持跨协议体检与生成器',
+  'appstorepulse-x402': 'AppStorePulse x402 · 零密钥 Apple App Store 产品情报、ASO 搜索饱和度排行与 1-2★ 差评痛点挖掘机',
+  'tonpulse-x402': 'TonPulse x402 · 零密钥 TON DEX (Ston.fi/DeDust) 聚合报价、Jetton 增发/撤权安全审计与钱包垃圾空投过滤',
+  'searchpulse-x402': 'SearchPulse x402 · 零密钥零膨胀 AI Web 搜索、多源科技资讯脉冲与 StackOverflow/GitHub 开发问答',
+  'whalepulse-x402': 'WhalePulse x402 · 零密钥 Polymarket Data API v2 聪明钱 PnL 榜、巨鲸持仓/胜率/HHI 体检与跟单共识雷达',
+  'fundpulse-x402': 'FundPulse x402 · 零密钥 SEC EDGAR 13F-HR 顶级机构鲸鱼持仓汇总、QoQ 增减仓差分与多基金抱团共识',
+  'hazardpulse-x402': 'HazardPulse x402 · 零密钥 USGS 地震目录、NASA EONET 自然灾害、NOAA 极端天气预警与 0-100 供应链半径风险评分',
+  'weatherpulse-x402': 'WeatherPulse x402 · 零密钥全球天气预报、US/EU AQI 空气质量、1 年历史气候异常与 0-100 出行风险评分',
+  'calendarpulse-x402': 'CalendarPulse x402 · 零密钥全球 110+ 国银行节假日、T+1/T+2 结算工作日求解器与 DST 全球交易所开闭市状态',
+  'fxpulse-x402': 'FxPulse x402 · 零密钥 ECB + 200+ 币种实时汇率换算、ISO 4217 最小精度取整、30d 波动率与美国财政部基准利率/报税汇率',
+  'brasilpulse-x402': 'BrasilPulse x402 · 零密钥巴西 CNPJ 企业尽调（BrasilAPI + ReceitaWS 容灾）、CEP/IBGE + Mercosul NCM 关税与央行 Selic/CDI/ISPB Pix 银行目录',
+  'chinapulse-x402': 'ChinaPulse x402 · 零密钥中国国家统计局宏观 (PMI/CPI/PPI/M2/GDP/海关)、实时 A 股/港股/中概行情、国务院节假日/调休时钟与 GB 32100 统一社会信用代码 KYB',
+  'medpulse-x402': 'MedPulse x402 · 零密钥美国 CMS NPPES NPI 医疗/牙医机构核验、OpenFDA 药品标签/召回/不良反应与 ClinicalTrials.gov v2 临床试验管线',
+  'govpulse-x402': 'GovPulse x402 · 零密钥美国 USASpending.gov v2 联邦合同检索、12位 SAM UEI 承包商画像与 Federal Register 法规/征求意见倒计时',
+  'kalshipulse-x402': 'KalshiPulse x402 · 零密钥美国 CFTC Kalshi 预测市场赔率、二元 L2 订单簿 VWAP 滑点与 Polymarket 跨平台套利雷达',
+  'vatpulse-x402': 'VatPulse x402 · 零密钥欧盟 VIES 税号核验、ISO 13616 IBAN/BIC/SEPA 校验与欧洲央行 EuroFX B2B 反向征税发票合规',
+  'cvepulse-x402': 'CVEPulse x402 · 零密钥 CISA KEV 活跃利用漏洞、FIRST EPSS 30 天利用概率、NVD CVSS 与 OSV 补丁分级',
+  'tariffpulse-x402': 'TariffPulse x402 · 零密钥美国 USITC HTS 关税编码检索、FTA/MPF/HMF 税费、22 国最低免税额与多 SKU 落地成本分摊',
+  'docpulse-x402': 'DocPulse x402 · 零依赖纯 Node DOCX/XLSX 表格提取、PDF AcroForm 表单字段检查与损坏 PDF XRef 修复',
+  'sprintpulse-x402': 'SprintPulse x402 · 零依赖敏捷冲刺速率预测、DORA 交付周期分位数与依赖阻塞图负载分配',
+  'statementpulse-x402': 'StatementPulse x402 · 零依赖多格式银行流水 (CSV/OFX/QBO/MT940/camt.053) 标准化、3轮发票对账与复式记账导出',
+  'basesignal-x402': 'BaseSignal x402 · Base DeFi 实时交易信号、USDC 巨鲸链上流向与付款前收款地址安全审计',
+  'replaypulse-x402': 'ReplayPulse x402 · 确定性工作流重试/回放轨迹审计、重复副作用与基准漂移对比',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];

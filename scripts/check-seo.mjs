@@ -75,12 +75,35 @@ const directory = read('atlas.html');
 const list = linkedData(directory).mainEntity;
 const projects = hrefs(directory.split('id="guide">')[1].split('</details>')[0]).map(href => new URL(href, root).href);
 const potential = 'https://potential.psyverse.fun/';
-assert.equal(new Set(projects).size, 9);
-assert.equal(projects.length, 9);
-assert.equal(projects[0], potential);
+assert.deepEqual(projects, [
+  potential,
+  'https://ai-for-money.psyverse.fun/',
+  'https://bluefruit.psyverse.fun/',
+  'https://sovereignty.psyverse.fun/',
+  'https://platforms.psyverse.fun/',
+  root + 'studio',
+  'https://github.com/gewenbo888/psyverse-continuity',
+]);
 assert.ok(home.indexOf('class="mission-flagship"') < home.indexOf('class="mission-projects edition"'));
 assert.ok(home.includes('class="mission-flagship" href="' + potential + '"'));
 assert.equal(hrefs(home).filter(href => href === potential).length, 3);
+// Project introductions explain the mission. Prices belong on product pages.
+const promotion = /[$¥￥€£]\s*\d|\b(?:USD|CNY|HKD|USDC)\s*\d|\d\s*(?:元|美元|USDC\b)|自贩机|即时解锁|限时折扣|instant unlock/i;
+const mission = home.slice(home.indexOf('<a class="mission-flagship"')).split('<section')[0];
+const closing = home.split('class="closing edition"')[1].split('</nav>')[0];
+const footer = home.split('<footer')[1].split('</footer>')[0];
+for (const block of [mission, closing]) {
+  assert.deepEqual(hrefs(block).map(href => new URL(href, root).href), projects);
+}
+assert.doesNotMatch(footer, /sovereign-ai\.psyverse\.fun|\/pay(?:["?#/]|$)/);
+for (const [label, block] of [
+  ['Mission', mission],
+  ['Closing links', closing],
+  ['Footer links', footer],
+  ['Atlas project titles', directory.split('const TITLE_OVERRIDES = {')[1].split('};')[0]],
+]) {
+  assert.doesNotMatch(block.replace(/<[^>]*>/g, ''), promotion, label + ' contains sales copy');
+}
 assert.equal(list.numberOfItems, projects.length);
 assert.deepEqual(list.itemListElement.map(item => item.url), projects);
 for (const [index, item] of list.itemListElement.entries()) {
@@ -142,6 +165,6 @@ assert.ok(read('potential-llms.txt').includes(potential));
 for (const href of [potential, potential + '?lang=en']) {
   assert.ok(read('potential-sitemap.xml').includes('<loc>' + href + '</loc>'));
 }
-console.log('Static navigation, nine projects, publisher and independent site routes verified');
+console.log('Static navigation, seven core projects, publisher and independent site routes verified');
 
 await import('./studio.mjs');
