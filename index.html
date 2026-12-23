@@ -2735,6 +2735,11 @@ section:nth-of-type(17) { --atmo: rgba(143, 111, 43,0.06); } /* Coda       · go
   ],
   "mentions": [
     {
+      "@type": "WebApplication",
+      "name": "AI for Potential · 繁星计划",
+      "url": "https://potential.psyverse.fun/"
+    },
+    {
       "@type": "WebSite",
       "name": "AI for Money",
       "url": "https://ai-for-money.psyverse.fun/"
@@ -2873,6 +2878,18 @@ if ('serviceWorker' in navigator && ['psyverse.fun','localhost','127.0.0.1'].inc
     </div>
   </div>
   <p class="mission-statement"><span class="cn">用科学、技术和工程，解决真实的问题，<br>满足人们的需求，创造新的可能和趋势。</span><span class="en">Use science, technology, and engineering to solve real problems, meet people's needs, and create new possibilities and trends.</span></p>
+  <a class="mission-flagship" href="https://potential.psyverse.fun/" target="_blank" rel="noopener noreferrer">
+    <img class="flagship-sky" src="/assets/potential-night.webp" width="1586" height="992" alt="" loading="lazy" decoding="async">
+    <span class="flagship-copy">
+      <span class="flagship-label"><span aria-hidden="true">✦</span> <span class="cn">旗舰项目</span> <span class="en" lang="en">Flagship project</span></span>
+      <strong><span class="cn">繁星计划</span> <span class="en" lang="en">AI for Potential</span></strong>
+      <span class="flagship-intro">
+        <span class="cn">从一段经历里发现自己的长处，选一件小事试试。</span>
+        <span class="en" lang="en">Find a strength in your own story. Test it with a small experiment.</span>
+      </span>
+      <span class="flagship-action"><span class="cn">开始探索</span> <span class="en" lang="en">Start exploring</span> <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
   <div class="mission-projects edition">
     <a href="https://sovereign-ai.psyverse.fun/?src=gewenbo-manifesto" target="_blank" rel="noopener">
       <strong>Sovereign AI Hub <span aria-hidden="true">→</span></strong>
@@ -4806,6 +4823,7 @@ if ('serviceWorker' in navigator && ['psyverse.fun','localhost','127.0.0.1'].inc
     <h2 class="brand-belief"><span class="cn">人人都能成为星。</span><span class="en">Everyone can become a star.</span></h2>
     <p><span class="cn">用创造参与世界，让繁星永恒。</span><span class="en">Take part in the world through what you create. Let the stars shine on.</span></p>
     <nav aria-label="探索项目 / Explore projects">
+      <a href="https://potential.psyverse.fun/" target="_blank" rel="noopener noreferrer"><span class="cn">繁星计划</span> <span class="en">AI for Potential</span> ↗</a>
       <a href="https://sovereign-ai.psyverse.fun/?src=gewenbo-manifesto" target="_blank" rel="noopener">Sovereign AI Hub (79 Tools · $59) ↗</a>
       <a href="https://psyverse.fun/pay?src=gewenbo-manifesto" target="_blank" rel="noopener"><span class="cn">《现实主权》自贩机</span> <span class="en">Reality Sovereignty OS</span> ↗</a>
       <a href="https://ai-for-money.psyverse.fun/?src=gewenbo-manifesto" target="_blank" rel="noopener">AI for Money ↗</a>
@@ -4919,6 +4937,7 @@ if ('serviceWorker' in navigator && ['psyverse.fun','localhost','127.0.0.1'].inc
   <div>© 2026 · <span class="cn">繁星永恒会</span> <span class="en">Psyverse</span></div>
   <nav aria-label="页脚导航 / Footer">
     <a href="#contents"><span class="cn">十六章目录</span><span class="en">Contents</span></a>
+    <a href="https://potential.psyverse.fun/" target="_blank" rel="noopener noreferrer"><span class="cn">繁星计划</span> <span class="en">AI for Potential</span></a>
     <a href="https://sovereign-ai.psyverse.fun/?src=gewenbo-manifesto" target="_blank" rel="noopener">Sovereign AI Hub</a>
     <a href="https://psyverse.fun/pay?src=gewenbo-manifesto" target="_blank" rel="noopener"><span class="cn">数字自贩机</span><span class="en">Pay / Store</span></a>
     <a href="https://ai-for-money.psyverse.fun/?src=gewenbo-manifesto" target="_blank" rel="noopener">AI for Money</a>
@@ -5002,6 +5021,9 @@ if ('serviceWorker' in navigator && ['psyverse.fun','localhost','127.0.0.1'].inc
     if(lang === 'both') root.removeAttribute('data-lang');
     else root.setAttribute('data-lang', lang);
     root.lang = lang === 'en' ? 'en' : 'zh-CN';
+    document.querySelectorAll('a[href^="https://potential.psyverse.fun/"]').forEach(function(link) {
+      link.search = lang === 'both' ? '' : '?lang=' + lang;
+    });
     btns.forEach(function(b){
       b.classList.toggle('active', b.getAttribute('data-setlang') === lang);
       b.setAttribute('aria-pressed', String(b.getAttribute('data-setlang') === lang));
@@ -5009,11 +5031,20 @@ if ('serviceWorker' in navigator && ['psyverse.fun','localhost','127.0.0.1'].inc
     try { localStorage.setItem(KEY, lang); } catch(e){}
   }
   btns.forEach(function(b){
-    b.addEventListener('click', function(){ apply(b.getAttribute('data-setlang')); });
+    b.addEventListener('click', function(){
+      var lang = b.getAttribute('data-setlang');
+      apply(lang);
+      var url = new URL(location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', lang);
+        try { history.replaceState(history.state, '', url); } catch(e){}
+      }
+    });
   });
   var saved = 'both';
   try { saved = localStorage.getItem(KEY) || 'both'; } catch(e){}
-  apply(saved);
+  var explicit = new URLSearchParams(location.search).get('lang');
+  apply(Object.prototype.hasOwnProperty.call(valid, explicit) ? explicit : saved);
 })();
 
 

@@ -32,8 +32,12 @@ for (const url of urls) {
   if (url === root || url === root + 'worlds') assert.deepEqual(data.hasPart.map(c => c.url), chapters);
   if (chapters.includes(url)) assert.ok(guide.includes('](' + url + '): ' + data.description), url);
   for (const project of data.mentions || []) {
-    const linked = page.includes('href="' + project.url + '"') ||
-      (project.url.startsWith(root) && page.includes('href="' + project.url.slice(root.length - 1) + '"'));
+    // A referral code changes attribution, but not the linked project.
+    const linked = [...page.matchAll(/<a\b[^>]* href="([^"]+)"/g)].some(([, href]) => {
+      const dest = new URL(href, url);
+      dest.searchParams.delete('src');
+      return dest.href === project.url;
+    });
     assert.ok(linked && guide.includes(project.url), project.url);
   }
 }
@@ -70,7 +74,13 @@ for (const anchor of toc) assert.ok(home.includes('id="' + anchor.slice(1) + '"'
 const directory = read('atlas.html');
 const list = linkedData(directory).mainEntity;
 const projects = hrefs(directory.split('id="guide">')[1].split('</details>')[0]).map(href => new URL(href, root).href);
-assert.equal(new Set(projects).size, 8);
+const potential = 'https://potential.psyverse.fun/';
+assert.equal(new Set(projects).size, 9);
+assert.equal(projects.length, 9);
+assert.equal(projects[0], potential);
+assert.ok(home.indexOf('class="mission-flagship"') < home.indexOf('class="mission-projects edition"'));
+assert.ok(home.includes('class="mission-flagship" href="' + potential + '"'));
+assert.equal(hrefs(home).filter(href => href === potential).length, 3);
 assert.equal(list.numberOfItems, projects.length);
 assert.deepEqual(list.itemListElement.map(item => item.url), projects);
 for (const [index, item] of list.itemListElement.entries()) {
@@ -96,12 +106,42 @@ for (const section of resource.hasPart) {
   assert.ok(fragment && article.includes('id="' + fragment.slice(1) + '"') && read('sovereignty-llms.txt').includes(fragment), fragment);
 }
 const routes = JSON.parse(read('vercel.json')).routes;
-for (const path of ['robots.txt', 'sitemap.xml', 'llms.txt', 'og.png']) {
-  const route = routes.find(r => new RegExp(r.src).test('/' + path));
-  assert.ok(route.has.some(test => test.type === 'host' && test.value === new URL(origin).host));
-  assert.equal(route.dest, '/sovereignty-' + path);
-  assert.ok(readFileSync(new URL('..' + route.dest, import.meta.url)).length > 0);
+for (const [slug, base] of [['sovereignty', origin], ['potential', potential]]) {
+  const routeFor = (path, lang) => routes.find(route =>
+    (!route.has || route.has.every(test => test.type === 'host' ? test.value === new URL(base).host :
+      test.type === 'query' && test.key === 'lang' && test.value === lang)) &&
+    new RegExp(route.src).test('/' + path));
+  for (const path of ['', 'index', 'index.html']) {
+    assert.equal(routeFor(path).dest, '/' + slug);
+    assert.ok(routeFor(path).override);
+    assert.equal(routeFor(path, 'en').dest, slug === 'potential' ? '/potential-en' : '/' + slug);
+    assert.equal(routeFor(path, 'zh').dest, '/' + slug);
+  }
+  for (const path of ['robots.txt', 'sitemap.xml', 'llms.txt', 'og.png']) {
+    const route = routeFor(path);
+    assert.equal(route.dest, '/' + slug + '-' + path);
+    assert.ok(readFileSync(new URL('..' + route.dest, import.meta.url)).length > 0);
+  }
+  for (const path of ['atlas', 'README.md', 'payment', 'missing']) {
+    assert.equal(routeFor(path).status, 404);
+    assert.equal(routeFor(path).headers['X-Robots-Tag'], 'noindex');
+  }
 }
-console.log('Static navigation, project links, publisher and Sovereignty routes verified');
+const flagship = read('potential.html');
+const english = read('potential-en.html');
+assert.ok(english.includes('rel="canonical" href="' + potential + '?lang=en"'));
+assert.ok(english.includes('<html lang="en">'));
+assert.equal(english.split('<script>').at(-1), flagship.split('<script>').at(-1), 'Both locales must run the same app');
+const graph = linkedData(flagship)['@graph'];
+assert.ok(graph.some(item => item['@id'] === publisherId));
+assert.ok(graph.some(item => item.url === potential && item['@type'].includes('WebApplication')));
+assert.ok(flagship.includes('rel="canonical" href="' + potential + '"'));
+assert.ok(flagship.includes('property="og:image" content="' + potential + 'og.png"'));
+assert.ok(read('potential-robots.txt').includes('Sitemap: ' + potential + 'sitemap.xml'));
+assert.ok(read('potential-llms.txt').includes(potential));
+for (const href of [potential, potential + '?lang=en']) {
+  assert.ok(read('potential-sitemap.xml').includes('<loc>' + href + '</loc>'));
+}
+console.log('Static navigation, nine projects, publisher and independent site routes verified');
 
 await import('./studio.mjs');

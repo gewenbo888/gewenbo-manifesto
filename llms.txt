@@ -12,6 +12,7 @@
 
 ## 项目与工具 / Projects and tools
 
+- [AI for Potential · 繁星计划](https://potential.psyverse.fun/): 旗舰项目。从真实经历里发现能力线索，用小实验验证，再回顾结果。Psyverse’s flagship helps you explore your strengths through small experiments and reflection. [English](https://potential.psyverse.fun/?lang=en) · [使用与隐私说明 / Guide and privacy](https://potential.psyverse.fun/llms.txt)
 - [AI for Money](https://ai-for-money.psyverse.fun/): 选择一个 AI 项目，按交付物和验收条件记录成本与实际收支。 Choose an AI project, define what to deliver and record actual costs and income.
 - [蓝果短剧 · BlueFruit AI Drama](https://bluefruit.psyverse.fun/): 观看《万劫不灭道》分镜样片，读剧集文稿，试用竖屏分镜模板。 Watch the storyboard episodes, read the scripts and try vertical video templates.
 - [AI for Sovereignty · 个人主权](https://sovereignty.psyverse.fun/): 从《晚饭以后》想一想，一件事值不值得继续，谁来决定？ Read After Dinner and consider who decides whether something is worth pursuing.

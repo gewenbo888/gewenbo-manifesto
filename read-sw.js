@@ -6,7 +6,7 @@ const assets = new Set([
   '/edition.css', '/chapter-restoration.css', '/society.css',
   '/edition.js', '/worldview.js', '/hero-motion.js', '/triangle-field.js',
   '/assets/brand/favicon.svg', '/assets/brand/psyverse-mark.svg',
-  '/assets/celestial-landscape.webp', '/assets/identity-worlds.webp', '/assets/orbital-mesh.svg'
+  '/assets/potential-night.webp', '/assets/celestial-landscape.webp', '/assets/identity-worlds.webp', '/assets/orbital-mesh.svg'
 ]);
 const marker = '<!-- reading-copy -->';
 const day = 86400000;

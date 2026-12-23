@@ -8,7 +8,7 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Psyverse site guide" />
 <meta property="og:url" content="https://psyverse.fun/atlas" />
 <meta name="twitter:title" content="Psyverse Atlas · 繁星会项目全图" />
-<meta name="twitter:description" content="繁星会项目全图，按用途浏览八个重点项目，搜索站点、筛选类别并查看可用的访问统计。Explore eight Psyverse projects, then search the wider directory by topic." />
+<meta name="twitter:description" content="繁星会项目全图，按用途浏览九个重点项目，搜索站点、筛选类别并查看可用的访问统计。Explore nine Psyverse projects, then search the wider directory by topic." />
 <meta name="twitter:image" content="https://psyverse.fun/og.png" />
 <meta name="twitter:url" content="https://psyverse.fun/atlas" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -19,7 +19,7 @@
   "@id": "https://psyverse.fun/atlas#page",
   "url": "https://psyverse.fun/atlas",
   "name": "Psyverse Atlas · 繁星会项目全图",
-  "description": "繁星会项目全图，按用途浏览八个重点项目，搜索站点、筛选类别并查看可用的访问统计。Explore eight Psyverse projects, then search the wider directory by topic.",
+  "description": "繁星会项目全图，按用途浏览九个重点项目，搜索站点、筛选类别并查看可用的访问统计。Explore nine Psyverse projects, then search the wider directory by topic.",
   "image": "https://psyverse.fun/og.png",
   "isPartOf": {
     "@id": "https://psyverse.fun/#website",
@@ -28,6 +28,11 @@
     "url": "https://psyverse.fun/"
   },
   "mentions": [
+    {
+      "@type": "WebApplication",
+      "name": "AI for Potential · 繁星计划",
+      "url": "https://potential.psyverse.fun/"
+    },
     {
       "@type": "WebSite",
       "name": "Psyverse",
@@ -83,54 +88,60 @@
   "mainEntity": {
     "@type": "ItemList",
     "@id": "https://psyverse.fun/atlas#guide",
-    "name": "八个重点项目 · Eight featured projects",
-    "numberOfItems": 8,
+    "name": "九个重点项目 · Nine featured projects",
+    "numberOfItems": 9,
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
+        "name": "AI for Potential · 繁星计划",
+        "url": "https://potential.psyverse.fun/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
         "name": "Psyverse · 繁星永恒会",
         "url": "https://psyverse.fun/"
       },
       {
         "@type": "ListItem",
-        "position": 2,
+        "position": 3,
         "name": "AI for Money",
         "url": "https://ai-for-money.psyverse.fun/"
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 4,
         "name": "蓝果短剧 · BlueFruit AI Drama",
         "url": "https://bluefruit.psyverse.fun/"
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 5,
         "name": "AI for Sovereignty · 个人主权",
         "url": "https://sovereignty.psyverse.fun/"
       },
       {
         "@type": "ListItem",
-        "position": 5,
+        "position": 6,
         "name": "Meaning Engine · 意义引擎",
         "url": "https://meaning.psyverse.fun/"
       },
       {
         "@type": "ListItem",
-        "position": 6,
+        "position": 7,
         "name": "Psyverse Platforms",
         "url": "https://platforms.psyverse.fun/"
       },
       {
         "@type": "ListItem",
-        "position": 7,
+        "position": 8,
         "name": "Psyverse Studio",
         "url": "https://psyverse.fun/studio"
       },
       {
         "@type": "ListItem",
-        "position": 8,
+        "position": 9,
         "name": "Psyverse Continuity",
         "url": "https://github.com/gewenbo888/psyverse-continuity"
       }
@@ -138,9 +149,9 @@
   }
 }
 </script>
-<meta name="description" content="繁星会项目全图，按用途浏览八个重点项目，搜索站点、筛选类别并查看可用的访问统计。Explore eight Psyverse projects, then search the wider directory by topic." />
+<meta name="description" content="繁星会项目全图，按用途浏览九个重点项目，搜索站点、筛选类别并查看可用的访问统计。Explore nine Psyverse projects, then search the wider directory by topic." />
 <meta property="og:title" content="Psyverse Atlas · 繁星会项目全图" />
-<meta property="og:description" content="繁星会项目全图，按用途浏览八个重点项目，搜索站点、筛选类别并查看可用的访问统计。Explore eight Psyverse projects, then search the wider directory by topic." />
+<meta property="og:description" content="繁星会项目全图，按用途浏览九个重点项目，搜索站点、筛选类别并查看可用的访问统计。Explore nine Psyverse projects, then search the wider directory by topic." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://psyverse.fun/og.png" />
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
@@ -479,6 +490,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 120px 32px 80px; }
   display: block;
 }
 .card-shot .project-mark {
+  overflow-wrap: anywhere;
   height: 100%;
   display: grid;
   place-items: center;
@@ -522,6 +534,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 120px 32px 80px; }
   transition: color 0.2s, transform 0.2s;
 }
 .card-title {
+  overflow-wrap: anywhere;
   font-family: var(--display);
   font-size: 19px;
   font-weight: 400;
@@ -654,8 +667,11 @@ footer a:hover { color: var(--gold); }
     <span class="en" lang="en">Find a tool for your next project, read the original essays or explore finished work.</span>
   </p>
   <details class="project-guide" id="guide">
-    <summary><span class="cn">八个重点项目，按用途选入口</span> <span class="en">Eight featured projects and where to start</span></summary>
+    <summary><span class="cn">九个重点项目，按用途选入口</span> <span class="en">Nine featured projects and where to start</span></summary>
     <ol>
+      <li><a href="https://potential.psyverse.fun/">AI for Potential · 繁星计划</a>
+        <span class="cn" lang="zh-CN">从一件亲身经历里寻找能力线索，选个小实验，回来记录实际结果。</span>
+        <span class="en" lang="en">Spot a possible strength in your own story, try a small experiment and record what happened.</span></li>
       <li><a href="/">Psyverse · 繁星永恒会</a>
         <span class="cn" lang="zh-CN">读《源代码》十六章中英原文，从使命、真善美读到六大领域与十六愿景。</span>
         <span class="en" lang="en">Read the sixteen chapters of Source Code, the founding manifesto of Psyverse.</span></li>
@@ -1033,12 +1049,14 @@ for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
 }
 
 // Explicit links for projects without a dedicated traffic counter.
+const potentialHome = 'https://potential.psyverse.fun/';
 const projectLinks = new Map([
+  ['ai-for-potential', potentialHome],
   ['ai-for-sovereignty', 'https://sovereignty.psyverse.fun/'],
   ['psyverse-studio', 'https://psyverse.fun/studio'],
   ['psyverse-continuity', 'https://github.com/gewenbo888/psyverse-continuity'],
 ]);
-const featured = ['ai-for-money', 'bluefruit', 'ai-for-sovereignty', 'psyverse-platforms', 'psyverse-studio', 'psyverse-continuity', 'meaning-engine', 'gewenbo-manifesto'];
+const featured = ['ai-for-potential', 'ai-for-money', 'bluefruit', 'ai-for-sovereignty', 'psyverse-platforms', 'psyverse-studio', 'psyverse-continuity', 'meaning-engine', 'gewenbo-manifesto'];
 const GROUP_LABELS = {
   All: '全部',
   'Core': '核心项目',
@@ -1055,7 +1073,7 @@ const GROUP_LABELS = {
 // Each registered project has one primary category. Extra topics remain searchable.
 const categoryProjects = {
   'Core': [
-    'ai-for-money', 'bluefruit', 'ai-for-sovereignty', 'psyverse-studio', 'psyverse-continuity', 'gewenbo-manifesto', 'gewenbo-hub',
+    'ai-for-potential', 'ai-for-money', 'bluefruit', 'ai-for-sovereignty', 'psyverse-studio', 'psyverse-continuity', 'gewenbo-manifesto', 'gewenbo-hub',
     'gewenbo-links', 'gewenbo-blog', 'psyverse-os', 'psy-protocol-site',
     'psy-killer-apps', 'psy-civilization',
   ],
@@ -1157,6 +1175,7 @@ for (const [category, keys] of Object.entries(categoryProjects)) {
 
 const keywords = {
   'meaning-engine': '意义探索 生命叙事 价值 晚饭以后 三个视角 AI for Meaning values narrative after dinner perspectives',
+  'ai-for-potential': '繁星计划 旗舰 潜能 潜力 探索 实验 能力 成长 flagship strengths potential experiment growth',
   'ai-for-sovereignty': '个人主权 意义 主体性 价值 自主 选择 个人理念 AI for Meaning personal agency values choice',
   'psyverse-studio': '工作室 跨平台 作品目录 频道 主页 播客 有声剧 游戏 短剧 课程 文章 分镜 校对 时间码 创作 YouTube TikTok shot storyboard games podcast essays directory channels',
   'psyverse-continuity': '开源 接力 离线 恢复 备份 工作流 传承 创作 任务卡 open source offline recovery workflow MIT GitHub',
@@ -1192,6 +1211,7 @@ function normalizeSearch(text) {
 
 // ═══════ title humanization ═══════
 const TITLE_OVERRIDES = {
+  'ai-for-potential': 'AI for Potential · 繁星计划',
   'ai-for-sovereignty': 'AI for Sovereignty · 个人主权',
   'psyverse-studio': 'Psyverse Studio',
   'psyverse-continuity': 'Psyverse Continuity',
@@ -1489,7 +1509,8 @@ function render() {
     const initial = (p.title.match(/[A-Za-z\u4e00-\u9fff]/) || ['∴'])[0];
     return `<a class="card" href="${href}" target="_blank" rel="noopener">
       <div class="card-shot">
-        ${link ? `<div class="project-mark" aria-hidden="true">${p.title.split(' · ')[0].replace(/^(?:Psyverse |AI for )/, '')}</div>` : `
+        ${p.project === 'ai-for-potential' ? '<img loading="lazy" src="/assets/potential-night.webp" alt="">' :
+          link ? `<div class="project-mark" aria-hidden="true">${p.title.split(' · ')[0].replace(/^(?:Psyverse |AI for )/, '')}</div>` : `
         <div class="placeholder">${initial}</div>
         <img loading="lazy" src="/screens/${p.project}.webp" alt=""
           onerror="this.style.display='none'"
@@ -1640,7 +1661,17 @@ document.querySelectorAll('.sort button').forEach(btn => {
   });
 });
 
-document.documentElement.addEventListener('langchange', () => { if(projects.length) render(); });
+function setPotentialLanguage() {
+  const lang = document.documentElement.dataset.lang;
+  const href = lang === 'en' || lang === 'zh' ? potentialHome + '?lang=' + lang : potentialHome;
+  projectLinks.set('ai-for-potential', href);
+  document.querySelector('.project-guide a[href^="' + potentialHome + '"]').href = href;
+}
+setPotentialLanguage();
+document.documentElement.addEventListener('langchange', () => {
+  setPotentialLanguage();
+  if (projects.length) render();
+});
 load();
 </script>
 </body>

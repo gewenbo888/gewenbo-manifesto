@@ -4,7 +4,7 @@
 
 Source Code is the founding manifesto of Psyverse. Its sixteen chapters explore values, ways of thinking and how science, technology and engineering can address human needs. Each chapter has a permanent bilingual page.
 
-[阅读全文 / Read the manifesto](https://psyverse.fun/) · [章节索引 / Chapters](https://psyverse.fun/worlds) · [八个项目 / Eight projects](https://psyverse.fun/atlas#guide) · [作品目录 / Studio](https://psyverse.fun/studio)
+[阅读全文 / Read the manifesto](https://psyverse.fun/) · [章节索引 / Chapters](https://psyverse.fun/worlds) · [繁星计划 / AI for Potential](https://potential.psyverse.fun/) · [九个项目 / Nine projects](https://psyverse.fun/atlas#guide) · [作品目录 / Studio](https://psyverse.fun/studio)
 
 ## 十六章 / Chapters
 

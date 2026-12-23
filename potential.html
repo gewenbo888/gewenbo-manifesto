@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J8QAUs4KEqJBd2h0Ceu8fAVBIpnk7q+BWJJUy133Mj4='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oi/nbfiHK7vfFqytunNcEoTrjlm7YjOLXhiDAF5FHas='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0a122a">
@@ -335,6 +335,31 @@ html{-webkit-font-smoothing:antialiased}
  .nav .lang{padding:0 0 0 3px}
 }
 
+#minutes{display:flex;align-items:center;gap:5px;flex:none}
+#minutes label{position:relative;cursor:pointer;margin:0}
+#minutes input{position:absolute;opacity:0;inset:0;width:100%;height:100%}
+#minutes span{display:block;padding:9px .75em;border-radius:11px;min-height:44px;border:1px solid #97b1d46b;white-space:nowrap}
+#minutes input:checked+span{background:#ffde9717;border-color:var(--gold);color:var(--gold)}
+#minutes input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:480px){
+ .limit{flex-wrap:wrap;gap:5px}
+ #minutes span{font-size:14px;padding:.65em .55em}
+}
+@media(max-width:820px),(max-aspect-ratio:10/12){
+ body{position:relative}
+ .sky{position:absolute;background-size:auto 100%}
+ #notice{bottom:12px}
+}
+@media(min-width:821px) and (min-aspect-ratio:10/12){
+ .working #map{top:9svh;margin-top:calc(max(0px,(78svh - min(40.38vw,66svh))/2 - 4.5svh))}
+}
+@media(forced-colors:active){
+ #minutes input:checked+span{outline:2px solid Highlight}
+ .star.on{outline:2px solid Highlight}
+}
+.choice input[type=radio]{appearance:none;border:2px solid #b6c1d2;border-radius:50%;background:none}
+.choice input[type=radio]:checked{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 49%,transparent 54%)}
+@media(forced-colors:active){.choice input[type=radio]{appearance:auto}}
 </style>
 </head>
 <body spellcheck="false">
@@ -628,7 +653,7 @@ function notify(msg){
 function storageNote(){
   if(demo)return t('虚构示例仅供演练，不写入我的记录。','Fictional example. Nothing goes into your journal.')
   if(storageError)return t('本机存储不可用，本次改动仅在此页。关闭前请导出。','Storage unavailable. Changes last only on this page. Export before closing.')
-  if(!d.id||dirty)return t('草稿仅在此页 · 本地规则 · 可选本机 AI','Page-only draft · Local rules · Optional device AI')
+  if(!d.id||dirty)return t('草稿仅在此页 · 本地规则 · 可选本机 AI','Draft in this tab · Rules · Optional local AI')
   return t('已保存在本机 · 本地规则 · 可选本机 AI','Saved in browser · Local rules · Optional device AI')
 }
 function routeURL(hash=''){
@@ -708,8 +733,8 @@ function possible(){
   const matches=matchClues(d.story)
   const hit=matches.find(m=>m.id===d.clue&&m.matched)
   const ids=[...new Set([...matches.map(m=>m.id),...clues.map(c=>c.id)])]
-  const lead=hit?t('这段原话里有一个可能的动作。你认同这条线索吗？','Does this possible skill fit what you actually did?'):t('先找出你做过的一个动作。你想进一步了解哪种能力？','Start with one thing you did. What skill would you like to explore?')
-  return section(t('你做了什么，让事情有了变化？','What made a difference?'),lead,
+  const lead=hit?t('对照你做过的事，看看这条线索是否合适。','Does this possible skill fit what you actually did?'):t('先找出你做过的一个动作。你想进一步了解哪种能力？','Start with one thing you did. What skill would you like to explore?')
+  return section(t('哪一步带来了变化？','What made a difference?'),lead,
     details(t('看完整经历','Read the full moment'),d.story)+
     field('quote',t('作为证据的原话','Evidence in your own words'),d.quote,1000,t('从经历里摘出原话','Use an exact part of your moment'))+
     `<div class="field"><label for="clue">${t('想探索的能力线索','Possible skill')}</label><select id="clue">${ids.map(id=>`<option value="${id}" ${id===d.clue?'selected':''}>${id==='open'?t('用自己的话写','Write my own'):esc(loc(byId(id).name))}${matches.some(m=>m.id===id&&m.matched)?t(' · 词语匹配',' · Word match'):''}</option>`).join('')}</select></div>
@@ -728,7 +753,7 @@ function designExperiment(){
     (prev?details(t('上次的反思与调整','Previous reflection and ideas'),[prev.reflection,prev.next].filter(Boolean).join('\n')):'')+
     field('task',t('这次做什么','What will you do?'),taskText(),600)+
     field('check',t('留意什么变化','What will you look for?'),checkText(),400)+
-    `<div class="limit"><label for="minutes">${t('最多用时','Time limit')}</label><select id="minutes">${[10,15,20].map(n=>`<option value="${n}" ${d.minutes===n?'selected':''}>${mins(n)}</option>`).join('')}</select></div>`,
+    `<div class="limit"><span id="duration">${t('最多用时','Time limit')}</span><fieldset id="minutes" aria-labelledby="duration">${[10,15,20].map(n=>`<label><input type="radio" name="minutes" value="${n}" ${d.minutes===n?'checked':''}><span>${mins(n)}</span></label>`).join('')}</fieldset></div>`,
     nextBtn(demo?t('试一试','Try it'):d.id?t('保存修改','Save edits'):t('保存实验','Save experiment')))
 }
 function planSummary(v=d){
@@ -1083,7 +1108,7 @@ journey.addEventListener('input',e=>{
 journey.addEventListener('change',e=>{
   const el=e.target
   if(el.name==='path'){choosePath(+el.value);return}
-  if(el.id==='minutes'){d.minutes=+el.value;dirty=true;d.through=3;$('.note span').textContent=storageNote()}
+  if(el.name==='minutes'){d.minutes=+el.value;dirty=true;d.through=3;$('.note span').textContent=storageNote()}
   if(el.id==='clue'){
     d.clue=el.value;d.own=d.task=d.check='';d.path=0;d.through=1;dirty=true
     const hit=matchClues(d.story).find(m=>m.id===d.clue&&m.matched)
