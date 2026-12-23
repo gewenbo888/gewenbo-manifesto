@@ -1,0 +1,22 @@
+# AI for Potential · 繁星计划
+
+> 人人都能成为星。用创造参与世界，让繁星永恒。
+> Everyone can be a star. Take part in the world through what you make. Let the stars shine on.
+
+繁星计划是 Psyverse 的双语个人探索工具。用户从一句经历或独立的虚构示例开始，自己核对原话中的能力线索，在星图上选择方向，设定有时间边界的小实验，记录实际结果与反思，再决定是否调整。没有分数、排名或人格标签。
+
+AI for Potential is a bilingual tool from Psyverse. Start with a moment or a fictional example. Check a possible skill against your own words, choose a direction on the star map, try a time-limited experiment, then reflect and decide what to change or leave behind.
+
+## Public pages
+
+- [中文](https://potential.psyverse.fun/) 与 [English](https://potential.psyverse.fun/?lang=en)
+- [关于计划](https://potential.psyverse.fun/#about) / [About](https://potential.psyverse.fun/?lang=en#about)
+- [AI 对话引导](https://potential.psyverse.fun/#ai) / [AI conversation guide](https://potential.psyverse.fun/?lang=en#ai)
+- [隐私与数据](https://potential.psyverse.fun/#privacy) / [Privacy and data](https://potential.psyverse.fun/?lang=en#privacy)
+- [Psyverse](https://psyverse.fun/)
+
+## Scope
+
+能力线索由本页的词语规则匹配，可能有误，需用户自行确认。AI 引导默认不含个人材料，可勾选后预览和删改。用户可手动复制给自选 AI，或点击“在本机提问”。仅在浏览器 LanguageModel 接口确认预装模型已就绪并支持当前语言时才调用。本站不启动模型下载，不调用远程 AI。草稿只在当前页面，已保存的个人记录在本浏览器中，可修改、撤回、导出和清除。个人内容没有公开网址。
+
+Local word matching suggests tentative clues for the user to verify. Prompt previews exclude personal material by default. Users may opt in, edit the text and copy it to an AI of their choice. “Ask on this device” uses the browser LanguageModel API only on request, with a ready model that supports the current language. This page does not initiate model downloads or call a remote AI. Drafts last only on this page. Saved personal entries stay in this browser and can be edited, withdrawn, exported or erased. Private entries have no public URL.

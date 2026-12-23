@@ -85,6 +85,134 @@
       }
     },
     {
+      "src": "^/(?:index(?:[.]html)?)?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "potential.psyverse.fun"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "dest": "/potential-en",
+      "override": true,
+      "headers": {
+        "X-Psyverse-Page": "potential",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Permissions-Policy": "camera=(), geolocation=(), microphone=()"
+      }
+    },
+    {
+      "src": "^/(?:index(?:[.]html)?)?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "potential.psyverse.fun"
+        }
+      ],
+      "dest": "/potential",
+      "override": true,
+      "headers": {
+        "X-Psyverse-Page": "potential",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Permissions-Policy": "camera=(), geolocation=(), microphone=()"
+      }
+    },
+    {
+      "src": "^/robots[.]txt$",
+      "has": [
+        {
+          "type": "host",
+          "value": "potential.psyverse.fun"
+        }
+      ],
+      "dest": "/potential-robots.txt",
+      "override": true
+    },
+    {
+      "src": "^/sitemap[.]xml$",
+      "has": [
+        {
+          "type": "host",
+          "value": "potential.psyverse.fun"
+        }
+      ],
+      "dest": "/potential-sitemap.xml",
+      "override": true
+    },
+    {
+      "src": "^/llms[.]txt$",
+      "has": [
+        {
+          "type": "host",
+          "value": "potential.psyverse.fun"
+        }
+      ],
+      "dest": "/potential-llms.txt",
+      "override": true
+    },
+    {
+      "src": "^/og[.]png$",
+      "has": [
+        {
+          "type": "host",
+          "value": "potential.psyverse.fun"
+        }
+      ],
+      "dest": "/potential-og.png",
+      "override": true
+    },
+    {
+      "src": "^/(.+)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "potential.psyverse.fun"
+        }
+      ],
+      "status": 404,
+      "dest": "/potential",
+      "override": true,
+      "headers": {
+        "X-Robots-Tag": "noindex",
+        "Referrer-Policy": "no-referrer",
+        "X-Frame-Options": "DENY"
+      }
+    },
+    {
+      "src": "^/potential(?:[.]html)?/?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "psyverse.fun"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://potential.psyverse.fun/"
+      }
+    },
+    {
+      "src": "^/potential-en(?:[.]html)?/?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "psyverse.fun"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://potential.psyverse.fun/?lang=en"
+      }
+    },
+    {
       "src": "^/README[.]md$",
       "headers": {
         "Location": "https://github.com/gewenbo888/gewenbo-manifesto/blob/main/README.md"
