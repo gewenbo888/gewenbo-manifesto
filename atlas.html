@@ -1025,6 +1025,7 @@ const PSYVERSE_MAP = {
   'basesignal.psyverse.fun': 'basesignal-x402',
   'replay.psyverse.fun': 'replaypulse-x402',
   'truncguard.psyverse.fun': 'truncguard-x402',
+  'cronguard.psyverse.fun': 'cronguard-x402',
 };
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
@@ -1128,7 +1129,7 @@ const categoryProjects = {
     'namescope-x402', 'depguard-x402', 'mailpulse-x402', 'cloudpulse-x402',
     'schemapulse-x402', 'asc-config-x402', 'errorpulse-x402', 'triagepulse-x402',
     'consentpulse-x402', 'canaryhook-x402', 'cvepulse-x402', 'docpulse-x402',
-    'sprintpulse-x402', 'statementpulse-x402', 'replaypulse-x402', 'truncguard-x402',
+    'sprintpulse-x402', 'statementpulse-x402', 'replaypulse-x402', 'truncguard-x402', 'cronguard-x402',
   ],
   'Data & Research': [
     'hypothesis-protocol', 'global-atlas-lake', 'y-haplogroups', 'gear-rank',
@@ -1191,6 +1192,7 @@ const keywords = {
   'basesignal-x402': 'Base DeFi 信号 巨鲸 USDC eth_getLogs 付款前审计 ETH ONDO KAITO DEGEN AERO VIRTUAL receiver audit whale flow',
   'replaypulse-x402': '工作流 重试 回放 幂等 重复扣款 追踪 审计 workflow replay retry idempotency duplicate effect diff fixtures temporal langgraph',
   'truncguard-x402': 'LLM 截断 静默删行 蛋白序列 FASTA SFT JSONL 完整性 审计 代码省略号 拦截 truncation silent drop fasta jsonl code guard ci',
+  'cronguard-x402': 'anacron 后门 cron 审计 systemd launchd plist 持久化 基线漂移 CI 供应链安全 backdoor persistence ld_preload dev shm',
 };
 
 function normalizeSearch(text) {
@@ -1424,6 +1426,7 @@ const TITLE_OVERRIDES = {
   'basesignal-x402': 'BaseSignal x402 · Base DeFi 实时交易信号、USDC 巨鲸链上流向与付款前收款地址安全审计',
   'replaypulse-x402': 'ReplayPulse x402 · 确定性工作流重试/回放轨迹审计、重复副作用与基准漂移对比',
   'truncguard-x402': 'TruncGuard x402 · 确定性 LLM 静默截断、FASTA/SFT 删行与代码省略号拦截审计',
+  'cronguard-x402': 'CronGuard x402 · 确定性 Anacron/Cron/Systemd/Launchd 持久化后门与基线漂移审计',
 };
 function titleOf(key) {
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
