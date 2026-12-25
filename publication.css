@@ -238,14 +238,13 @@ html[data-lang="zh"] .publication .en,html[data-lang="en"] .publication .cn { di
 }
 
 /* The mission opens as a cover; the outline belongs beside the article below it. */
-.publication[data-world="mission"] .pub-cover { min-height:100svh; width:100%; margin:0; padding:calc(var(--pub-header) + 64px) var(--pub-gutter) 80px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:40px; text-align:center; isolation:isolate; overflow:hidden; }
-.publication[data-world="mission"] .pub-cover::before { content:''; position:absolute; z-index:-1; inset:var(--pub-header) -8vw 0; background:url('/assets/orbital-mesh.svg') center/contain no-repeat; opacity:.9; pointer-events:none; }
-.publication[data-world="mission"] .pub-cover h1 { font-size:clamp(90px,12vw,172px); line-height:1.2; letter-spacing:-.055em; }
-.publication[data-world="mission"] .pub-cover h1 .pub-title-en { font-size:clamp(30px,3.2vw,46px); }
+.publication[data-world="mission"] > .w-hero { min-height:100svh; width:100%; margin:0; padding:calc(var(--pub-header) + 64px) var(--pub-gutter) 80px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:40px; text-align:center; isolation:isolate; overflow:hidden; }
+.publication[data-world="mission"] > .w-hero::before { content:''; position:absolute; z-index:-1; inset:var(--pub-header) -8vw 0; background:url('/assets/orbital-mesh.svg') center/contain no-repeat; opacity:.48; pointer-events:none; }
+.publication[data-world="mission"] > .w-hero h1 { font-size:clamp(90px,12vw,172px); line-height:1.2; letter-spacing:-.055em; }
+.publication[data-world="mission"] > .w-hero h1 .pub-title-en { font-size:clamp(30px,3.2vw,46px); }
 .pub-cover-read { display:inline-flex; align-items:center; justify-content:center; gap:24px; min-height:50px; padding:12px 28px; color:var(--bg); background:var(--gold-bright); text-decoration:none; font:15px var(--reading); }
 .pub-cover-read:hover { background:var(--ivory); }
-.publication[data-world="mission"] .pub-layout { padding-top:72px; }
-html[data-lang="en"] .publication[data-world="mission"] .pub-cover h1 .pub-title-en { font-size:clamp(64px,9vw,128px); }
+html[data-lang="en"] .publication[data-world="mission"] > .w-hero h1 .pub-title-en { font-size:clamp(64px,9vw,128px); }
 .publication[data-world="mission"] .pub-layout { display:block; max-width:1320px; padding-top:0; }
 .publication[data-world="mission"] .w-wrap>.w-section:first-child { min-height:calc(85svh - var(--pub-header)); display:flex; align-items:center; padding:88px 0 64px; scroll-margin-top:0; }
 .publication[data-world="mission"] .w-wrap>.w-section:first-child .w-lead { width:100%; max-width:none; margin:0; }
@@ -256,7 +255,6 @@ html[data-lang="en"] .publication[data-world="mission"] .pub-cover h1 .pub-title
 .publication[data-world="mission"] .pub-disclosure { display:inline; }
 .publication[data-world="mission"] .pub-outline nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-height:none; padding-top:20px; }
 .publication[data-world="mission"] .pub-outline-pn { display:none; }
-.publication[data-world="mission"] .pub-cover::before { opacity:.48; }
 .publication[data-world="mission"] .hero-motion { display:block; position:absolute; z-index:-1; inset:var(--pub-header) 0 0; pointer-events:none; }
 .hero-motion canvas { display:block; width:100%; height:100%; }
 .publication[data-world="mission"] .pub-cover.has-motion::before { display:none; }
@@ -305,14 +303,14 @@ html[data-lang="en"] .publication[data-world="mission"] .pub-cover h1 .pub-title
  .publication[data-world="matrix"] .om-matrix td[data-col]::before { display:none; }
 }
 @media(max-width:760px) {
- .publication[data-world="mission"] .pub-cover { padding-top:calc(var(--pub-header) + 48px); padding-bottom:72px; gap:32px; }
- .publication[data-world="mission"] .pub-cover h1 { font-size:clamp(72px,20vw,120px); }
- .publication[data-world="mission"] .pub-cover::before { inset:var(--pub-header) -45vw 0; background-size:auto 80%; }
+ .publication[data-world="mission"] > .w-hero { padding-top:calc(var(--pub-header) + 48px); padding-bottom:72px; gap:32px; }
+ .publication[data-world="mission"] > .w-hero h1 { font-size:clamp(72px,20vw,120px); }
+ .publication[data-world="mission"] > .w-hero::before { inset:var(--pub-header) -45vw 0; background-size:auto 80%; }
  .publication[data-world="mission"] .pub-layout { padding-top:0; }
  .publication[data-world="mission"] .w-wrap>.w-section:first-child { min-height:calc(80svh - var(--pub-header)); padding:56px 0 40px; }
  .publication[data-world="mission"] .pub-outline { margin-bottom:32px; }
  .publication[data-world="mission"] .pub-outline nav { grid-template-columns:1fr; }
- html[data-lang="en"] .publication[data-world="mission"] .pub-cover h1 .pub-title-en { font-size:clamp(54px,16vw,90px); }
+ html[data-lang="en"] .publication[data-world="mission"] > .w-hero h1 .pub-title-en { font-size:clamp(54px,16vw,90px); }
 }
 
 /* Psyverse source mark: optical size and stable monochrome identity. */
@@ -325,3 +323,35 @@ html[data-lang="en"] .publication[data-world="mission"] .pub-cover h1 .pub-title
 .pub-brand .org-wordmark .cn { font:600 17px/1.3 var(--reading); letter-spacing:.15em; }
 .pub-brand .org-wordmark .en { font:500 9px/1.3 var(--reading); letter-spacing:.16em; }
 html[data-lang="en"] .pub-brand .org-wordmark .en { font-size:14px; }
+
+/* Before publication.js builds the outline, keep the article readable under the fixed header. */
+@media screen {
+ .publication[data-world] > .w-bar .lang-switch { display:none; }
+ .publication[data-world] > main.w-wrap,
+ .publication:not([data-world="mission"]) > .w-hero {
+   max-width:1040px; margin-inline:auto; padding-inline:var(--pub-gutter);
+ }
+ .publication:not([data-world="mission"]) > .w-hero { padding-top:calc(var(--pub-header) + 24px); }
+ .publication[data-world] > main.w-wrap .w-section:has(table) { overflow-x:auto; }
+}
+/* Match the enhanced column and reserve space for the outline or cover link. */
+@media screen and (scripting:enabled) {
+ .publication[data-world] > main.w-wrap,
+ .publication:not([data-world="mission"]) > .w-hero { max-width:1320px; }
+ .publication[data-world="mission"] > .w-hero:not(.pub-cover)::after { content:""; height:50px; }
+ .publication[data-world="worlds"] > :is(.w-hero, main.w-wrap) { max-width:1360px; }
+}
+@media screen and (scripting:enabled) and (min-width:1120px) {
+ .publication:not([data-world="mission"]) > .w-hero { padding-top:calc(var(--pub-header) + 72px); }
+ .publication[data-world]:not([data-world="mission"],[data-world="worlds"]) > :is(.w-hero, main.w-wrap) {
+   padding-right:calc(var(--pub-gutter) + 300px);
+ }
+}
+@media screen and (scripting:enabled) and (max-width:1119px) {
+ .publication:not([data-world="mission"]) > .w-hero { padding-top:calc(var(--pub-header) + 32px + 44px + 26px); }
+ .publication[data-world="worlds"] > .w-hero { padding-top:calc(var(--pub-header) + 32px); }
+}
+@media screen and (scripting:none) {
+ .publication[data-world="mission"] > .w-hero { min-height:0; padding-block:calc(var(--pub-header) + 24px) 36px; }
+ .publication[data-world="mission"] > main.w-wrap > .w-section:first-child { min-height:0; padding-top:24px; }
+}

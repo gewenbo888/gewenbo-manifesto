@@ -3,7 +3,7 @@ import { createTriangleField } from './triangle-field.js';
 // Reuse the original simulation without bringing the reference site's React shell.
 function mount() {
   const hero = document.querySelector('.hero.edition, .w-hero');
-  if (!hero) return;
+  if (!hero || !window.IntersectionObserver || !window.ResizeObserver) return;
   const host = document.createElement('div');
   host.className = 'hero-motion';
   host.setAttribute('aria-hidden', 'true');
@@ -14,11 +14,17 @@ function mount() {
   if (!artwork) { host.remove(); return; }
   hero.classList.add('has-motion');
   const media = matchMedia('(prefers-reduced-motion: reduce)');
+  // The field draws hundreds of individual gradients. Keep its speed, but
+  // avoid repainting at display refresh rates of 90–144 Hz or on small CPUs.
+  const constrained = navigator.connection?.saveData || navigator.hardwareConcurrency <= 4;
+  const interval = 1000 / (constrained ? 30 : 60);
   let visible = false, frame = 0, lastTime = 0, disposed = false;
   const animate = time => {
-    const dt = lastTime ? Math.min((time-lastTime)/(1000/60), 2) : 1;
-    lastTime = time;
-    artwork.draw(dt, true);
+    if (!lastTime || time - lastTime >= interval - 1) {
+      const dt = lastTime ? Math.min((time-lastTime)/(1000/60), 2) : 1;
+      lastTime = time;
+      artwork.draw(dt, true);
+    }
     frame = requestAnimationFrame(animate);
   };
   const sync = () => {
@@ -56,8 +62,9 @@ function mount() {
   hero.addEventListener('pointercancel', leave);
   window.addEventListener('blur', leave);
   document.addEventListener('visibilitychange', sync);
-  media.addEventListener('change', sync);
-  document.fonts.ready.then(resize);
+  if (media.addEventListener) media.addEventListener('change', sync);
+  else media.addListener(sync);
+  document.fonts?.ready.then(resize);
   document.documentElement.addEventListener('langchange', resize);
   const language = new MutationObserver(resize);
   language.observe(document.documentElement, {attributes:true, attributeFilter:['data-lang']});

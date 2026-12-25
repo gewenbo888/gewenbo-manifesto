@@ -2,6 +2,9 @@
   "name": "psyverse-manifesto",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "node scripts/dev-server.mjs" },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node scripts/check-seo.mjs && python3 scripts/reading-copy.py --check && python3 scripts/check-links.py && node --test scripts/offline.test.mjs"
+  },
   "engines": { "node": ">=20" }
 }

@@ -4,7 +4,7 @@
 
 Source Code is the founding manifesto of Psyverse. Its sixteen chapters explore values, ways of thinking and how science, technology and engineering can address human needs. Each chapter has a permanent bilingual page.
 
-[阅读全文 / Read the manifesto](https://psyverse.fun/) · [章节索引 / Chapters](https://psyverse.fun/worlds) · [繁星计划 / AI for Potential](https://potential.psyverse.fun/) · [九个项目 / Nine projects](https://psyverse.fun/atlas#guide) · [作品目录 / Studio](https://psyverse.fun/studio)
+[阅读全文 / Read the manifesto](https://psyverse.fun/) · [章节索引 / Chapters](https://psyverse.fun/worlds) · [繁星计划 / AI for Potential](https://potential.psyverse.fun/) · [七个核心项目 / Seven core projects](https://psyverse.fun/atlas#guide) · [作品目录 / Studio](https://psyverse.fun/studio)
 
 ## 十六章 / Chapters
 
@@ -68,7 +68,12 @@ Requires Node.js 20 or later. No dependency installation is needed.
 npm run dev
 ```
 
-Run `node scripts/check-seo.mjs` and `python3 scripts/reading-copy.py --check` to verify the public pages, guides and reading copy.
+Run `npm test` with Node.js 20+ and Python 3.10+ before publishing. It checks canonical URLs, metadata, the seven core projects, the Studio directory, links and anchors, crawler access, the bilingual reading copy and offline fallback behavior. No package installation or external requests are required.
+
+- For chapter edits, keep existing section IDs stable. Run `python3 scripts/reading-copy.py` and review the diff in `llms-full.txt`. Link to the original chapter or section when citing a passage.
+- Keep `sitemap.xml` and `sitemap.txt` in the same order. Use a real last-modified date only for meaningful changes. Keep private, diagnostic and noindex pages out of both files.
+- Add non-core Atlas sites as canonical HTTPS anchors in `#link-index`. Use `data-project` for an analytics key that differs from the first hostname label. Verify the target and its title before adding a link. Unregistered traffic keys contribute to totals without creating destination URLs.
+- Keep prices and sales copy on product pages. The homepage, Atlas guide and citation guide describe the same seven core projects.
 
 Open http://127.0.0.1:4174. The preview server supports the same extensionless HTML routes as Vercel. Override the port with `PORT=4175 npm run dev`.
 

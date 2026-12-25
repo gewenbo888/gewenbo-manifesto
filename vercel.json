@@ -187,6 +187,32 @@
       }
     },
     {
+      "src": "^/sovereignty(?:[.]html)?/?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "psyverse.fun"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://sovereignty.psyverse.fun/"
+      }
+    },
+    {
+      "src": "^/(potential|sovereignty)-(robots[.]txt|llms[.]txt|sitemap[.]xml|og[.]png)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "psyverse.fun"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://$1.psyverse.fun/$2"
+      }
+    },
+    {
       "src": "^/potential(?:[.]html)?/?$",
       "has": [
         {

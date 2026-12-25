@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="publication-page">
+<html lang="zh-CN" class="publication-page">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -143,7 +143,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://psyverse.fun/og.png" />
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
-<script defer src="https://analytics-dashboard-two-blue.vercel.app/tracker.js"></script>
+<script async src="https://analytics-dashboard-two-blue.vercel.app/tracker.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300&family=Noto+Serif+SC:wght@200;300;400;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap" />
@@ -338,6 +338,13 @@ main { max-width: 1400px; margin: 0 auto; padding: 120px 32px 80px; }
 .project-guide a { color: var(--gold-deep); font-size: 17px; font-weight: 500; }
 .project-guide a::after { content: " →"; }
 @media(max-width:720px){ .project-guide ol { grid-template-columns: 1fr; } }
+
+#link-index summary, .atlas-unavailable summary { cursor: pointer; }
+.atlas-unavailable { margin-top: 2rem; color: var(--ivory-dim); font: 15px/1.65 var(--reading); }
+#link-index > div { columns: 22rem; column-gap: 2rem; margin-top: 1rem; }
+#link-index a { display: block; break-inside: avoid; color: var(--gold-deep); padding: .5em 0; overflow-wrap: anywhere; }
+.publication-atlas .card-views .today[hidden], .publication-atlas .sort button[hidden] { display: none; }
+.publication-atlas .card:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 
 /* ═══════ CONTROLS ═══════ */
 .controls {
@@ -570,7 +577,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 120px 32px 80px; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-.card-spark { flex-shrink: 0; }
+
 
 .empty {
   padding: 80px 32px;
@@ -633,18 +640,18 @@ footer a:hover { color: var(--gold); }
     <span>One Mission</span>
   </a>
   <nav class="top-nav">
-    <a href="/#one"><span class="n">1</span><span class="l">Mission</span></a>
-    <a href="/#six"><span class="n">6</span><span class="l">Domains</span></a>
-    <a href="/#hubs"><span class="n">8</span><span class="l">Hubs</span></a>
-    <a href="/#breakthroughs"><span class="n">10</span><span class="l">Tech</span></a>
-    <a href="/#sixteen"><span class="n">16</span><span class="l">Visions</span></a>
+    <a href="/mission"><span class="n">1</span><span class="l">Mission</span></a>
+    <a href="/domains"><span class="n">6</span><span class="l">Domains</span></a>
+    <a href="/hubs"><span class="n">8</span><span class="l">Hubs</span></a>
+    <a href="/breakthroughs"><span class="n">10</span><span class="l">Tech</span></a>
+    <a href="/visions"><span class="n">16</span><span class="l">Visions</span></a>
     <a href="/atlas" class="active"><span class="n">∴</span><span class="l">Atlas</span></a>
   </nav>
 </header>
 
 <main>
   <div class="hero">
-    <h1><span class="cn">全图</span><span class="en pub-title-en">The <em>Atlas</em></span></h1>
+    <h1><span class="cn">项目全图</span><span class="en pub-title-en">Project <em>Atlas</em></span></h1>
     <div class="hero-side">
       <div class="atlas-stat"><span class="num" id="stat-projects">—</span><span class="stat-label"><span class="cn">目录项目</span><span class="en">Listed sites</span></span></div>
       <div class="atlas-stat"><span class="num" id="stat-views">—</span><span class="stat-label"><span class="cn">累计访问</span><span class="en">Total pageviews</span></span></div>
@@ -681,13 +688,13 @@ footer a:hover { color: var(--gold); }
         <span class="en" lang="en">Download the open-source task cards and rehearse workflow recovery offline with sample data.</span></li>
     </ol>
   </details>
-  <noscript><style>.publication-atlas .controls,.publication-atlas .hero-side,#atlas-result-count,#content{display:none}</style></noscript>
+  <noscript><style>.publication-atlas .controls,.publication-atlas .hero-side,#atlas-result-count{display:none}</style></noscript>
   <div class="controls">
     <div class="search">
       <label class="atlas-search-label" for="q"><span class="cn">搜索项目</span><span class="en">Search projects</span></label>
-      <input id="q" type="search" placeholder="Search names, keywords or domains…" autocomplete="off" />
+      <input id="q" type="search" aria-controls="content" placeholder="Search names, keywords or domains…" autocomplete="off" />
     </div>
-    <div class="sort">
+    <div class="sort" role="group" aria-label="项目排序 / Sort projects">
       <span>Sort</span>
       <button data-sort="featured" class="active"><span class="cn">推荐</span><span class="en">Featured</span></button>
       <button data-sort="views"><span class="cn">访问最多</span><span class="en">Most viewed</span></button>
@@ -696,7 +703,7 @@ footer a:hover { color: var(--gold); }
     </div>
   </div>
 
-  <div class="chips" id="chips"></div>
+  <div class="chips" id="chips" role="group" aria-label="项目类别 / Project categories"></div>
 
   <p id="atlas-notice" role="status" hidden>
     <span class="cn">访问统计暂不可用，当前显示已登记的项目。</span>
@@ -705,8 +712,460 @@ footer a:hover { color: var(--gold); }
   </p>
   <p id="atlas-result-count" role="status" aria-live="polite" aria-atomic="true"></p>
   <div id="content">
-    <div class="loading"><span class="cn">正在加载项目…</span><span class="en">Loading the atlas…</span></div>
+    <!-- Non-core projects are registered here once. Set data-project if the analytics key differs from the subdomain. -->
+    <details id="link-index">
+      <summary><span class="cn">按名称浏览全部其他项目</span> <span class="en">Browse other projects by name</span></summary>
+      <div>
+<a href="https://16-frontiers.psyverse.fun/">16 Frontiers</a>
+<a href="https://a2apulse.psyverse.fun/" data-project="a2apulse-x402">A2APulse x402 · 零密钥 Google A2A Agent Card、MCP Server Card 与 x402 payTo 钱包防劫持跨协议体检与生成器</a>
+<a href="https://absolute-idea-engine.psyverse.fun/">Absolute Idea Engine</a>
+<a href="https://additive-manufacturing.psyverse.fun/">Additive Manufacturing</a>
+<a href="https://the-future-has-begun.psyverse.fun/">AEON · 纪元 — The Future Has Already Begun</a>
+<a href="https://agency-genesis.psyverse.fun/">Agency Genesis</a>
+<a href="https://agentread.psyverse.fun/" data-project="agentread-x402">AgentRead x402 · 网页转 Markdown</a>
+<a href="https://agents.psyverse.fun/" data-project="agents-rank">Agents Rank</a>
+<a href="https://agi.psyverse.fun/" data-project="agi-research-seven">AGI Research</a>
+<a href="https://aha.psyverse.fun/" data-project="aha-psyverse">Aha</a>
+<a href="https://aiapps.psyverse.fun/" data-project="ai-apps-rank">AI Apps</a>
+<a href="https://arena.psyverse.fun/" data-project="ai-arena">AI Arena</a>
+<a href="https://insights.psyverse.fun/" data-project="ai-insights-beta">AI Insights</a>
+<a href="https://ai-replacement-map.psyverse.fun/">Ai Replacement Map</a>
+<a href="https://ai-scientist-lab.psyverse.fun/">Ai Scientist Lab</a>
+<a href="https://ai-society-sandbox.psyverse.fun/">Ai Society Sandbox</a>
+<a href="https://aitools.psyverse.fun/" data-project="ai-tools-guide-henna">AI Tools Guide</a>
+<a href="https://ai-universe.psyverse.fun/">Ai Universe</a>
+<a href="https://alkaloid-atlas.psyverse.fun/">Alkaloid Atlas · 生物碱图志</a>
+<a href="https://apes.psyverse.fun/" data-project="apes-comparison">Apes Comparison</a>
+<a href="https://apis.psyverse.fun/" data-project="apis-rank">Apis Rank</a>
+<a href="https://appstore.psyverse.fun/" data-project="appstorepulse-x402">AppStorePulse x402 · 零密钥 Apple App Store 产品情报、ASO 搜索饱和度排行与 1-2★ 差评痛点挖掘机</a>
+<a href="https://architect.psyverse.fun/" data-project="architect-psyverse">Architect</a>
+<a href="https://arxiv.psyverse.fun/" data-project="arxivpulse-x402">ArxivPulse x402 · 零密钥 ArXiv 论文检索、BibTeX/Obsidian 编译器与 RAG 分块预言机</a>
+<a href="https://mindatlas.psyverse.fun/" data-project="atlas-of-mind">Atlas of Mind</a>
+<a href="https://attention.psyverse.fun/" data-project="attention-os">Attention Os</a>
+<a href="https://attraction-lab.psyverse.fun/">Attraction Lab</a>
+<a href="https://av.psyverse.fun/" data-project="autonomous-driving-ranking">Autonomous Driving</a>
+<a href="https://autonomous-software-civilization.psyverse.fun/">Autonomous Software Civilization</a>
+<a href="https://autoresearch.psyverse.fun/" data-project="autoresearch-showcase">Autoresearch</a>
+<a href="https://awaken-os.psyverse.fun/">Awaken Os</a>
+<a href="https://basesignal.psyverse.fun/" data-project="basesignal-x402">BaseSignal x402 · Base DeFi 实时交易信号、USDC 巨鲸链上流向与付款前收款地址安全审计</a>
+<a href="https://bci-engine.psyverse.fun/">Bci Engine</a>
+<a href="https://beginning-of-infinity.psyverse.fun/">Beginning Of Infinity</a>
+<a href="https://beverage-engine.psyverse.fun/">Beverage Engine</a>
+<a href="https://beyond-matter.psyverse.fun/">Beyond Matter</a>
+<a href="https://beyond-tech.psyverse.fun/">Beyond Technology · 技术之上</a>
+<a href="https://big-picture.psyverse.fun/">Big Picture</a>
+<a href="https://blockchain-atlas.psyverse.fun/">Blockchain Atlas</a>
+<a href="https://chains.psyverse.fun/" data-project="blockchain-performance-atlas">Blockchain Performance</a>
+<a href="https://blog.psyverse.fun/" data-project="gewenbo-blog">Blog</a>
+<a href="https://book-of-elon.psyverse.fun/">Book Of Elon</a>
+<a href="https://bounty.psyverse.fun/" data-project="bountypulse-x402">BountyPulse x402 · 零密钥开源悬赏、Web3 Grant 与防刷水饱和度雷达</a>
+<a href="https://brain.psyverse.fun/" data-project="brain-atlas-ten">Brain Atlas</a>
+<a href="https://brain-computer-interface-world.psyverse.fun/">Brain Computer Interface World</a>
+<a href="https://brasil.psyverse.fun/" data-project="brasilpulse-x402">BrasilPulse x402 · 零密钥巴西 CNPJ 企业尽调（BrasilAPI + ReceitaWS 容灾）、CEP/IBGE + Mercosul NCM 关税与央行 Selic/CDI/ISPB Pix 银行目录</a>
+<a href="https://bridgepulse.psyverse.fun/" data-project="bridgepulse-x402">BridgePulse x402 · 零密钥跨链桥聚合比价与 Calldata (Relay/DLN/LI.FI)、稳定币脱锚雷达与收益搬砖回本计算器</a>
+<a href="https://browser-agent.psyverse.fun/">Browser Agent</a>
+<a href="https://build-on-psy.psyverse.fun/">Build On Psy</a>
+<a href="https://calendar.psyverse.fun/" data-project="calendarpulse-x402">CalendarPulse x402 · 零密钥全球 110+ 国银行节假日、T+1/T+2 结算工作日求解器与 DST 全球交易所开闭市状态</a>
+<a href="https://canary.psyverse.fun/" data-project="canaryhook-x402">CanaryHook x402 · 结算金丝雀、多平台 Webhook 验签调试与 GitHub 供应链蜜罐雷达</a>
+<a href="https://carbon-capture-engine.psyverse.fun/">Carbon Capture Engine</a>
+<a href="https://centuries.psyverse.fun/">Centuries</a>
+<a href="https://chain.psyverse.fun/" data-project="chain-essence">Chain Essence</a>
+<a href="https://chainmind.psyverse.fun/" data-project="chainmind-psyverse">Chainmind</a>
+<a href="https://chainpulse.psyverse.fun/" data-project="chainpulse-x402">ChainPulse x402 · 多链安全情报</a>
+<a href="https://chaos-os.psyverse.fun/">Chaos Os</a>
+<a href="https://chaos-science.psyverse.fun/">Chaos Science</a>
+<a href="https://chaos-simulator.psyverse.fun/">Chaos Simulator</a>
+<a href="https://chargeback.psyverse.fun/" data-project="chargeback-shield-x402">ChargebackShield x402 · Visa CE3.0与Stripe拒付抗辩PDF引擎及10项合规扫描</a>
+<a href="https://china-greats.psyverse.fun/">China Greats</a>
+<a href="https://idc.psyverse.fun/" data-project="china-idc-ranking">China IDC</a>
+<a href="https://china-regional-systems.psyverse.fun/">China Regional Systems</a>
+<a href="https://china.psyverse.fun/" data-project="chinapulse-x402">ChinaPulse x402 · 零密钥中国国家统计局宏观 (PMI/CPI/PPI/M2/GDP/海关)、实时 A 股/港股/中概行情、国务院节假日/调休时钟与 GB 32100 统一社会信用代码 KYB</a>
+<a href="https://researchers.psyverse.fun/" data-project="chinese-ai-researchers">Chinese AI Researchers</a>
+<a href="https://cnkol.psyverse.fun/" data-project="chinese-crypto-kols">Chinese Crypto KOLs</a>
+<a href="https://names.psyverse.fun/" data-project="chinese-name-gen">Chinese Name Gen</a>
+<a href="https://chip-war-atlas.psyverse.fun/">Chip War Atlas</a>
+<a href="https://chrono-void.psyverse.fun/">Chrono Void</a>
+<a href="https://civilization-engine.psyverse.fun/">Civilization Engine</a>
+<a href="https://civilization-kernel.psyverse.fun/">Civilization Kernel · 文明内核</a>
+<a href="https://civilization-os.psyverse.fun/">Civilization Os</a>
+<a href="https://civilization-os-infinity.psyverse.fun/">Civilization Os Infinity</a>
+<a href="https://civilization-stack.psyverse.fun/">Civilization Stack · 文明栈</a>
+<a href="https://civilization-tech-tree.psyverse.fun/">Civilization Tech Tree</a>
+<a href="https://civilization-tree.psyverse.fun/">Civilization Tree</a>
+<a href="https://civilization-waves.psyverse.fun/">Civilization Waves</a>
+<a href="https://civilizations.psyverse.fun/" data-project="civilizations-compared">Civilizations Compared</a>
+<a href="https://civlab.psyverse.fun/">Civlab</a>
+<a href="https://civlab-ai-replacement-map.psyverse.fun/">Civlab Ai Replacement Map</a>
+<a href="https://civos.psyverse.fun/">Civos</a>
+<a href="https://civos-civilization-os.psyverse.fun/">Civos Civilization Os</a>
+<a href="https://civos-clan-civilization.psyverse.fun/">Civos Clan Civilization</a>
+<a href="https://civos-idea-evolution.psyverse.fun/">Civos Idea Evolution</a>
+<a href="https://civos-material-civilization.psyverse.fun/">Civos Material Civilization</a>
+<a href="https://civtech.psyverse.fun/">Civtech</a>
+<a href="https://clan-civilization.psyverse.fun/">Clan Civilization</a>
+<a href="https://clarity-os.psyverse.fun/">Clarity Os</a>
+<a href="https://clauseradar.psyverse.fun/" data-project="clauseradar-x402">ClauseRadar x402 · 合同/MSA/AI协议红线扫描与反制条款</a>
+<a href="https://climate-civilization.psyverse.fun/">Climate Civilization</a>
+<a href="https://cloudpulse.psyverse.fun/" data-project="cloudpulse-x402">CloudPulse x402 · 10大云厂商带宽出网账单、AWS NAT税与 H100/A100 GPU 算力套利预言机</a>
+<a href="https://coders.psyverse.fun/" data-project="coders-rank">Coders Rank</a>
+<a href="https://cognition-gym.psyverse.fun/">Cognition Gym</a>
+<a href="https://cognitive-civilization.psyverse.fun/">Cognitive Civilization</a>
+<a href="https://coinchart.psyverse.fun/" data-project="coinchart-x402">CoinChart x402 · 零密钥代币市值/供应量、DefiLlama 历史价格图表/% 涨跌与 4 所永续资金费率/OI 预言机</a>
+<a href="https://collapse-watch.psyverse.fun/">Collapse Watch</a>
+<a href="https://consent.psyverse.fun/" data-project="consentpulse-x402">ConsentPulse x402 · 零密钥网站追踪像素、预同意 Cookie 泄露与 Google Consent Mode v2 合规审计官</a>
+<a href="https://diet.psyverse.fun/" data-project="contextdiet-x402">ContextDiet x402 · 零密钥 JSON 列式压缩、RAG/日志去重与网页 Markdown/BM25 蒸馏预言机</a>
+<a href="https://convergence.psyverse.fun/" data-project="convergence-psyverse">Convergence</a>
+<a href="https://cosmos-to-code.psyverse.fun/">Cosmos to Code · 从宇宙到代码</a>
+<a href="https://creators.psyverse.fun/" data-project="creators-rank">Creators Rank</a>
+<a href="https://cronguard.psyverse.fun/" data-project="cronguard-x402">CronGuard x402 · 确定性 Anacron/Cron/Systemd/Launchd 持久化后门与基线漂移审计</a>
+<a href="https://kol.psyverse.fun/" data-project="crypto-kol">Crypto KOL</a>
+<a href="https://cryptocivilization.psyverse.fun/">Cryptocivilization</a>
+<a href="https://cve.psyverse.fun/" data-project="cvepulse-x402">CVEPulse x402 · 零密钥 CISA KEV 活跃利用漏洞、FIRST EPSS 30 天利用概率、NVD CVSS 与 OSV 补丁分级</a>
+<a href="https://cycle-engine.psyverse.fun/">Cycle Engine</a>
+<a href="https://daofaziran.psyverse.fun/">Dao Fa Ziran · 道法自然</a>
+<a href="https://decision-os.psyverse.fun/">Decision Os</a>
+<a href="https://deep-stack.psyverse.fun/">DEEP · 人类能力演化的七重深度</a>
+<a href="https://democracy-engine.psyverse.fun/">Democracy Engine</a>
+<a href="https://depguard.psyverse.fun/" data-project="depguard-x402">DepGuard x402 · AI 依赖投毒/OSV漏洞与协议审计</a>
+<a href="https://desire-atlas.psyverse.fun/">Desire Atlas</a>
+<a href="https://devour.psyverse.fun/">Devour · 吞噬</a>
+<a href="https://digital-species.psyverse.fun/">Digital Species</a>
+<a href="https://dimension.psyverse.fun/">DIMENSION · 维度</a>
+<a href="https://divergence.psyverse.fun/">Divergence · 命运的分化</a>
+<a href="https://doc.psyverse.fun/" data-project="docpulse-x402">DocPulse x402 · 零依赖纯 Node DOCX/XLSX 表格提取、PDF AcroForm 表单字段检查与损坏 PDF XRef 修复</a>
+<a href="https://dongbei-renaissance.psyverse.fun/">Dongbei Renaissance</a>
+<a href="https://dream-foundry.psyverse.fun/">Dream Foundry</a>
+<a href="https://dust-to-civilization.psyverse.fun/">Dust to Civilization · 尘到文明</a>
+<a href="https://electric-civilization.psyverse.fun/">Electric Civilization · 电气文明</a>
+<a href="https://elements-of-civilization.psyverse.fun/">Elements Of Civilization</a>
+<a href="https://eleven-dimensions.psyverse.fun/">Eleven Dimensions</a>
+<a href="https://elon-observatory.psyverse.fun/">Elon Observatory · 马斯克观测站</a>
+<a href="https://tech.psyverse.fun/" data-project="emerging-tech-nine">Emerging Tech</a>
+<a href="https://emotion-os.psyverse.fun/">Emotion Os</a>
+<a href="https://energy-engine.psyverse.fun/">Energy Engine</a>
+<a href="https://entity.psyverse.fun/" data-project="entitypulse-x402">EntityPulse x402 · 零密钥巴西 CNPJ 商事核验、全球 GLEIF LEI 与供应商 KYB 域名可信审计官</a>
+<a href="https://entropy.psyverse.fun/">Entropy · 熵 — The Ultimate Direction of the Universe</a>
+<a href="https://equality-engine.psyverse.fun/">Equality Engine</a>
+<a href="https://error.psyverse.fun/" data-project="errorpulse-x402">ErrorPulse x402 · 2KB Sentry 平替、JS/Node 堆栈指纹归因与自托管错误采集套件</a>
+<a href="https://ethics-engine.psyverse.fun/">Ethics Engine</a>
+<a href="https://evolution-of-eyes.psyverse.fun/">Evolution Of Eyes</a>
+<a href="https://protocol.psyverse.fun/" data-project="hypothesis-protocol">Experimental Protocol Generator · 实验方案生成器</a>
+<a href="https://failure-museum.psyverse.fun/">Failure Museum</a>
+<a href="https://figures.psyverse.fun/" data-project="figures-rank">Figures Rank</a>
+<a href="https://filingpulse.psyverse.fun/" data-project="filingpulse-x402">FilingPulse x402 · 实时SEC EDGAR XBRL财报、Form 4内幕交易与GLEIF LEI企业KYB</a>
+<a href="https://first-cause-books.psyverse.fun/">First Cause Books</a>
+<a href="https://first-principles.psyverse.fun/">First Principles</a>
+<a href="https://five-challenges.psyverse.fun/">Five Challenges · 五大挑战</a>
+<a href="https://five-elements.psyverse.fun/">Five Elements</a>
+<a href="https://five-frontiers.psyverse.fun/">Five Frontiers</a>
+<a href="https://five-horizons.psyverse.fun/">Five Horizons · 五大远景</a>
+<a href="https://five-worlds.psyverse.fun/">Five Worlds · 五世界</a>
+<a href="https://flow-state.psyverse.fun/">Flow · 心流</a>
+<a href="https://four-primitives.psyverse.fun/">Four Primitives</a>
+<a href="https://anime-ages.psyverse.fun/">FrameByAge · 全年龄段动画片指南</a>
+<a href="https://frontier-garrisons.psyverse.fun/">Frontier Garrisons</a>
+<a href="https://fundpulse.psyverse.fun/" data-project="fundpulse-x402">FundPulse x402 · 零密钥 SEC EDGAR 13F-HR 顶级机构鲸鱼持仓汇总、QoQ 增减仓差分与多基金抱团共识</a>
+<a href="https://fusion-os.psyverse.fun/">Fusion Os</a>
+<a href="https://future-economy.psyverse.fun/">Future Economy</a>
+<a href="https://future-energy-dashboard.psyverse.fun/">Future Energy Dashboard</a>
+<a href="https://future-materials-database.psyverse.fun/">Future Materials Database · 未来材料数据库</a>
+<a href="https://future-simulator.psyverse.fun/">Future Simulator</a>
+<a href="https://fx.psyverse.fun/" data-project="fxpulse-x402">FxPulse x402 · 零密钥 ECB + 200+ 币种实时汇率换算、ISO 4217 最小精度取整、30d 波动率与美国财政部基准利率/报税汇率</a>
+<a href="https://gaspulse.psyverse.fun/" data-project="gaspulse-x402">GasPulse x402 · Base L2 费率分位预言机、5 链 Tx 美元精算与零密钥 ERC-20 余额扫描</a>
+<a href="https://ge.psyverse.fun/" data-project="ge-clan-atlas">Ge Clan Atlas</a>
+<a href="https://gear.psyverse.fun/" data-project="gear-rank">Gear Rank</a>
+<a href="https://gene-editing-engine.psyverse.fun/">Gene Editing Engine</a>
+<a href="https://genius.psyverse.fun/">Genius</a>
+<a href="https://geopulse.psyverse.fun/" data-project="geopulse-x402">GeoPulse x402 · AI 搜索与 GEO 引用体检</a>
+<a href="https://atlas.psyverse.fun/" data-project="global-atlas-lake">Global Atlas</a>
+<a href="https://global-materials-graph.psyverse.fun/">Global Materials Graph</a>
+<a href="https://goldi.psyverse.fun/">Goldi</a>
+<a href="https://gosu.psyverse.fun/" data-project="gosu-yu">Gosu Yu</a>
+<a href="https://gov.psyverse.fun/" data-project="govpulse-x402">GovPulse x402 · 零密钥美国 USASpending.gov v2 联邦合同检索、12位 SAM UEI 承包商画像与 Federal Register 法规/征求意见倒计时</a>
+<a href="https://grand-unification.psyverse.fun/">Grand Unification</a>
+<a href="https://grassland.psyverse.fun/" data-project="grassland-atlas">Grassland Atlas</a>
+<a href="https://gravity-engine.psyverse.fun/">Gravity Engine</a>
+<a href="https://gravity-garden.psyverse.fun/">Gravity Garden · 重力花园</a>
+<a href="https://greatest-ideas.psyverse.fun/">Greatest Ideas</a>
+<a href="https://hanzi-genesis.psyverse.fun/">Hanzi Genesis</a>
+<a href="https://happiness-engine.psyverse.fun/">Happiness Engine</a>
+<a href="https://happy-crush.psyverse.fun/">Happy Crush · 开心消消乐</a>
+<a href="https://hassabis-codex.psyverse.fun/">Hassabis Codex</a>
+<a href="https://hazard.psyverse.fun/" data-project="hazardpulse-x402">HazardPulse x402 · 零密钥 USGS 地震目录、NASA EONET 自然灾害、NOAA 极端天气预警与 0-100 供应链半径风险评分</a>
+<a href="https://health-engine.psyverse.fun/">Health Engine</a>
+<a href="https://heat.psyverse.fun/" data-project="heating-comparison">Heating Comparison</a>
+<a href="https://highway.psyverse.fun/" data-project="prototype-indol-five">Highway</a>
+<a href="https://how-the-world-works.psyverse.fun/">How The World Works</a>
+<a href="https://huangqihai-civilization.psyverse.fun/">Huangqihai Civilization</a>
+<a href="https://hub.psyverse.fun/" data-project="gewenbo-hub">Hub</a>
+<a href="https://human-factory.psyverse.fun/">Human Factory · 人类制造厂</a>
+<a href="https://human-future-atlas.psyverse.fun/">Human Future Atlas</a>
+<a href="https://human-memory-project.psyverse.fun/">Human Memory Project</a>
+<a href="https://human-operating-system.psyverse.fun/">Human Operating System</a>
+<a href="https://human-os.psyverse.fun/">Human Os</a>
+<a href="https://human-rights-engine.psyverse.fun/">Human Rights Engine</a>
+<a href="https://spiritual-universe.psyverse.fun/">Human Spiritual Universe · 人类精神宇宙</a>
+<a href="https://humanity-os.psyverse.fun/">Humanity OS</a>
+<a href="https://humanity-problem-database.psyverse.fun/">Humanity Problem Database</a>
+<a href="https://humanoids.psyverse.fun/" data-project="humanoid-robots-ranking">Humanoid Robots</a>
+<a href="https://idea-engine.psyverse.fun/">Idea Engine · 思想引擎</a>
+<a href="https://idea-evolution.psyverse.fun/">Idea Evolution</a>
+<a href="https://idea-of-the-brain.psyverse.fun/">Idea Of The Brain</a>
+<a href="https://ideaspace.psyverse.fun/" data-project="ideaspace-psyverse">Ideaspace</a>
+<a href="https://ides.psyverse.fun/" data-project="ides-rank">Ides Rank</a>
+<a href="https://imagination-engine.psyverse.fun/">Imagination Engine</a>
+<a href="https://imitation-atlas.psyverse.fun/">Imitation Atlas</a>
+<a href="https://immortality-engine.psyverse.fun/">Immortality Engine</a>
+<a href="https://triangle.psyverse.fun/" data-project="impossible-triangle-lemon">Impossible Triangle</a>
+<a href="https://influence-os.psyverse.fun/">Influence Os</a>
+<a href="https://inner-monologue.psyverse.fun/">Inner Monologue</a>
+<a href="https://innovation-engines.psyverse.fun/">Innovation Engines</a>
+<a href="https://innovators.psyverse.fun/" data-project="innovators-atlas">Innovators Atlas</a>
+<a href="https://intelligence-market.vercel.app/">Intelligence Market</a>
+<a href="https://intelligence-network.psyverse.fun/">Intelligence Network</a>
+<a href="https://internet-of-agents.psyverse.fun/">Internet of Agents · Agent 互联网</a>
+<a href="https://internet-tribes.psyverse.fun/">Internet Tribes</a>
+<a href="https://invisible-flows.psyverse.fun/">Invisible Flows · 无形之流</a>
+<a href="https://invisible-systems.psyverse.fun/">Invisible Systems</a>
+<a href="https://invoicemint.psyverse.fun/" data-project="invoicemint-x402">InvoiceMint x402 · 确定性A4 PDF发票与28国VAT/W-8BEN税务审计</a>
+<a href="https://ippulse.psyverse.fun/" data-project="ippulse-x402">IpPulse x402 · 零密钥 IP 地理定位、ASN/BGP、云厂商 CIDR、Tor/Spamhaus 欺诈风控预言机</a>
+<a href="https://island.psyverse.fun/" data-project="island-gun-king">Island Strategy</a>
+<a href="https://jin-atlas.psyverse.fun/">Jin Atlas</a>
+<a href="https://kalshi.psyverse.fun/" data-project="kalshipulse-x402">KalshiPulse x402 · 零密钥美国 CFTC Kalshi 预测市场赔率、二元 L2 订单簿 VWAP 滑点与 Polymarket 跨平台套利雷达</a>
+<a href="https://knowledge-compression-engine.psyverse.fun/">Knowledge Compression Engine</a>
+<a href="https://knowledge-os.psyverse.fun/">Knowledge Os</a>
+<a href="https://langbrain.psyverse.fun/">Langbrain</a>
+<a href="https://last-seen.psyverse.fun/">Last Seen</a>
+<a href="https://launchatlas.psyverse.fun/" data-project="launchatlas-x402">LaunchAtlas x402 · 36+ AI/SaaS/MCP发射目录雷达与12项上线体检</a>
+<a href="https://laws-of-reality.psyverse.fun/">Laws Of Reality</a>
+<a href="https://leadpulse.psyverse.fun/" data-project="leadpulse-x402">LeadPulse x402 · 零API Key B2B域名背景调查、28项技术栈/ATS招聘雷达与外联套件</a>
+<a href="https://learn.psyverse.fun/" data-project="learn-rank">Learn Rank</a>
+<a href="https://ledger.psyverse.fun/" data-project="ledger-psyverse">Ledger</a>
+<a href="https://liberation-engine.psyverse.fun/">Liberation Engine</a>
+<a href="https://libertarian.psyverse.fun/">Libertarian</a>
+<a href="https://life-cinematic.psyverse.fun/">Life Cinematic</a>
+<a href="https://life-os.psyverse.fun/">Life Os</a>
+<a href="https://links.psyverse.fun/" data-project="gewenbo-links">Links</a>
+<a href="https://liquid-civilization.psyverse.fun/">Liquid Civilization · 液体文明</a>
+<a href="https://llms.psyverse.fun/" data-project="llm-models">LLM Models</a>
+<a href="https://wiki.psyverse.fun/" data-project="llm-wiki-snowy">LLM Wiki</a>
+<a href="https://mailpulse.psyverse.fun/" data-project="mailpulse-x402">MailPulse x402 · 递归SPF防雷、16路DKIM/DMARC与Chrome扩展套件</a>
+<a href="https://market.psyverse.fun/" data-project="marketpulse-x402">MarketPulse x402 · 零密钥加密货币现货、7日恐慌贪婪指数、新闻情绪与160+法币外汇预言机</a>
+<a href="https://mask-engine.psyverse.fun/">Mask Engine</a>
+<a href="https://material-civilization.psyverse.fun/">Material Civilization</a>
+<a href="https://mcp-shield.psyverse.fun/" data-project="mcp-shield-x402">MCP Shield x402 · MCP 安全扫描</a>
+<a href="https://meaning.psyverse.fun/" data-project="meaning-engine">Meaning Engine · 意义引擎</a>
+<a href="https://med.psyverse.fun/" data-project="medpulse-x402">MedPulse x402 · 零密钥美国 CMS NPPES NPI 医疗/牙医机构核验、OpenFDA 药品标签/召回/不良反应与 ClinicalTrials.gov v2 临床试验管线</a>
+<a href="https://memory-atlas.psyverse.fun/">Memory Atlas</a>
+<a href="https://memory-flip.psyverse.fun/">Memory Flip · 翻牌配对</a>
+<a href="https://meta-civilization.psyverse.fun/">META-CIVILIZATION · 元文明</a>
+<a href="https://tech-migration.psyverse.fun/">Migration of Technological Centers · 技术中心的迁移</a>
+<a href="https://miletus-engine.psyverse.fun/">Miletus Engine · 米利都引擎</a>
+<a href="https://mind-arena.psyverse.fun/">Mind Arena</a>
+<a href="https://mind-vs-machine.psyverse.fun/">Mind vs Machine · 心智与机器</a>
+<a href="https://mindforge.psyverse.fun/">Mindforge</a>
+<a href="https://mindi.psyverse.fun/">Mindi</a>
+<a href="https://mindseye.psyverse.fun/">Mindseye</a>
+<a href="https://minimum-units.psyverse.fun/">Minimum Units</a>
+<a href="https://mirror-civilizations.psyverse.fun/">Mirror Civilizations</a>
+<a href="https://mission-engine.psyverse.fun/">Mission Engine</a>
+<a href="https://modelpulse.psyverse.fun/" data-project="modelpulse-x402">ModelPulse x402 · 零密钥 HuggingFace 开源模型显存量化精算、Pickle/开源协议体检与 OpenRouter 自建盈亏平衡点</a>
+<a href="https://money-engine.psyverse.fun/">Money Engine</a>
+<a href="https://mountain-merchants.psyverse.fun/">Mountain Merchants</a>
+<a href="https://musk-codex.psyverse.fun/">Musk Codex</a>
+<a href="https://namescope.psyverse.fun/" data-project="namescope-x402">NameScope x402 · 域名 RDAP 与包名品牌查重</a>
+<a href="https://narrative.psyverse.fun/">Narrative</a>
+<a href="https://need-engine.psyverse.fun/">Need Engine</a>
+<a href="https://neolithic-world.psyverse.fun/">Neolithic World</a>
+<a href="https://nexus-book.psyverse.fun/">Nexus Book</a>
+<a href="https://nichepulse.psyverse.fun/" data-project="nichepulse-x402">NichePulse x402 · App Store 评分密度、HN 讨论热度与 npm 开源供给实时需求验证引擎</a>
+<a href="https://nietzsche-plato.psyverse.fun/">Nietzsche Plato</a>
+<a href="https://north-rules-south.psyverse.fun/">North Rules South</a>
+<a href="https://oceanic-civilization.psyverse.fun/">Oceanic Civilization</a>
+<a href="https://oddspulse.psyverse.fun/" data-project="oddspulse-x402">OddsPulse x402 · Polymarket CLOB 真实滑点、多结果荷兰书套利与高胜率债券 APY 引擎</a>
+<a href="https://offerpulse.psyverse.fun/" data-project="offerpulse-x402">OfferPulse x402 · 单位经济效益、盈亏平衡 ROAS、价值堆叠组合包与转化文案门控引擎</a>
+<a href="https://omega.psyverse.fun/" data-project="omega-engine">Omega Engine</a>
+<a href="https://omnifi.psyverse.fun/">Omnifi</a>
+<a href="https://omniverse.psyverse.fun/">Omniverse</a>
+<a href="https://optics-engine.psyverse.fun/">Optics Engine</a>
+<a href="https://org.psyverse.fun/" data-project="organization-atlas">Organization Atlas</a>
+<a href="https://origins-of-technology.psyverse.fun/">Origins Of Technology</a>
+<a href="https://oss.psyverse.fun/" data-project="oss-rank">Oss Rank</a>
+<a href="https://pacific-rim-ports.psyverse.fun/">Pacific Rim Ports</a>
+<a href="https://parallel-life.psyverse.fun/">Parallel Life</a>
+<a href="https://parenting-os.psyverse.fun/">Parenting Os</a>
+<a href="https://payrail.psyverse.fun/" data-project="payrail-radar">PayRail Radar · 支付通道费率雷达</a>
+<a href="https://perppulse.psyverse.fun/" data-project="perppulse-x402">Perppulse X402</a>
+<a href="https://persona-engine.psyverse.fun/">Persona Engine</a>
+<a href="https://photon-fly.psyverse.fun/">Photon Fly · 光子飞行</a>
+<a href="https://places.psyverse.fun/" data-project="placepulse-x402">PlacePulse x402 · 零密钥 OSM 商家与 POI 搜索、Open-Meteo 全球天气/AQI 与 Haversine 地理距离矩阵</a>
+<a href="https://value-planes.psyverse.fun/">Planes of Value · 价值位面</a>
+<a href="https://planetary-engine.psyverse.fun/">Planetary Engine</a>
+<a href="https://policypulse.psyverse.fun/" data-project="policypulse-x402">PolicyPulse x402 · Stripe/Paddle 商户合规体检</a>
+<a href="https://power-civilization-engine.psyverse.fun/">Power Civilization Engine · 能量文明引擎</a>
+<a href="https://pricecraft.psyverse.fun/" data-project="pricecraft-x402">PriceCraft x402 · SaaS定价拆解、3档分层与25国PPP购买力平价架构师</a>
+<a href="https://privacy.psyverse.fun/" data-project="privacy-zk-landscape">Privacy / ZK Landscape</a>
+<a href="https://product-engine.psyverse.fun/">Product Engine</a>
+<a href="https://prompts.psyverse.fun/" data-project="prompt-vault-two-sooty">Prompt Vault</a>
+<a href="https://promptgate.psyverse.fun/" data-project="promptgate-x402">PromptGate x402 · 14项间接提示词注入防火墙与 GitLab/GitHub Issue/Markdown 净化网关</a>
+<a href="https://psy-architecture.psyverse.fun/">Psy Architecture</a>
+<a href="https://psy-civilization.psyverse.fun/">Psy Civilization</a>
+<a href="https://psy-killer-apps.psyverse.fun/">Psy Killer Apps</a>
+<a href="https://psy.psyverse.fun/" data-project="psy-protocol-site">Psy Protocol</a>
+<a href="https://psy-protocol-spec.psyverse.fun/">Psy Protocol Spec</a>
+<a href="https://psy-research.psyverse.fun/">Psy Protocol · Brief</a>
+<a href="https://psy-spec.psyverse.fun/">Psy Spec</a>
+<a href="https://psy-wallet.psyverse.fun/">Psy Wallet</a>
+<a href="https://genesis.psyverse.fun/" data-project="psyverse-genesis">Psyverse Genesis</a>
+<a href="https://psyverse-os.psyverse.fun/">Psyverse Os</a>
+<a href="https://psyverse.fun/" data-project="gewenbo-manifesto">Psyverse · 繁星永恒会</a>
+<a href="https://psyword.psyverse.fun/">Psyword · 每日一词</a>
+<a href="https://quantpulse.psyverse.fun/" data-project="quantpulse-x402">QuantPulse x402 · 零密钥 BTC/ETH/SOL 60分钟概率预测、RSI/EMA/ATR 量化信号与恐慌贪婪/稳定币宏观周期预言机</a>
+<a href="https://quantum-computing-visualizer.psyverse.fun/">Quantum Computing Visualizer</a>
+<a href="https://quantum.psyverse.fun/" data-project="quantum-crypto-three">Quantum Crypto</a>
+<a href="https://quantum-reality.psyverse.fun/">Quantum Reality</a>
+<a href="https://read-every-book.psyverse.fun/">Read Every Book</a>
+<a href="https://reality-engine.psyverse.fun/">Reality Engine</a>
+<a href="https://reality-kernel.psyverse.fun/">Reality Kernel</a>
+<a href="https://reality-simulation-engine.psyverse.fun/">Reality Simulation Engine</a>
+<a href="https://reality-stack.psyverse.fun/">Reality Stack</a>
+<a href="https://receipt.psyverse.fun/" data-project="receiptproof-x402">ReceiptProof x402 · 零密钥 5 链 USDC/USDT 转账凭据存证、批量对账与终局性预言机</a>
+<a href="https://replay.psyverse.fun/" data-project="replaypulse-x402">ReplayPulse x402 · 确定性工作流重试/回放轨迹审计、重复副作用与基准漂移对比</a>
+<a href="https://rivalwatch.psyverse.fun/" data-project="rivalwatch-x402">RivalWatch x402 · 多竞品实时定价对比、定位差异与B2B销售战卡引擎</a>
+<a href="https://robot-civilization-observatory.psyverse.fun/">Robot Civilization Observatory</a>
+<a href="https://rockefeller-letters.psyverse.fun/">Rockefeller Letters</a>
+<a href="https://router.psyverse.fun/" data-project="routerpulse-x402">RouterPulse x402 · 大模型涨价 10x 自动路由平替、LiteLLM/OpenRouter 容灾编译与代理套件</a>
+<a href="https://rule-of-law-engine.psyverse.fun/">Rule Of Law Engine</a>
+<a href="https://saas.psyverse.fun/" data-project="saas-rank">Saas Rank</a>
+<a href="https://saasstack.psyverse.fun/" data-project="saasstack-radar">SaaSStack Radar · 16云/GPU TCO精算、联盟排雷与pSEO建站套件</a>
+<a href="https://sanctionpulse.psyverse.fun/" data-project="sanctionpulse-x402">SanctionPulse x402 · 零密钥美国财政部 OFAC SDN 加密钱包/实体制裁筛查、25 目标批量 AML 与转账前合规存证</a>
+<a href="https://sanyuan.psyverse.fun/">Sanyuan</a>
+<a href="https://sapiens.psyverse.fun/">Sapiens</a>
+<a href="https://sauce-civilization.psyverse.fun/">Sauce Civilization · 酱文明</a>
+<a href="https://schemapulse.psyverse.fun/" data-project="schemapulse-x402">Schemapulse X402</a>
+<a href="https://searchpulse.psyverse.fun/" data-project="searchpulse-x402">SearchPulse x402 · 零密钥零膨胀 AI Web 搜索、多源科技资讯脉冲与 StackOverflow/GitHub 开发问答</a>
+<a href="https://self-construction-os.psyverse.fun/">Self Construction Os</a>
+<a href="https://self-engine.psyverse.fun/">Self Engine · 自我引擎</a>
+<a href="https://self-suggestion.psyverse.fun/">Self Suggestion</a>
+<a href="https://selfcraft.psyverse.fun/">Selfcraft</a>
+<a href="https://sensory-os.psyverse.fun/">Sensory Os</a>
+<a href="https://sentience.psyverse.fun/">Sentience</a>
+<a href="https://service-engine.psyverse.fun/">Service Engine</a>
+<a href="https://seven-tongues.psyverse.fun/">Seven Tongues · 七语</a>
+<a href="https://shaman.psyverse.fun/">Shaman</a>
+<a href="https://shenzhen-bay.psyverse.fun/">Shenzhen Bay</a>
+<a href="https://shenzhen-velocity.psyverse.fun/">Shenzhen Bay Velocity · 深圳湾极速</a>
+<a href="https://shenzhen-vs-seoul.psyverse.fun/">Shenzhen vs Seoul · 深圳 vs 首尔</a>
+<a href="https://shipguard.psyverse.fun/" data-project="shipguard-x402">ShipGuard x402 · 生产上线安全与密钥体检</a>
+<a href="https://signal.psyverse.fun/" data-project="signal-os">Signal OS</a>
+<a href="https://silicon-ideology.psyverse.fun/">Silicon Valley Ideological Universe · 硅谷思想宇宙</a>
+<a href="https://sim.psyverse.fun/" data-project="simulation-universe">Simulation Universe</a>
+<a href="https://sinosphere.psyverse.fun/">Sinosphere</a>
+<a href="https://skillguard.psyverse.fun/" data-project="skillguard-x402">SkillGuard x402 · AI Skill 与 CLAUDE.md 投毒审计</a>
+<a href="https://skills.psyverse.fun/" data-project="skills-showcase">Skills Showcase</a>
+<a href="https://social-temperature.psyverse.fun/">Social Temperature</a>
+<a href="https://solpulse.psyverse.fun/" data-project="solpulse-x402">SolPulse x402 · 零密钥 Solana 优先费分位预言机、Jito 小费地板与 SPL Mint 貔貅审计</a>
+<a href="https://solswap.psyverse.fun/" data-project="solswap-x402">SolSwap x402 · 零密钥 Solana Jupiter v1 聚合报价、无托管 VersionedTransaction 交易构建与 1x/5x/20x 滑点风控</a>
+<a href="https://southward-migration.psyverse.fun/">Southward Migration</a>
+<a href="https://sovereign-ai.psyverse.fun/">Sovereign AI Hub · 自主搭建与改造 AI 工具</a>
+<a href="https://spacetime-engine.psyverse.fun/">Spacetime Engine</a>
+<a href="https://sprint.psyverse.fun/" data-project="sprintpulse-x402">SprintPulse x402 · 零依赖敏捷冲刺速率预测、DORA 交付周期分位数与依赖阻塞图负载分配</a>
+<a href="https://staples.psyverse.fun/" data-project="staple-foods-atlas">Staple Foods</a>
+<a href="https://statement.psyverse.fun/" data-project="statementpulse-x402">StatementPulse x402 · 零依赖多格式银行流水 (CSV/OFX/QBO/MT940/camt.053) 标准化、3轮发票对账与复式记账导出</a>
+<a href="https://states-of-reality.psyverse.fun/">States Of Reality</a>
+<a href="https://statistical-intelligence.psyverse.fun/">Statistical Intelligence</a>
+<a href="https://steam-civilization.psyverse.fun/">Steam Civilization</a>
+<a href="https://steam.psyverse.fun/" data-project="steampulse-x402">SteamPulse x402 · 零密钥 Steam 游戏目录检索、实时在线 CCU、特惠榜与多区定价平价预言机</a>
+<a href="https://steppe-empire.psyverse.fun/">Steppe Empire</a>
+<a href="https://steve-jobs.psyverse.fun/">Steve Jobs</a>
+<a href="https://store.psyverse.fun/" data-project="gewenbo-store">Store</a>
+<a href="https://asc.psyverse.fun/" data-project="asc-config-x402">StoreKit &amp; ASC Config x402 · App Store Connect IAP/订阅与 Xcode .storekit v4 自动化编译器</a>
+<a href="https://strategy-os.psyverse.fun/">Strategy Os</a>
+<a href="https://string.psyverse.fun/" data-project="web-topaz-two-62">String Theory</a>
+<a href="https://surnames.psyverse.fun/" data-project="surname-atlas">Surname Atlas</a>
+<a href="https://survival-intelligence.psyverse.fun/">Survival Intelligence</a>
+<a href="https://suyu.psyverse.fun/">Suyu · 戈苏御</a>
+<a href="https://swappulse.psyverse.fun/" data-project="swappulse-x402">SwapPulse x402 · 零密钥 Base/EVM DEX 聚合报价与可执行 Calldata、ERC-20/721 totalSupply 探针与池深度滑点预言机</a>
+<a href="https://synthetic-history.psyverse.fun/">Synthetic History</a>
+<a href="https://tao.psyverse.fun/" data-project="tao-science">Tao Science</a>
+<a href="https://taoism.psyverse.fun/">TAO · 道 · 道德经</a>
+<a href="https://tariff.psyverse.fun/" data-project="tariffpulse-x402">TariffPulse x402 · 零密钥美国 USITC HTS 关税编码检索、FTA/MPF/HMF 税费、22 国最低免税额与多 SKU 落地成本分摊</a>
+<a href="https://taxnexus.psyverse.fun/" data-project="taxnexus-x402">TaxNexus x402 · 美国51州经济联结、全球VAT阈值与Stripe Tax/MoR盈亏平衡引擎</a>
+<a href="https://tech-civilization.psyverse.fun/">Tech Civilization Atlas · 科技文明图谱</a>
+<a href="https://tech-cosmos.psyverse.fun/">Tech Cosmos · 科技宇宙</a>
+<a href="https://levels.psyverse.fun/" data-project="tech-levels">Tech Levels</a>
+<a href="https://techne.psyverse.fun/">Techne</a>
+<a href="https://ten-heavens.psyverse.fun/">Ten Heavens</a>
+<a href="https://boredom-architecture.psyverse.fun/">The Architecture of Boredom · 无聊的建筑</a>
+<a href="https://critical-path-of-reality.psyverse.fun/">The Critical Path of Reality · 宇宙关键路径</a>
+<a href="https://dream-machine.psyverse.fun/">The Dream Machine · 梦境机器</a>
+<a href="https://consciousness.psyverse.fun/">The Essence of Consciousness · 意识的本质</a>
+<a href="https://essence-of-life.psyverse.fun/">The Essence of Life · 生命的本质</a>
+<a href="https://founders-dilemma.psyverse.fun/">The Founder's Dilemma · 开国者的两难</a>
+<a href="https://gosu-yu-codex.psyverse.fun/">The Gosu Yu Codex · 戈苏御宇宙典</a>
+<a href="https://great-convergence.psyverse.fun/">The Great Convergence · 大融合</a>
+<a href="https://the-human-library.psyverse.fun/">The Human Library</a>
+<a href="https://minds-eye.psyverse.fun/">The Mind’s Eye · 心灵之眼</a>
+<a href="https://planetary-brain.psyverse.fun/">The Planetary Brain · 行星大脑</a>
+<a href="https://kangxi-red-letter.psyverse.fun/">The Red Letter · 康熙的红票</a>
+<a href="https://seeker.psyverse.fun/" data-project="the-seeker">The Seeker</a>
+<a href="https://universe-of-ideas.psyverse.fun/">The Universe of Human Ideas · 人类思想宇宙</a>
+<a href="https://x-playbook.psyverse.fun/">The X Playbook · X 发布手册</a>
+<a href="https://minds.psyverse.fun/" data-project="thinking-styles-atlas">Thinking Styles</a>
+<a href="https://regions.psyverse.fun/" data-project="three-regions">Three Regions</a>
+<a href="https://roads.psyverse.fun/" data-project="three-roads-agi">Three Roads to AGI</a>
+<a href="https://time.psyverse.fun/" data-project="time-machine">Time Machine</a>
+<a href="https://time-travel.psyverse.fun/">Time Travel</a>
+<a href="https://tlsguard.psyverse.fun/" data-project="tlsguard-x402">TLSGuard x402 · 确定性 X.509 PEM 证书、mTLS 配置与实时 TLS/HSTS/CAA 握手审计</a>
+<a href="https://token-civilization.psyverse.fun/">Token Civilization · Token 文明</a>
+<a href="https://dance.psyverse.fun/" data-project="tokendance">Tokendance</a>
+<a href="https://tokenmargin.psyverse.fun/" data-project="tokenmargin-radar">TokenMargin Radar · LLM 成本雷达</a>
+<a href="https://tokenrisk.psyverse.fun/" data-project="tokenrisk-x402">TokenRisk x402 · 多预言机 Base/EVM 代币貔貅盘、隐形滑点与池子风险审计引擎</a>
+<a href="https://tonpulse.psyverse.fun/" data-project="tonpulse-x402">TonPulse x402 · 零密钥 TON DEX (Ston.fi/DeDust) 聚合报价、Jetton 增发/撤权安全审计与钱包垃圾空投过滤</a>
+<a href="https://tools.psyverse.fun/" data-project="tool-hub">Tool Hub</a>
+<a href="https://ai-founders.psyverse.fun/">Top 100 AI Founders · 全球 AI 创始人排行榜</a>
+<a href="https://trend-engine.psyverse.fun/">Trend Engine</a>
+<a href="https://triage.psyverse.fun/" data-project="triagepulse-x402">TriagePulse x402 · 零席位税 Canny 平替、用户反馈/GitHub Issue 智能聚类与 RICE 优先级引擎</a>
+<a href="https://truncguard.psyverse.fun/" data-project="truncguard-x402">TruncGuard x402 · 确定性 LLM 静默截断、FASTA/SFT 删行与代码省略号拦截审计</a>
+<a href="https://truth.psyverse.fun/" data-project="truth-engine">Truth Engine</a>
+<a href="https://truth-goodness-beauty.psyverse.fun/">Truth Goodness Beauty</a>
+<a href="https://uncertainty-os.psyverse.fun/">Uncertainty Os</a>
+<a href="https://universal-love-engine.psyverse.fun/">Universal Love Engine</a>
+<a href="https://urcde.psyverse.fun/" data-project="urcde-engine">Urcde Engine</a>
+<a href="https://vat.psyverse.fun/" data-project="vatpulse-x402">VatPulse x402 · 零密钥欧盟 VIES 税号核验、ISO 13616 IBAN/BIC/SEPA 校验与欧洲央行 EuroFX B2B 反向征税发票合规</a>
+<a href="https://vertical-farming-engine.psyverse.fun/">Vertical Farming Engine</a>
+<a href="https://spatial-computing.psyverse.fun/">Virtual Reality Engine · 虚拟现实引擎</a>
+<a href="https://vision-stack.psyverse.fun/">Vision Stack · 视觉栈</a>
+<a href="https://vr-engine.psyverse.fun/">Vr Engine</a>
+<a href="https://warp.psyverse.fun/" data-project="curvature-engine">Warp · Curvature Engine</a>
+<a href="https://wealth-engine.psyverse.fun/">Wealth Engine</a>
+<a href="https://weather.psyverse.fun/" data-project="weatherpulse-x402">WeatherPulse x402 · 零密钥全球天气预报、US/EU AQI 空气质量、1 年历史气候异常与 0-100 出行风险评分</a>
+<a href="https://whalepulse.psyverse.fun/" data-project="whalepulse-x402">WhalePulse x402 · 零密钥 Polymarket Data API v2 聪明钱 PnL 榜、巨鲸持仓/胜率/HHI 体检与跟单共识雷达</a>
+<a href="https://fenghun.psyverse.fun/">Wind Soul Quiz · 戈苏御 · 风魂人格测试</a>
+<a href="https://world-changers.psyverse.fun/">World Changers</a>
+<a href="https://x402-kit.psyverse.fun/" data-project="x402-launch-kit">x402 LaunchKit · x402 上线体检</a>
+<a href="https://haplo.psyverse.fun/" data-project="y-haplogroups">Y-Haplogroups</a>
+<a href="https://yellow-river-frontier.psyverse.fun/">Yellow River Frontier</a>
+<a href="https://yieldpulse.psyverse.fun/" data-project="yieldpulse-x402">YieldPulse x402 · 多链稳定币实时净APY预言机与金库套件</a>
+<a href="https://zk-civilization.psyverse.fun/">Zk Civilization</a>
+      </div>
+    </details>
   </div>
+  <details class="atlas-unavailable">
+    <summary><span class="cn">暂时无法访问的项目</span> <span class="en">Temporarily unavailable projects</span></summary>
+    <p><span class="cn">2026 年 12 月 26 日核对时，以下项目的托管服务已暂停。</span>
+      <span class="en">Hosting was paused for these projects when checked on December 26, 2026.</span></p>
+    <ul>
+      <li>AI Genesis · AI 创世</li>
+      <li>Creativity Engine</li>
+      <li>Information Engine</li>
+      <li>Lithography Workbench · 光刻协作台</li>
+      <li>Matter Engine</li>
+      <li>Positioning · 定位</li>
+    </ul>
+    <p>Evolution of AI · <span class="cn">域名证书已过期，暂停提供链接。</span>
+      <span class="en">Link paused because the site’s certificate has expired.</span></p>
+  </details>
 </main>
 
 <footer>
@@ -721,313 +1180,19 @@ footer a:hover { color: var(--gold); }
 </footer>
 
 <script>
-// ═══════ subdomain ↔ canonical key map (from analytics-dashboard collect.js) ═══════
+// The guide supplies the core links. The alphabetical index supplies the rest.
 const SUBDOMAIN_BY_KEY = {};
 const PSYVERSE_MAP = {
   'bluefruit.psyverse.fun': 'bluefruit',
   'platforms.psyverse.fun': 'psyverse-platforms',
   'ai-for-money.psyverse.fun': 'ai-for-money',
-  'litho.psyverse.fun': 'litho-psyverse',
-  'grand-unification.psyverse.fun': 'grand-unification',
-  'protocol.psyverse.fun': 'hypothesis-protocol',
-  'minds-eye.psyverse.fun': 'minds-eye',
-  'critical-path-of-reality.psyverse.fun': 'critical-path-of-reality',
-  'the-future-has-begun.psyverse.fun': 'the-future-has-begun',
-  'spiritual-universe.psyverse.fun': 'spiritual-universe',
-  'psyverse.fun': 'gewenbo-manifesto',
-  'kangxi-red-letter.psyverse.fun': 'kangxi-red-letter',
-  'dimension.psyverse.fun': 'dimension',
-  'quantum-reality.psyverse.fun': 'quantum-reality',
-  'manifesto.psyverse.fun': 'gewenbo-manifesto',
-  'idea-evolution.psyverse.fun': 'idea-evolution',
-  'hub.psyverse.fun': 'gewenbo-hub',
-  'links.psyverse.fun': 'gewenbo-links',
-  'blog.psyverse.fun': 'gewenbo-blog',
-  'store.psyverse.fun': 'gewenbo-store',
-  'atlas.psyverse.fun': 'global-atlas-lake',
-  'civilizations.psyverse.fun': 'civilizations-compared',
-  'regions.psyverse.fun': 'three-regions',
-  'roads.psyverse.fun': 'three-roads-agi',
-  'tao.psyverse.fun': 'tao-science',
-  'tech.psyverse.fun': 'emerging-tech-nine',
-  'aitools.psyverse.fun': 'ai-tools-guide-henna',
-  'insights.psyverse.fun': 'ai-insights-beta',
-  'researchers.psyverse.fun': 'chinese-ai-researchers',
-  'agi.psyverse.fun': 'agi-research-seven',
-  'string.psyverse.fun': 'web-topaz-two-62',
-  'evolution.psyverse.fun': 'evolution-ai-six',
-  'levels.psyverse.fun': 'tech-levels',
-  'brain.psyverse.fun': 'brain-atlas-ten',
-  'autoresearch.psyverse.fun': 'autoresearch-showcase',
-  'prompts.psyverse.fun': 'prompt-vault-two-sooty',
-  'wiki.psyverse.fun': 'llm-wiki-snowy',
-  'triangle.psyverse.fun': 'impossible-triangle-lemon',
-  'names.psyverse.fun': 'chinese-name-gen',
-  'island.psyverse.fun': 'island-gun-king',
-  'highway.psyverse.fun': 'prototype-indol-five',
-  'haplo.psyverse.fun': 'y-haplogroups',
-  'quantum.psyverse.fun': 'quantum-crypto-three',
-  'dance.psyverse.fun': 'tokendance',
-  'gosu.psyverse.fun': 'gosu-yu',
-  'gosu-yu-codex.psyverse.fun': 'gosu-yu-codex',
-  'libertarian.psyverse.fun': 'libertarian',
-  'kol.psyverse.fun': 'crypto-kol',
-  'mindseye.psyverse.fun': 'mindseye',
-  'cnkol.psyverse.fun': 'chinese-crypto-kols',
-  'skills.psyverse.fun': 'skills-showcase',
-  'llms.psyverse.fun': 'llm-models',
-  'aiapps.psyverse.fun': 'ai-apps-rank',
-  'ides.psyverse.fun': 'ides-rank',
-  'saas.psyverse.fun': 'saas-rank',
-  'gear.psyverse.fun': 'gear-rank',
-  'creators.psyverse.fun': 'creators-rank',
-  'coders.psyverse.fun': 'coders-rank',
-  'learn.psyverse.fun': 'learn-rank',
-  'oss.psyverse.fun': 'oss-rank',
-  'apis.psyverse.fun': 'apis-rank',
-  'langbrain.psyverse.fun': 'langbrain',
-  'agents.psyverse.fun': 'agents-rank',
-  'figures.psyverse.fun': 'figures-rank',
-  'arena.psyverse.fun': 'ai-arena',
-  'psy.psyverse.fun': 'psy-protocol-site',
-  'idc.psyverse.fun': 'china-idc-ranking',
-  'heat.psyverse.fun': 'heating-comparison',
-  'privacy.psyverse.fun': 'privacy-zk-landscape',
-  'humanoids.psyverse.fun': 'humanoid-robots-ranking',
-  'av.psyverse.fun': 'autonomous-driving-ranking',
-  'warp.psyverse.fun': 'curvature-engine',
-  'apes.psyverse.fun': 'apes-comparison',
-  'innovators.psyverse.fun': 'innovators-atlas',
-  'seeker.psyverse.fun': 'the-seeker',
-  'staples.psyverse.fun': 'staple-foods-atlas',
-  'chains.psyverse.fun': 'blockchain-performance-atlas',
-  'minds.psyverse.fun': 'thinking-styles-atlas',
-  'omega.psyverse.fun': 'omega-engine',
-  'urcde.psyverse.fun': 'urcde-engine',
-  'mindatlas.psyverse.fun': 'atlas-of-mind',
-  'tools.psyverse.fun': 'tool-hub',
-  'aha.psyverse.fun': 'aha-psyverse',
-  'ledger.psyverse.fun': 'ledger-psyverse',
-  'ideaspace.psyverse.fun': 'ideaspace-psyverse',
-  'convergence.psyverse.fun': 'convergence-psyverse',
-  'chainmind.psyverse.fun': 'chainmind-psyverse',
-  'architect.psyverse.fun': 'architect-psyverse',
-  'cognition-gym.psyverse.fun': 'cognition-gym',
-  'miletus-engine.psyverse.fun': 'miletus-engine',
-  'mind-arena.psyverse.fun': 'mind-arena',
-  'ethics-engine.psyverse.fun': 'ethics-engine',
-  'entropy.psyverse.fun': 'entropy',
-  'humanity-os.psyverse.fun': 'humanity-os',
-  'truth.psyverse.fun': 'truth-engine',
-  'market.psyverse.fun': 'intelligence-market',
-  'sim.psyverse.fun': 'simulation-universe',
-  'attention.psyverse.fun': 'attention-os',
-  'meaning.psyverse.fun': 'meaning-engine',
-  'time.psyverse.fun': 'time-machine',
-  'knowledge-os.psyverse.fun': 'knowledge-os',
-  'influence-os.psyverse.fun': 'influence-os',
-  'uncertainty-os.psyverse.fun': 'uncertainty-os',
-  'chaos-os.psyverse.fun': 'chaos-os',
-  'strategy-os.psyverse.fun': 'strategy-os',
-  'emotion-os.psyverse.fun': 'emotion-os',
-  'blockchain-atlas.psyverse.fun': 'blockchain-atlas',
-  'ge.psyverse.fun': 'ge-clan-atlas',
-  'jin-atlas.psyverse.fun': 'jin-atlas',
-  'surnames.psyverse.fun': 'surname-atlas',
-  'grassland.psyverse.fun': 'grassland-atlas',
-  'org.psyverse.fun': 'organization-atlas',
-  'chain.psyverse.fun': 'chain-essence',
-  'signal.psyverse.fun': 'signal-os',
-  'parenting-os.psyverse.fun': 'parenting-os',
-  'mindforge.psyverse.fun': 'mindforge',
-  'awaken-os.psyverse.fun': 'awaken-os',
-  'clarity-os.psyverse.fun': 'clarity-os',
-  'self-construction-os.psyverse.fun': 'self-construction-os',
-  'self-engine.psyverse.fun': 'self-engine',
-  'agency-genesis.psyverse.fun': 'agency-genesis',
-  'civilization-waves.psyverse.fun': 'civilization-waves',
-  'southward-migration.psyverse.fun': 'southward-migration',
-  'steppe-empire.psyverse.fun': 'steppe-empire',
-  'human-future-atlas.psyverse.fun': 'human-future-atlas',
-  'human-factory.psyverse.fun': 'human-factory',
-  'climate-civilization.psyverse.fun': 'climate-civilization',
-  'states-of-reality.psyverse.fun': 'states-of-reality',
-  'frontier-garrisons.psyverse.fun': 'frontier-garrisons',
-  'oceanic-civilization.psyverse.fun': 'oceanic-civilization',
-  'the-human-library.psyverse.fun': 'the-human-library',
-  'yellow-river-frontier.psyverse.fun': 'yellow-river-frontier',
-  'techne.psyverse.fun': 'techne',
-  'zk-civilization.psyverse.fun': 'zk-civilization',
-  'survival-intelligence.psyverse.fun': 'survival-intelligence',
-  'cryptocivilization.psyverse.fun': 'cryptocivilization',
-  'neolithic-world.psyverse.fun': 'neolithic-world',
-  'elements-of-civilization.psyverse.fun': 'elements-of-civilization',
-  'pacific-rim-ports.psyverse.fun': 'pacific-rim-ports',
-  'huangqihai-civilization.psyverse.fun': 'huangqihai-civilization',
-  'china-regional-systems.psyverse.fun': 'china-regional-systems',
-  'dongbei-renaissance.psyverse.fun': 'dongbei-renaissance',
-  'mountain-merchants.psyverse.fun': 'mountain-merchants',
-  'psy-killer-apps.psyverse.fun': 'psy-killer-apps',
-  'psy-civilization.psyverse.fun': 'psy-civilization',
-  'sentience.psyverse.fun': 'sentience',
-  'evolution-of-eyes.psyverse.fun': 'evolution-of-eyes',
-  'psy-spec.psyverse.fun': 'psy-spec',
-  'cognitive-civilization.psyverse.fun': 'cognitive-civilization',
-  'sinosphere.psyverse.fun': 'sinosphere',
-  'clan-civilization.psyverse.fun': 'clan-civilization',
-  'civilization-os.psyverse.fun': 'civilization-os',
-  'psyverse-os.psyverse.fun': 'psyverse-os',
-  'civilization-os-infinity.psyverse.fun': 'civilization-os-infinity',
-  'material-civilization.psyverse.fun': 'material-civilization',
-  'civos.psyverse.fun': 'civos',
-  'civos-civilization-os.psyverse.fun': 'civos-civilization-os',
-  'civos-idea-evolution.psyverse.fun': 'civos-idea-evolution',
-  'civos-material-civilization.psyverse.fun': 'civos-material-civilization',
-  'civos-clan-civilization.psyverse.fun': 'civos-clan-civilization',
-  'psy-protocol-spec.psyverse.fun': 'psy-protocol-spec',
-  'sensory-os.psyverse.fun': 'sensory-os',
-  'reality-kernel.psyverse.fun': 'reality-kernel',
-  'decision-os.psyverse.fun': 'decision-os',
-  'cycle-engine.psyverse.fun': 'cycle-engine',
-  'life-os.psyverse.fun': 'life-os',
-  'mask-engine.psyverse.fun': 'mask-engine',
-  'attraction-lab.psyverse.fun': 'attraction-lab',
-  'dream-foundry.psyverse.fun': 'dream-foundry',
-  'parallel-life.psyverse.fun': 'parallel-life',
-  'internet-tribes.psyverse.fun': 'internet-tribes',
-  'persona-engine.psyverse.fun': 'persona-engine',
-  'desire-atlas.psyverse.fun': 'desire-atlas',
-  'life-cinematic.psyverse.fun': 'life-cinematic',
-  'social-temperature.psyverse.fun': 'social-temperature',
-  'chaos-simulator.psyverse.fun': 'chaos-simulator',
-  'last-seen.psyverse.fun': 'last-seen',
-  'inner-monologue.psyverse.fun': 'inner-monologue',
-  'fusion-os.psyverse.fun': 'fusion-os',
-  'ai-replacement-map.psyverse.fun': 'ai-replacement-map',
-  'civlab.psyverse.fun': 'civlab',
-  'civilization-tree.psyverse.fun': 'civilization-tree',
-  'how-the-world-works.psyverse.fun': 'how-the-world-works',
-  'humanity-problem-database.psyverse.fun': 'humanity-problem-database',
-  'future-simulator.psyverse.fun': 'future-simulator',
-  'ai-society-sandbox.psyverse.fun': 'ai-society-sandbox',
-  'global-materials-graph.psyverse.fun': 'global-materials-graph',
-  'civlab-ai-replacement-map.psyverse.fun': 'civlab-ai-replacement-map',
-  'failure-museum.psyverse.fun': 'failure-museum',
-  'knowledge-compression-engine.psyverse.fun': 'knowledge-compression-engine',
-  'human-memory-project.psyverse.fun': 'human-memory-project',
-  'reality-engine.psyverse.fun': 'reality-engine',
-  'invisible-systems.psyverse.fun': 'invisible-systems',
-  'digital-species.psyverse.fun': 'digital-species',
-  'memory-atlas.psyverse.fun': 'memory-atlas',
-  'collapse-watch.psyverse.fun': 'collapse-watch',
-  'ai-universe.psyverse.fun': 'ai-universe',
-  'ai-genesis.psyverse.fun': 'ai-genesis',
-  'positioning-theory.psyverse.fun': 'positioning-theory',
-  'consciousness.psyverse.fun': 'consciousness',
-  'human-os.psyverse.fun': 'human-os',
-  'future-economy.psyverse.fun': 'future-economy',
-  'intelligence-network.psyverse.fun': 'intelligence-network',
-  'synthetic-history.psyverse.fun': 'synthetic-history',
-  'civtech.psyverse.fun': 'civtech',
-  'ai-scientist-lab.psyverse.fun': 'ai-scientist-lab',
-  'chip-war-atlas.psyverse.fun': 'chip-war-atlas',
-  'civilization-tech-tree.psyverse.fun': 'civilization-tech-tree',
-  'quantum-computing-visualizer.psyverse.fun': 'quantum-computing-visualizer',
-  'autonomous-software-civilization.psyverse.fun': 'autonomous-software-civilization',
-  'future-energy-dashboard.psyverse.fun': 'future-energy-dashboard',
-  'robot-civilization-observatory.psyverse.fun': 'robot-civilization-observatory',
-  'brain-computer-interface-world.psyverse.fun': 'brain-computer-interface-world',
-  'reality-simulation-engine.psyverse.fun': 'reality-simulation-engine',
-  'chrono-void.psyverse.fun': 'chrono-void',
-  'five-worlds.psyverse.fun': 'five-worlds',
-  'suyu.psyverse.fun': 'suyu',
-  'five-challenges.psyverse.fun': 'five-challenges',
-  'great-convergence.psyverse.fun': 'great-convergence',
-  'flow-state.psyverse.fun': 'flow-state',
-  'sovereign-ai.psyverse.fun': 'sovereign-ai',
-  'mcp-shield.psyverse.fun': 'mcp-shield-x402',
-  'tokenmargin.psyverse.fun': 'tokenmargin-radar',
-  'payrail.psyverse.fun': 'payrail-radar',
-  'x402-kit.psyverse.fun': 'x402-launch-kit',
-  'chainpulse.psyverse.fun': 'chainpulse-x402',
-  'agentread.psyverse.fun': 'agentread-x402',
-  'shipguard.psyverse.fun': 'shipguard-x402',
-  'geopulse.psyverse.fun': 'geopulse-x402',
-  'policypulse.psyverse.fun': 'policypulse-x402',
-  'skillguard.psyverse.fun': 'skillguard-x402',
-  'namescope.psyverse.fun': 'namescope-x402',
-  'depguard.psyverse.fun': 'depguard-x402',
-  'clauseradar.psyverse.fun': 'clauseradar-x402',
-  'yieldpulse.psyverse.fun': 'yieldpulse-x402',
-  'saasstack.psyverse.fun': 'saasstack-radar',
-  'mailpulse.psyverse.fun': 'mailpulse-x402',
-  'launchatlas.psyverse.fun': 'launchatlas-x402',
-  'invoicemint.psyverse.fun': 'invoicemint-x402',
-  'pricecraft.psyverse.fun': 'pricecraft-x402',
-  'filingpulse.psyverse.fun': 'filingpulse-x402',
-  'chargeback.psyverse.fun': 'chargeback-shield-x402',
-  'taxnexus.psyverse.fun': 'taxnexus-x402',
-  'leadpulse.psyverse.fun': 'leadpulse-x402',
-  'rivalwatch.psyverse.fun': 'rivalwatch-x402',
-  'tokenrisk.psyverse.fun': 'tokenrisk-x402',
-  'oddspulse.psyverse.fun': 'oddspulse-x402',
-  'nichepulse.psyverse.fun': 'nichepulse-x402',
-  'offerpulse.psyverse.fun': 'offerpulse-x402',
-  'cloudpulse.psyverse.fun': 'cloudpulse-x402',
-  'schemapulse.psyverse.fun': 'schemapulse-x402',
-  'perppulse.psyverse.fun': 'perppulse-x402',
-  'asc.psyverse.fun': 'asc-config-x402',
-  'error.psyverse.fun': 'errorpulse-x402',
-  'triage.psyverse.fun': 'triagepulse-x402',
-  'router.psyverse.fun': 'routerpulse-x402',
-  'promptgate.psyverse.fun': 'promptgate-x402',
-  'market.psyverse.fun': 'marketpulse-x402',
-  'steam.psyverse.fun': 'steampulse-x402',
-  'bounty.psyverse.fun': 'bountypulse-x402',
-  'receipt.psyverse.fun': 'receiptproof-x402',
-  'consent.psyverse.fun': 'consentpulse-x402',
-  'arxiv.psyverse.fun': 'arxivpulse-x402',
-  'diet.psyverse.fun': 'contextdiet-x402',
-  'canary.psyverse.fun': 'canaryhook-x402',
-  'gaspulse.psyverse.fun': 'gaspulse-x402',
-  'solpulse.psyverse.fun': 'solpulse-x402',
-  'entity.psyverse.fun': 'entitypulse-x402',
-  'ippulse.psyverse.fun': 'ippulse-x402',
-  'places.psyverse.fun': 'placepulse-x402',
-  'coinchart.psyverse.fun': 'coinchart-x402',
-  'swappulse.psyverse.fun': 'swappulse-x402',
-  'quantpulse.psyverse.fun': 'quantpulse-x402',
-  'bridgepulse.psyverse.fun': 'bridgepulse-x402',
-  'sanctionpulse.psyverse.fun': 'sanctionpulse-x402',
-  'modelpulse.psyverse.fun': 'modelpulse-x402',
-  'solswap.psyverse.fun': 'solswap-x402',
-  'a2apulse.psyverse.fun': 'a2apulse-x402',
-  'appstore.psyverse.fun': 'appstorepulse-x402',
-  'tonpulse.psyverse.fun': 'tonpulse-x402',
-  'searchpulse.psyverse.fun': 'searchpulse-x402',
-  'whalepulse.psyverse.fun': 'whalepulse-x402',
-  'fundpulse.psyverse.fun': 'fundpulse-x402',
-  'hazard.psyverse.fun': 'hazardpulse-x402',
-  'weather.psyverse.fun': 'weatherpulse-x402',
-  'calendar.psyverse.fun': 'calendarpulse-x402',
-  'fx.psyverse.fun': 'fxpulse-x402',
-  'brasil.psyverse.fun': 'brasilpulse-x402',
-  'china.psyverse.fun': 'chinapulse-x402',
-  'med.psyverse.fun': 'medpulse-x402',
-  'gov.psyverse.fun': 'govpulse-x402',
-  'kalshi.psyverse.fun': 'kalshipulse-x402',
-  'vat.psyverse.fun': 'vatpulse-x402',
-  'cve.psyverse.fun': 'cvepulse-x402',
-  'tariff.psyverse.fun': 'tariffpulse-x402',
-  'doc.psyverse.fun': 'docpulse-x402',
-  'sprint.psyverse.fun': 'sprintpulse-x402',
-  'statement.psyverse.fun': 'statementpulse-x402',
-  'basesignal.psyverse.fun': 'basesignal-x402',
-  'replay.psyverse.fun': 'replaypulse-x402',
-  'truncguard.psyverse.fun': 'truncguard-x402',
-  'cronguard.psyverse.fun': 'cronguard-x402',
-  'tlsguard.psyverse.fun': 'tlsguard-x402',
 };
+const projectTitles = new Map();
+for (const a of document.querySelectorAll('#link-index a')) {
+  const key = a.dataset.project || a.hostname.split('.')[0];
+  PSYVERSE_MAP[a.hostname] = key;
+  projectTitles.set(key, a.textContent.trim());
+}
 for (const [sub, key] of Object.entries(PSYVERSE_MAP)) {
   // Prefer the shortest subdomain for each canonical key (handles aliases like manifesto.psyverse.fun → gewenbo-manifesto)
   if (!SUBDOMAIN_BY_KEY[key] || sub.length < SUBDOMAIN_BY_KEY[key].length) {
@@ -1095,7 +1260,7 @@ const categoryProjects = {
     'chaos-os', 'states-of-reality', 'techne', 'sentience',
     'evolution-of-eyes', 'reality-kernel', 'sensory-os', 'global-materials-graph',
     'digital-species', 'civtech', 'chip-war-atlas', 'civilization-tech-tree',
-    'quantum-computing-visualizer', 'future-energy-dashboard', 'robot-civilization-observatory', 'brain-computer-interface-world',
+    'quantum-computing-visualizer', 'future-energy-dashboard', 'future-materials-database', 'robot-civilization-observatory', 'brain-computer-interface-world',
     'reality-simulation-engine',
   ],
   'Civilization & Philosophy': [
@@ -1204,416 +1369,244 @@ function normalizeSearch(text) {
 // ═══════ title humanization ═══════
 const TITLE_OVERRIDES = {
   'ai-for-potential': 'AI for Potential · 繁星计划',
-  'ai-for-sovereignty': 'AI for Sovereignty · 个人主权',
-  'psyverse-studio': 'Psyverse Studio',
-  'psyverse-continuity': 'Psyverse Continuity',
   'ai-for-money': 'AI for Money',
   'bluefruit': '蓝果短剧 · BlueFruit AI Drama',
-  'litho-psyverse': 'Lithography Workbench · 光刻协作台',
-  'anime-ages': 'FrameByAge · 全年龄段动画片指南',
-  'fenghun': 'Wind Soul Quiz · 戈苏御 · 风魂人格测试',
+  'ai-for-sovereignty': 'AI for Sovereignty · 个人主权',
   'psyverse-platforms': 'Psyverse Platforms · 社媒叙事与多语言分发',
-  'ai-founders': 'Top 100 AI Founders · 全球 AI 创始人排行榜',
-  'hypothesis-protocol': 'Experimental Protocol Generator · 实验方案生成器',
-  'minds-eye': 'The Mind’s Eye · 心灵之眼',
-  'critical-path-of-reality': 'The Critical Path of Reality · 宇宙关键路径',
-  'the-future-has-begun': 'AEON · 纪元 — The Future Has Already Begun',
-  'internet-of-agents': 'Internet of Agents · Agent 互联网',
-  'human-factory': 'Human Factory · 人类制造厂',
-  'universe-of-ideas': 'The Universe of Human Ideas · 人类思想宇宙',
-  'taoism': 'TAO · 道 · 道德经',
-  'spiritual-universe': 'Human Spiritual Universe · 人类精神宇宙',
-  'divergence': 'Divergence · 命运的分化',
-  'idea-engine': 'Idea Engine · 思想引擎',
-  'self-engine': 'Self Engine · 自我引擎',
-  'power-civilization-engine': 'Power Civilization Engine · 能量文明引擎',
-  'spatial-computing': 'Virtual Reality Engine · 虚拟现实引擎',
-  'kangxi-red-letter': 'The Red Letter · 康熙的红票',
-  'essence-of-life': 'The Essence of Life · 生命的本质',
-  'flow-state': 'Flow · 心流',
-  'great-convergence': 'The Great Convergence · 大融合',
-  'ai-genesis': 'AI Genesis · AI 创世',
-  'dimension': 'DIMENSION · 维度',
-  'positioning-theory': 'Positioning · 定位 — The Battle for Human Perception',
-  'consciousness': 'The Essence of Consciousness · 意识的本质',
-  'tech-civilization': 'Tech Civilization Atlas · 科技文明图谱',
-  'entropy': 'Entropy · 熵 — The Ultimate Direction of the Universe',
-  'liquid-civilization': 'Liquid Civilization · 液体文明',
-  'alkaloid-atlas': 'Alkaloid Atlas · 生物碱图志',
-  'founders-dilemma': "The Founder's Dilemma · 开国者的两难",
-  'elon-observatory': 'Elon Observatory · 马斯克观测站',
-  'gewenbo-manifesto': 'Psyverse · 繁星永恒会',
-  'dream-machine': 'The Dream Machine · 梦境机器',
-  'happy-crush': 'Happy Crush · 开心消消乐',
-  'gravity-garden': 'Gravity Garden · 重力花园',
-  'dust-to-civilization': 'Dust to Civilization · 尘到文明',
-  'psyword': 'Psyword · 每日一词',
-  'photon-fly': 'Photon Fly · 光子飞行',
-  'devour': 'Devour · 吞噬',
-  'memory-flip': 'Memory Flip · 翻牌配对',
-  'sauce-civilization': 'Sauce Civilization · 酱文明',
-  'boredom-architecture': 'The Architecture of Boredom · 无聊的建筑',
-  'value-planes': 'Planes of Value · 价值位面',
-  'daofaziran': 'Dao Fa Ziran · 道法自然',
-  'mind-vs-machine': 'Mind vs Machine · 心智与机器',
-  'five-horizons': 'Five Horizons · 五大远景',
-  'gewenbo-hub': 'Hub',
-  'gewenbo-blog': 'Blog',
-  'gewenbo-store': 'Store',
-  'gewenbo-links': 'Links',
-  'ai-tools-guide-henna': 'AI Tools Guide',
-  'ai-insights-beta': 'AI Insights',
-  'agi-research-seven': 'AGI Research',
-  'web-topaz-two-62': 'String Theory',
-  'evolution-ai-six': 'Evolution of AI',
-  'brain-atlas-ten': 'Brain Atlas',
-  'prompt-vault-two-sooty': 'Prompt Vault',
-  'llm-wiki-snowy': 'LLM Wiki',
-  'impossible-triangle-lemon': 'Impossible Triangle',
-  'island-gun-king': 'Island Strategy',
-  'prototype-indol-five': 'Highway',
-  'y-haplogroups': 'Y-Haplogroups',
-  'quantum-crypto-three': 'Quantum Crypto',
-  'crypto-kol': 'Crypto KOL',
-  'chinese-crypto-kols': 'Chinese Crypto KOLs',
-  'ai-apps-rank': 'AI Apps',
-  'llm-models': 'LLM Models',
-  'psy-protocol-site': 'Psy Protocol',
-  'psy-research': 'Psy Protocol · Brief',
-  'silicon-ideology': 'Silicon Valley Ideological Universe · 硅谷思想宇宙',
-  'tech-migration': 'Migration of Technological Centers · 技术中心的迁移',
-  'beyond-tech': 'Beyond Technology · 技术之上',
-  'x-playbook': 'The X Playbook · X 发布手册',
-  'meta-civilization': 'META-CIVILIZATION · 元文明',
-  'deep-stack': 'DEEP · 人类能力演化的七重深度',
-  'electric-civilization': 'Electric Civilization · 电气文明',
-  'invisible-flows': 'Invisible Flows · 无形之流',
-  'token-civilization': 'Token Civilization · Token 文明',
-  'civilization-kernel': 'Civilization Kernel · 文明内核',
-  'shenzhen-velocity': 'Shenzhen Bay Velocity · 深圳湾极速',
-  'shenzhen-vs-seoul': 'Shenzhen vs Seoul · 深圳 vs 首尔',
-  'vision-stack': 'Vision Stack · 视觉栈',
-  'planetary-brain': 'The Planetary Brain · 行星大脑',
-  'ai-arena': 'AI Arena',
-  'autonomous-driving-ranking': 'Autonomous Driving',
-  'humanoid-robots-ranking': 'Humanoid Robots',
-  'curvature-engine': 'Warp · Curvature Engine',
-  'tao-science': 'Tao Science',
-  'emerging-tech-nine': 'Emerging Tech',
-  'three-roads-agi': 'Three Roads to AGI',
-  'three-regions': 'Three Regions',
-  'civilizations-compared': 'Civilizations Compared',
-  'global-atlas-lake': 'Global Atlas',
-  'chinese-ai-researchers': 'Chinese AI Researchers',
-  'autoresearch-showcase': 'Autoresearch',
-  'chinese-name-gen': 'Chinese Name Gen',
-  'heating-comparison': 'Heating Comparison',
-  'china-idc-ranking': 'China IDC',
-  'privacy-zk-landscape': 'Privacy / ZK Landscape',
-  'apes-comparison': 'Apes Comparison',
-  'innovators-atlas': 'Innovators Atlas',
-  'the-seeker': 'The Seeker',
-  'staple-foods-atlas': 'Staple Foods',
-  'blockchain-performance-atlas': 'Blockchain Performance',
-  'thinking-styles-atlas': 'Thinking Styles',
-  'atlas-of-mind': 'Atlas of Mind',
-  'tool-hub': 'Tool Hub',
-  'ge-clan-atlas': 'Ge Clan Atlas',
-  'jin-atlas': 'Jin Atlas',
-  'surname-atlas': 'Surname Atlas',
-  'grassland-atlas': 'Grassland Atlas',
-  'organization-atlas': 'Organization Atlas',
-  'chain-essence': 'Chain Essence',
-  'signal-os': 'Signal OS',
-  'aha-psyverse': 'Aha',
-  'ledger-psyverse': 'Ledger',
-  'ideaspace-psyverse': 'Ideaspace',
-  'convergence-psyverse': 'Convergence',
-  'chainmind-psyverse': 'Chainmind',
-  'architect-psyverse': 'Architect',
-  'cognition-gym': 'Cognition Gym',
-  'miletus-engine': 'Miletus Engine · 米利都引擎',
-  'mind-arena': 'Mind Arena',
-  'ethics-engine': 'Ethics Engine',
-  'humanity-os': 'Humanity OS',
-  'truth-engine': 'Truth Engine',
-  'intelligence-market': 'Intelligence Market',
-  'simulation-universe': 'Simulation Universe',
-  'meaning-engine': 'Meaning Engine · 意义引擎',
-  'time-machine': 'Time Machine',
-  'five-worlds': 'Five Worlds · 五世界',
-  'suyu': 'Suyu · 戈苏御',
-  'gosu-yu-codex': 'The Gosu Yu Codex · 戈苏御宇宙典',
-  'five-challenges': 'Five Challenges · 五大挑战',
-  'civilization-stack': 'Civilization Stack · 文明栈',
-  'cosmos-to-code': 'Cosmos to Code · 从宇宙到代码',
-  'seven-tongues': 'Seven Tongues · 七语',
-  'tech-cosmos': 'Tech Cosmos · 科技宇宙',
-  'sovereign-ai': 'Sovereign AI Hub · 自主搭建与改造 AI 工具',
-  'mcp-shield-x402': 'MCP Shield x402 · MCP 安全扫描',
-  'tokenmargin-radar': 'TokenMargin Radar · LLM 成本雷达',
-  'payrail-radar': 'PayRail Radar · 支付通道费率雷达',
-  'x402-launch-kit': 'x402 LaunchKit · x402 上线体检',
-  'chainpulse-x402': 'ChainPulse x402 · 多链安全情报',
-  'agentread-x402': 'AgentRead x402 · 网页转 Markdown',
-  'shipguard-x402': 'ShipGuard x402 · 生产上线安全与密钥体检',
-  'geopulse-x402': 'GeoPulse x402 · AI 搜索与 GEO 引用体检',
-  'policypulse-x402': 'PolicyPulse x402 · Stripe/Paddle 商户合规体检',
-  'skillguard-x402': 'SkillGuard x402 · AI Skill 与 CLAUDE.md 投毒审计',
-  'namescope-x402': 'NameScope x402 · 域名 RDAP 与包名品牌查重',
-  'depguard-x402': 'DepGuard x402 · AI 依赖投毒/OSV漏洞与协议审计',
-  'clauseradar-x402': 'ClauseRadar x402 · 合同/MSA/AI协议红线扫描与反制条款',
-  'yieldpulse-x402': 'YieldPulse x402 · 多链稳定币实时净APY预言机与金库套件',
-  'saasstack-radar': 'SaaSStack Radar · 16云/GPU TCO精算、联盟排雷与pSEO建站套件',
-  'mailpulse-x402': 'MailPulse x402 · 递归SPF防雷、16路DKIM/DMARC与Chrome扩展套件',
-  'launchatlas-x402': 'LaunchAtlas x402 · 36+ AI/SaaS/MCP发射目录雷达与12项上线体检',
-  'invoicemint-x402': 'InvoiceMint x402 · 确定性A4 PDF发票与28国VAT/W-8BEN税务审计',
-  'pricecraft-x402': 'PriceCraft x402 · SaaS定价拆解、3档分层与25国PPP购买力平价架构师',
-  'filingpulse-x402': 'FilingPulse x402 · 实时SEC EDGAR XBRL财报、Form 4内幕交易与GLEIF LEI企业KYB',
-  'chargeback-shield-x402': 'ChargebackShield x402 · Visa CE3.0与Stripe拒付抗辩PDF引擎及10项合规扫描',
-  'taxnexus-x402': 'TaxNexus x402 · 美国51州经济联结、全球VAT阈值与Stripe Tax/MoR盈亏平衡引擎',
-  'leadpulse-x402': 'LeadPulse x402 · 零API Key B2B域名背景调查、28项技术栈/ATS招聘雷达与外联套件',
-  'rivalwatch-x402': 'RivalWatch x402 · 多竞品实时定价对比、定位差异与B2B销售战卡引擎',
-  'tokenrisk-x402': 'TokenRisk x402 · 多预言机 Base/EVM 代币貔貅盘、隐形滑点与池子风险审计引擎',
-  'oddspulse-x402': 'OddsPulse x402 · Polymarket CLOB 真实滑点、多结果荷兰书套利与高胜率债券 APY 引擎',
-  'nichepulse-x402': 'NichePulse x402 · App Store 评分密度、HN 讨论热度与 npm 开源供给实时需求验证引擎',
-  'offerpulse-x402': 'OfferPulse x402 · 单位经济效益、盈亏平衡 ROAS、价值堆叠组合包与转化文案门控引擎',
-  'cloudpulse-x402': 'CloudPulse x402 · 10大云厂商带宽出网账单、AWS NAT税与 H100/A100 GPU 算力套利预言机',
-  'asc-config-x402': 'StoreKit & ASC Config x402 · App Store Connect IAP/订阅与 Xcode .storekit v4 自动化编译器',
-  'errorpulse-x402': 'ErrorPulse x402 · 2KB Sentry 平替、JS/Node 堆栈指纹归因与自托管错误采集套件',
-  'triagepulse-x402': 'TriagePulse x402 · 零席位税 Canny 平替、用户反馈/GitHub Issue 智能聚类与 RICE 优先级引擎',
-  'routerpulse-x402': 'RouterPulse x402 · 大模型涨价 10x 自动路由平替、LiteLLM/OpenRouter 容灾编译与代理套件',
-  'promptgate-x402': 'PromptGate x402 · 14项间接提示词注入防火墙与 GitLab/GitHub Issue/Markdown 净化网关',
-  'marketpulse-x402': 'MarketPulse x402 · 零密钥加密货币现货、7日恐慌贪婪指数、新闻情绪与160+法币外汇预言机',
-  'steampulse-x402': 'SteamPulse x402 · 零密钥 Steam 游戏目录检索、实时在线 CCU、特惠榜与多区定价平价预言机',
-  'bountypulse-x402': 'BountyPulse x402 · 零密钥开源悬赏、Web3 Grant 与防刷水饱和度雷达',
-  'receiptproof-x402': 'ReceiptProof x402 · 零密钥 5 链 USDC/USDT 转账凭据存证、批量对账与终局性预言机',
-  'consentpulse-x402': 'ConsentPulse x402 · 零密钥网站追踪像素、预同意 Cookie 泄露与 Google Consent Mode v2 合规审计官',
-  'arxivpulse-x402': 'ArxivPulse x402 · 零密钥 ArXiv 论文检索、BibTeX/Obsidian 编译器与 RAG 分块预言机',
-  'contextdiet-x402': 'ContextDiet x402 · 零密钥 JSON 列式压缩、RAG/日志去重与网页 Markdown/BM25 蒸馏预言机',
-  'canaryhook-x402': 'CanaryHook x402 · 结算金丝雀、多平台 Webhook 验签调试与 GitHub 供应链蜜罐雷达',
-  'gaspulse-x402': 'GasPulse x402 · Base L2 费率分位预言机、5 链 Tx 美元精算与零密钥 ERC-20 余额扫描',
-  'solpulse-x402': 'SolPulse x402 · 零密钥 Solana 优先费分位预言机、Jito 小费地板与 SPL Mint 貔貅审计',
-  'entitypulse-x402': 'EntityPulse x402 · 零密钥巴西 CNPJ 商事核验、全球 GLEIF LEI 与供应商 KYB 域名可信审计官',
-  'ippulse-x402': 'IpPulse x402 · 零密钥 IP 地理定位、ASN/BGP、云厂商 CIDR、Tor/Spamhaus 欺诈风控预言机',
-  'placepulse-x402': 'PlacePulse x402 · 零密钥 OSM 商家与 POI 搜索、Open-Meteo 全球天气/AQI 与 Haversine 地理距离矩阵',
-  'coinchart-x402': 'CoinChart x402 · 零密钥代币市值/供应量、DefiLlama 历史价格图表/% 涨跌与 4 所永续资金费率/OI 预言机',
-  'swappulse-x402': 'SwapPulse x402 · 零密钥 Base/EVM DEX 聚合报价与可执行 Calldata、ERC-20/721 totalSupply 探针与池深度滑点预言机',
-  'quantpulse-x402': 'QuantPulse x402 · 零密钥 BTC/ETH/SOL 60分钟概率预测、RSI/EMA/ATR 量化信号与恐慌贪婪/稳定币宏观周期预言机',
-  'bridgepulse-x402': 'BridgePulse x402 · 零密钥跨链桥聚合比价与 Calldata (Relay/DLN/LI.FI)、稳定币脱锚雷达与收益搬砖回本计算器',
-  'sanctionpulse-x402': 'SanctionPulse x402 · 零密钥美国财政部 OFAC SDN 加密钱包/实体制裁筛查、25 目标批量 AML 与转账前合规存证',
-  'modelpulse-x402': 'ModelPulse x402 · 零密钥 HuggingFace 开源模型显存量化精算、Pickle/开源协议体检与 OpenRouter 自建盈亏平衡点',
-  'solswap-x402': 'SolSwap x402 · 零密钥 Solana Jupiter v1 聚合报价、无托管 VersionedTransaction 交易构建与 1x/5x/20x 滑点风控',
-  'a2apulse-x402': 'A2APulse x402 · 零密钥 Google A2A Agent Card、MCP Server Card 与 x402 payTo 钱包防劫持跨协议体检与生成器',
-  'appstorepulse-x402': 'AppStorePulse x402 · 零密钥 Apple App Store 产品情报、ASO 搜索饱和度排行与 1-2★ 差评痛点挖掘机',
-  'tonpulse-x402': 'TonPulse x402 · 零密钥 TON DEX (Ston.fi/DeDust) 聚合报价、Jetton 增发/撤权安全审计与钱包垃圾空投过滤',
-  'searchpulse-x402': 'SearchPulse x402 · 零密钥零膨胀 AI Web 搜索、多源科技资讯脉冲与 StackOverflow/GitHub 开发问答',
-  'whalepulse-x402': 'WhalePulse x402 · 零密钥 Polymarket Data API v2 聪明钱 PnL 榜、巨鲸持仓/胜率/HHI 体检与跟单共识雷达',
-  'fundpulse-x402': 'FundPulse x402 · 零密钥 SEC EDGAR 13F-HR 顶级机构鲸鱼持仓汇总、QoQ 增减仓差分与多基金抱团共识',
-  'hazardpulse-x402': 'HazardPulse x402 · 零密钥 USGS 地震目录、NASA EONET 自然灾害、NOAA 极端天气预警与 0-100 供应链半径风险评分',
-  'weatherpulse-x402': 'WeatherPulse x402 · 零密钥全球天气预报、US/EU AQI 空气质量、1 年历史气候异常与 0-100 出行风险评分',
-  'calendarpulse-x402': 'CalendarPulse x402 · 零密钥全球 110+ 国银行节假日、T+1/T+2 结算工作日求解器与 DST 全球交易所开闭市状态',
-  'fxpulse-x402': 'FxPulse x402 · 零密钥 ECB + 200+ 币种实时汇率换算、ISO 4217 最小精度取整、30d 波动率与美国财政部基准利率/报税汇率',
-  'brasilpulse-x402': 'BrasilPulse x402 · 零密钥巴西 CNPJ 企业尽调（BrasilAPI + ReceitaWS 容灾）、CEP/IBGE + Mercosul NCM 关税与央行 Selic/CDI/ISPB Pix 银行目录',
-  'chinapulse-x402': 'ChinaPulse x402 · 零密钥中国国家统计局宏观 (PMI/CPI/PPI/M2/GDP/海关)、实时 A 股/港股/中概行情、国务院节假日/调休时钟与 GB 32100 统一社会信用代码 KYB',
-  'medpulse-x402': 'MedPulse x402 · 零密钥美国 CMS NPPES NPI 医疗/牙医机构核验、OpenFDA 药品标签/召回/不良反应与 ClinicalTrials.gov v2 临床试验管线',
-  'govpulse-x402': 'GovPulse x402 · 零密钥美国 USASpending.gov v2 联邦合同检索、12位 SAM UEI 承包商画像与 Federal Register 法规/征求意见倒计时',
-  'kalshipulse-x402': 'KalshiPulse x402 · 零密钥美国 CFTC Kalshi 预测市场赔率、二元 L2 订单簿 VWAP 滑点与 Polymarket 跨平台套利雷达',
-  'vatpulse-x402': 'VatPulse x402 · 零密钥欧盟 VIES 税号核验、ISO 13616 IBAN/BIC/SEPA 校验与欧洲央行 EuroFX B2B 反向征税发票合规',
-  'cvepulse-x402': 'CVEPulse x402 · 零密钥 CISA KEV 活跃利用漏洞、FIRST EPSS 30 天利用概率、NVD CVSS 与 OSV 补丁分级',
-  'tariffpulse-x402': 'TariffPulse x402 · 零密钥美国 USITC HTS 关税编码检索、FTA/MPF/HMF 税费、22 国最低免税额与多 SKU 落地成本分摊',
-  'docpulse-x402': 'DocPulse x402 · 零依赖纯 Node DOCX/XLSX 表格提取、PDF AcroForm 表单字段检查与损坏 PDF XRef 修复',
-  'sprintpulse-x402': 'SprintPulse x402 · 零依赖敏捷冲刺速率预测、DORA 交付周期分位数与依赖阻塞图负载分配',
-  'statementpulse-x402': 'StatementPulse x402 · 零依赖多格式银行流水 (CSV/OFX/QBO/MT940/camt.053) 标准化、3轮发票对账与复式记账导出',
-  'basesignal-x402': 'BaseSignal x402 · Base DeFi 实时交易信号、USDC 巨鲸链上流向与付款前收款地址安全审计',
-  'replaypulse-x402': 'ReplayPulse x402 · 确定性工作流重试/回放轨迹审计、重复副作用与基准漂移对比',
-  'truncguard-x402': 'TruncGuard x402 · 确定性 LLM 静默截断、FASTA/SFT 删行与代码省略号拦截审计',
-  'cronguard-x402': 'CronGuard x402 · 确定性 Anacron/Cron/Systemd/Launchd 持久化后门与基线漂移审计',
-  'tlsguard-x402': 'TLSGuard x402 · 确定性 X.509 PEM 证书、mTLS 配置与实时 TLS/HSTS/CAA 握手审计',
+  'psyverse-studio': 'Psyverse Studio',
+  'psyverse-continuity': 'Psyverse Continuity',
 };
 function titleOf(key) {
+  if (projectTitles.has(key)) return projectTitles.get(key);
   if (TITLE_OVERRIDES[key]) return TITLE_OVERRIDES[key];
   return key.split('-').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
 }
 
-// ═══════ sparkline ═══════
-function sparkline(last7, w = 60, h = 22) {
-  const vals = last7.map(d => d.views || 0);
-  const max = Math.max(...vals, 1);
-  const step = w / (vals.length - 1 || 1);
-  const pts = vals.map((v, i) => {
-    const x = i * step;
-    const y = h - (v / max) * (h - 2) - 1;
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  }).join(' ');
-  const lastY = h - (vals[vals.length - 1] / max) * (h - 2) - 1;
-  return `<svg class="card-spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-    <polyline points="${pts}" fill="none" stroke="#a8801f" stroke-width="1.2" opacity="0.65"/>
-    <circle cx="${w}" cy="${lastY.toFixed(1)}" r="1.6" fill="#c9a24b"/>
-  </svg>`;
-}
-
-const openGuide = () => {
+function openGuide() {
   if (location.hash === '#guide') document.getElementById('guide').open = true;
-};
+}
 openGuide();
 window.addEventListener('hashchange', openGuide);
 
-// ═══════ state ═══════
-let projects = [];
+// A traffic key can be a retired alias or a preview. Only registered sites make links.
+const projects = [...Object.keys(SUBDOMAIN_BY_KEY), ...projectLinks.keys()].map(project => {
+  const href = projectLinks.get(project) || 'https://' + SUBDOMAIN_BY_KEY[project] + '/';
+  const title = titleOf(project);
+  const group = categoryByProject.get(project) || 'Experiments';
+  const searchText = normalizeSearch([title, project, href, group, GROUP_LABELS[group], keywords[project]].join('|'));
+  const index = featured.indexOf(project);
+  return { project, href, title, group, searchText, rank: index < 0 ? featured.length : index };
+});
+const content = document.getElementById('content');
+const count = document.getElementById('atlas-result-count');
+const grid = document.createElement('div');
+grid.className = 'grid';
+const empty = document.createElement('div');
+empty.className = 'empty';
+empty.innerHTML = '<span class="cn">没有匹配的项目，试试其他关键词。</span><span class="en">No projects match. Try another search.</span>';
+const search = document.getElementById('q');
 let activeGroup = 'All';
 let activeSort = 'featured';
-let query = '';
+let visible = [];
 
-function trendScore(p) {
-  // Sum of last 3 days minus prior 3 days — simple trend
-  const last7 = p.last7 || [];
-  const recent = last7.slice(-3).reduce((s, d) => s + (d.views || 0), 0);
-  const prior = last7.slice(0, 3).reduce((s, d) => s + (d.views || 0), 0);
-  return recent - prior;
+// Titles and URLs come from the static directory, never from the statistics response.
+function makeCard(p) {
+  const card = document.createElement('a');
+  card.className = 'card';
+  card.target = '_blank';
+  card.rel = 'noopener';
+  card.href = p.href;
+  const mark = p.title.split(' · ')[0].replace(/^(?:Psyverse |AI for )/, '');
+  card.innerHTML = '<div class="card-shot" aria-hidden="true"></div>' +
+    '<div class="card-body"><div class="card-top"><span class="card-host"></span><span class="card-arrow" aria-hidden="true">→</span></div>' +
+    '<div class="card-title"></div><div class="card-group"><span class="cn"></span> <span class="en"></span></div></div>';
+  card.querySelector('.card-host').textContent = card.hostname;
+  card.querySelector('.card-title').textContent = p.title;
+  card.querySelector('.cn').textContent = GROUP_LABELS[p.group];
+  card.querySelector('.en').textContent = p.group;
+  const shot = card.firstElementChild;
+  const placeholder = document.createElement('div');
+  const hasMark = projectLinks.has(p.project) || p.project === 'goldi';
+  placeholder.className = hasMark ? 'project-mark' : 'placeholder';
+  placeholder.textContent = hasMark ? mark : p.title[0];
+  shot.append(placeholder);
+  if (!hasMark || p.project === 'ai-for-potential') {
+    const img = new Image();
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.onload = () => placeholder.remove();
+    img.onerror = () => img.remove();
+    img.src = p.project === 'ai-for-potential' ? '/assets/potential-night.webp' : '/screens/' + p.project + '.webp';
+    shot.append(img);
+  }
+  return card;
+}
+
+function updateStats(p, row, sameDay) {
+  p.total = row?.total ?? null;
+  p.trend = null;
+  if (Array.isArray(row?.last7) && row.last7.length === 7 && row.last7.every(day => isCount(day?.views))) {
+    const v = row.last7.map(day => day.views);
+    p.trend = v[4] + v[5] + v[6] - v[0] - v[1] - v[2];
+  }
+  if (!row) {
+    p.stats?.remove();
+    p.stats = null;
+    return;
+  }
+  if (!p.stats) {
+    p.stats = document.createElement('div');
+    p.stats.className = 'card-stats';
+    p.stats.innerHTML = '<div class="card-views"><b></b><span class="cn">次访问</span> <span class="en">views</span>' +
+      '<span class="today"><span class="cn">今日</span> <span class="en">Today</span> · <span></span></span></div>';
+    p.card.lastElementChild.append(p.stats);
+  }
+  p.stats.querySelector('b').textContent = row.total.toLocaleString();
+  const today = p.stats.querySelector('.today');
+  today.hidden = !sameDay || !isCount(row.today);
+  today.lastElementChild.textContent = today.hidden ? '' : row.today.toLocaleString();
+}
+
+function updateCount() {
+  const n = visible.length;
+  count.textContent = document.documentElement.dataset.lang === 'en' ? n + (n === 1 ? ' project' : ' projects') : n + ' 个项目';
 }
 
 function render() {
-  const terms = query.split(/\s+/).map(normalizeSearch).filter(Boolean);
-  const filtered = projects.filter(p =>
-    (activeGroup === 'All' || p.group === activeGroup) &&
-    terms.every(term => p.searchText.includes(term))
-  );
-
-  if (activeSort === 'featured') {
-    const rank = project => {
-      const index = featured.indexOf(project.project);
-      return index < 0 ? featured.length : index;
-    };
-    filtered.sort((a, b) => rank(a) - rank(b) || (b.total ?? -1) - (a.total ?? -1) || a.title.localeCompare(b.title));
-  } else if (activeSort === 'views') filtered.sort((a, b) => (b.total ?? -1) - (a.total ?? -1));
-  else if (activeSort === 'alpha') filtered.sort((a, b) => a.title.localeCompare(b.title));
-  else if (activeSort === 'trend') filtered.sort((a, b) => trendScore(b) - trendScore(a));
-
-  const content = document.getElementById('content');
-  document.getElementById('atlas-result-count').textContent = document.documentElement.getAttribute('data-lang') === 'en' ? `${filtered.length} projects` : `${filtered.length} 个项目`;
-  if (!filtered.length) {
-    content.innerHTML = '<div class="empty"><span class="cn">没有匹配的项目，试试其他关键词。</span><span class="en">No projects match. Try another search.</span></div>';
-    return;
+  const terms = search.value.trim().split(/\s+/).map(normalizeSearch).filter(Boolean);
+  const next = projects.filter(p => (activeGroup === 'All' || p.group === activeGroup) && terms.every(term => p.searchText.includes(term)));
+  if (next.length === visible.length && next.every((p, i) => p === visible[i]) && grid.parentNode) return;
+  const focused = document.activeElement;
+  const restore = grid.contains(focused);
+  visible = next;
+  if (next.length) {
+    grid.replaceChildren(...next.map(p => p.card));
+    if (!grid.parentNode) content.replaceChildren(grid);
+    if (restore && focused.isConnected) focused.focus({ preventScroll: true });
+  } else {
+    content.replaceChildren(empty);
   }
-
-  const html = filtered.map(p => {
-    const link = projectLinks.get(p.project);
-    const host = link ? new URL(link).hostname : p.subdomain || `${p.project}.psyverse.fun`;
-    const href = link || `https://${host}/`;
-    const initial = (p.title.match(/[A-Za-z\u4e00-\u9fff]/) || ['∴'])[0];
-    return `<a class="card" href="${href}" target="_blank" rel="noopener">
-      <div class="card-shot">
-        ${p.project === 'ai-for-potential' ? '<img loading="lazy" src="/assets/potential-night.webp" alt="">' :
-          link ? `<div class="project-mark" aria-hidden="true">${p.title.split(' · ')[0].replace(/^(?:Psyverse |AI for )/, '')}</div>` : `
-        <div class="placeholder">${initial}</div>
-        <img loading="lazy" src="/screens/${p.project}.webp" alt=""
-          onerror="this.style.display='none'"
-          onload="this.previousElementSibling.style.display='none'"/>`}
-      </div>
-      <div class="card-body">
-        <div class="card-top">
-          <span class="card-host">${host}</span>
-          <span class="card-arrow">→</span>
-        </div>
-        <div class="card-title">${p.title}</div>
-        <div class="card-group"><span class="cn">${GROUP_LABELS[p.group]}</span> <span class="en">${p.group}</span></div>
-        ${p.total == null ? '' : `<div class="card-stats">
-          <div class="card-views"><b>${p.total.toLocaleString()}</b> views${p.today == null ? '' : `<span class="today">today · ${p.today}</span>`}</div>
-          ${sparkline(p.last7)}
-        </div>`}
-      </div>
-    </a>`;
-  }).join('');
-  content.innerHTML = `<div class="grid">${html}</div>`;
+  updateCount();
 }
 
-function renderChips() {
-  const counts = {};
-  for (const p of projects) counts[p.group] = (counts[p.group] || 0) + 1;
-  counts['All'] = projects.length;
-  const groups = Object.keys(GROUP_LABELS).filter(group => counts[group]);
-  const chipsEl = document.getElementById('chips');
-  chipsEl.innerHTML = groups.map(g =>
-    `<button class="chip${g === activeGroup ? ' active' : ''}" aria-pressed="${g === activeGroup}" data-group="${g}"><span class="cn">${GROUP_LABELS[g] || g}</span><span class="en">${g}</span><span class="count">${counts[g] || 0}</span></button>`
-  ).join('');
-  chipsEl.querySelectorAll('.chip').forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeGroup = btn.dataset.group;
-      renderChips();
-      render();
-    });
+function sortProjects() {
+  const byName = (a, b) => a.title.localeCompare(b.title);
+  const byViews = (a, b) => (b.total ?? -1) - (a.total ?? -1) || byName(a, b);
+  const comparisons = {
+    featured: (a, b) => a.rank - b.rank || byViews(a, b),
+    alpha: byName,
+    views: byViews,
+    trend: (a, b) => (b.trend ?? -Infinity) - (a.trend ?? -Infinity) || byViews(a, b),
+  };
+  projects.sort(comparisons[activeSort]);
+  render();
+}
+
+function select(buttons, selected) {
+  for (const button of buttons) {
+    button.classList.toggle('active', button === selected);
+    button.setAttribute('aria-pressed', String(button === selected));
+  }
+}
+
+const chips = document.getElementById('chips');
+const counts = { All: projects.length };
+for (const p of projects) {
+  counts[p.group] = (counts[p.group] || 0) + 1;
+  p.card = makeCard(p);
+}
+for (const [group, name] of Object.entries(GROUP_LABELS)) {
+  if (!counts[group]) continue;
+  const btn = document.createElement('button');
+  btn.className = 'chip';
+  btn.type = 'button';
+  btn.dataset.group = group;
+  btn.innerHTML = `<span class="cn">${name}</span><span class="en">${group}</span><span class="count">${counts[group]}</span>`;
+  btn.addEventListener('click', () => {
+    activeGroup = group;
+    select(chips.children, btn);
+    render();
+  });
+  chips.append(btn);
+}
+select(chips.children, chips.firstElementChild);
+const sortButtons = document.querySelectorAll('.sort button');
+for (const btn of sortButtons) {
+  btn.addEventListener('click', () => {
+    activeSort = btn.dataset.sort;
+    select(sortButtons, btn);
+    sortProjects();
   });
 }
+search.addEventListener('input', render);
 
 const cacheKey = 'psyverse.atlas.v1';
 const notice = document.getElementById('atlas-notice');
 const retry = document.getElementById('atlas-retry');
 const unavailable = [...notice.children].slice(0, 2).map(span => span.textContent);
+const isCount = value => Number.isSafeInteger(value) && value >= 0;
+const todayUTC = time => new Date(time).toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10);
+
+function validSnapshot(data) {
+  if (!Number.isFinite(data?.time) || data.time > Date.now() + 300000 || Date.now() - data.time > 7 * 86400000) return null;
+  if (!Array.isArray(data.projects) || !data.projects.length) return null;
+  const keys = new Set();
+  for (const row of data.projects) {
+    if (typeof row?.project !== 'string' || !row.project || keys.has(row.project) || !isCount(row.total)) return null;
+    if (row.today != null && !isCount(row.today)) return null;
+    keys.add(row.project);
+  }
+  return data;
+}
 
 function readSnapshot() {
   try {
-    const saved = JSON.parse(localStorage.getItem(cacheKey));
-    if (saved?.projects?.length && Date.now() - saved.time < 7 * 86400000) return saved;
+    return validSnapshot(JSON.parse(localStorage.getItem(cacheKey)));
   } catch {
-    // Storage can be disabled in private browsing.
+    return null;
   }
-  return null;
 }
 
 function showProjects(snapshot, state) {
-  const live = Boolean(snapshot);
-  const sameDay = live && new Date(snapshot.time).toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10);
-  const rows = live ? [...snapshot.projects] : [];
-  const listed = new Set(rows.map(row => row.project));
-  for (const project of [...Object.keys(SUBDOMAIN_BY_KEY), ...projectLinks.keys()]) {
-    if (!listed.has(project)) rows.push({ project });
-  }
+  const rows = snapshot?.projects || [];
+  const sameDay = snapshot && todayUTC(snapshot.time);
+  const byProject = new Map(rows.map(row => [row.project, row]));
   notice.hidden = state === 'ready';
   let labels = unavailable;
   if (state === 'loading') labels = ['正在更新访问统计…', 'Updating traffic data…'];
-  if (state === 'offline' && live) {
+  if (state === 'offline' && snapshot) {
     const time = new Date(snapshot.time).toLocaleString();
     labels = [`统计暂不可用，显示上次数据（${time}）。`, `Showing saved traffic data from ${time}.`];
   }
   labels.forEach((text, i) => { notice.children[i].textContent = text; });
   retry.hidden = state === 'loading';
-  projects = rows.map(p => {
-    const title = titleOf(p.project);
-    const group = categoryByProject.get(p.project) || 'Experiments';
-    const subdomain = SUBDOMAIN_BY_KEY[p.project] || null;
-    const searchText = normalizeSearch([
-      title, p.project, subdomain, projectLinks.get(p.project), group, GROUP_LABELS[group], keywords[p.project],
-    ].join('|'));
-    return { ...p, today: sameDay ? p.today : null, title, group, subdomain, searchText };
-  });
 
-  // Keep untracked sites searchable without inflating the homepage traffic count.
+  // Totals cover all tracked keys, including historical aliases. Search counts cover listed destinations.
   const counter = document.getElementById('stat-projects');
-  counter.textContent = live ? snapshot.projects.length : projects.length;
+  counter.textContent = snapshot ? rows.length : projects.length;
   const label = counter.nextElementSibling;
-  label.querySelector('.cn').textContent = live ? '已统计项目' : '目录项目';
-  label.querySelector('.en').textContent = live ? 'Tracked sites' : 'Listed sites';
+  label.querySelector('.cn').textContent = snapshot ? '统计条目' : '目录项目';
+  label.querySelector('.en').textContent = snapshot ? 'Tracked entries' : 'Listed sites';
   for (const [id, field] of [['stat-views', 'total'], ['stat-today', 'today']]) {
-    const counter = document.getElementById(id);
-    const available = live && (field !== 'today' || sameDay);
-    counter.closest('.atlas-stat').hidden = !available;
-    if (available) counter.textContent = projects.reduce((sum, p) => sum + (p[field] ?? 0), 0).toLocaleString();
+    const value = document.getElementById(id);
+    const available = snapshot && (field !== 'today' || (sameDay && rows.every(row => isCount(row.today))));
+    value.closest('.atlas-stat').hidden = !available;
+    if (available) value.textContent = rows.reduce((sum, row) => sum + row[field], 0).toLocaleString();
   }
-  document.querySelector('.sort').style.display = live ? '' : 'none';
-  if (!live) activeSort = 'featured';
-  document.querySelectorAll('.sort button').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.sort === activeSort);
-    btn.setAttribute('aria-pressed', String(btn.dataset.sort === activeSort));
-  });
-  if (!projects.some(p => p.group === activeGroup)) activeGroup = 'All';
-  renderChips();
-  render();
+  for (const p of projects) updateStats(p, byProject.get(p.project), sameDay);
+  for (const btn of sortButtons) {
+    btn.hidden = (btn.dataset.sort === 'views' && !snapshot) || (btn.dataset.sort === 'trend' && !projects.some(p => p.trend != null));
+    if (btn.hidden && btn.dataset.sort === activeSort) activeSort = 'featured';
+  }
+  select(sortButtons, document.querySelector('.sort [data-sort="' + activeSort + '"]'));
+  sortProjects();
 }
+
+
 async function load(force = false) {
   const saved = readSnapshot();
-  if (!force && saved && !saved.stale && Date.now() - saved.time < 300000 &&
-      new Date(saved.time).toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10)) {
+  if (!force && saved && !saved.stale && Date.now() - saved.time < 300000 && todayUTC(saved.time)) {
     showProjects(saved, 'ready');
     return;
   }
@@ -1625,8 +1618,8 @@ async function load(force = false) {
     const response = await fetch('https://dashboard.psyverse.fun/api/stats', { signal: controller.signal });
     if (!response.ok) throw new Error('Statistics unavailable');
     const data = await response.json();
-    if (!Array.isArray(data.projects) || !data.projects.length) throw new Error('Empty overview');
-    const snapshot = { projects: data.projects, time: Date.parse(data.asOf) || Date.now(), stale: Boolean(data.stale) };
+    const snapshot = validSnapshot({ projects: data.projects, time: Date.parse(data.asOf), stale: Boolean(data.stale) });
+    if (!snapshot) throw new Error('Invalid statistics');
     if (saved && saved.time > snapshot.time) {
       showProjects(saved, 'offline');
       return;
@@ -1642,31 +1635,16 @@ async function load(force = false) {
 }
 retry.addEventListener('click', () => load(true));
 
-document.getElementById('q').addEventListener('input', e => {
-  query = e.target.value.trim();
-  render();
-});
-document.querySelectorAll('.sort button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.sort button').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
-    btn.classList.add('active');
-    btn.setAttribute('aria-pressed','true');
-    activeSort = btn.dataset.sort;
-    render();
-  });
-});
-
+const potential = projects.find(p => p.project === 'ai-for-potential');
 function setPotentialLanguage() {
   const lang = document.documentElement.dataset.lang;
   const href = lang === 'en' || lang === 'zh' ? potentialHome + '?lang=' + lang : potentialHome;
-  projectLinks.set('ai-for-potential', href);
+  potential.card.href = href;
   document.querySelector('.project-guide a[href^="' + potentialHome + '"]').href = href;
+  updateCount();
 }
 setPotentialLanguage();
-document.documentElement.addEventListener('langchange', () => {
-  setPotentialLanguage();
-  if (projects.length) render();
-});
+document.documentElement.addEventListener('langchange', setPotentialLanguage);
 load();
 </script>
 </body>

@@ -27,6 +27,7 @@ for (const url of urls) {
   assert.equal(one(/name="twitter:image" content="([^"]+)"/g), image);
   const data = JSON.parse(one(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
   assert.equal(data.url, url);
+  assert.doesNotMatch(head, /<meta[^>]+noindex/i, url);
   assert.equal(data.image, image);
   assert.ok(data.description && one(/name="description" content="([^"]+)"/g));
   if (url === root || url === root + 'worlds') assert.deepEqual(data.hasPart.map(c => c.url), chapters);
@@ -52,6 +53,11 @@ for (const [i, url] of chapters.entries()) {
   assert.deepEqual(links, [chapters.at(i - 1), chapters[(i + 1) % chapters.length]], url);
   const article = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(article.position, i + 1);
+  assert.equal(article.author['@id'], root + 'manifesto-personal#person');
+  assert.equal(article.publisher['@id'], root + '#organization');
+  const sections = page.match(/<section class="w-section"[^>]*>/g) || [];
+  assert.ok(sections.length, url);
+  for (const section of sections) assert.match(section, / id="[^"]+"/, url);
   for (const page of ['index.html', 'worlds.html']) {
     const entry = linkedData(read(page)).hasPart[i];
     assert.equal(entry.name, article.headline);
@@ -67,6 +73,12 @@ assert.deepEqual(read('sitemap.txt').trim().split(/\r?\n/), urls, 'Keep both sit
 // The chapter index and project directory must work before JavaScript runs.
 const hrefs = block => [...block.matchAll(/<a\b[^>]* href="([^"]+)"/g)].map(m => m[1]);
 const home = read('index.html');
+const book = linkedData(home);
+assert.equal(book.author['@id'], root + 'manifesto-personal#person');
+assert.equal(book.mainEntity.author['@id'], book.author['@id']);
+assert.deepEqual(book.mainEntity.hasPart.map(c => c['@id']), book.hasPart.map(c => c['@id']));
+assert.ok(read('manifesto-personal.html').includes('id="person"'));
+assert.match(read('gewenbo.html'), /<meta name="robots" content="noindex/);
 const toc = hrefs(home.split('id="contents">')[1].split('</details>')[0]);
 assert.equal(new Set(toc).size, chapters.length);
 assert.deepEqual(toc, hrefs(home.split('id="chapters"')[1].split('</nav>')[0]).filter(href => href.startsWith('#')));
@@ -84,6 +96,15 @@ assert.deepEqual(projects, [
   root + 'studio',
   'https://github.com/gewenbo888/psyverse-continuity',
 ]);
+assert.deepEqual(book.mentions.map(c => c.url), projects);
+const catalog = directory.split('id="link-index">')[1].split('</details>')[0];
+const destinations = hrefs(catalog);
+assert.ok(destinations.length > 0);
+assert.equal(new Set(destinations).size, destinations.length, 'Duplicate Atlas link');
+for (const dest of destinations) {
+  const url = new URL(dest);
+  assert.ok(url.protocol === 'https:' && !projects.includes(url.href), dest);
+}
 assert.ok(home.indexOf('class="mission-flagship"') < home.indexOf('class="mission-projects edition"'));
 assert.ok(home.includes('class="mission-flagship" href="' + potential + '"'));
 assert.equal(hrefs(home).filter(href => href === potential).length, 3);
@@ -100,6 +121,7 @@ for (const [label, block] of [
   ['Mission', mission],
   ['Closing links', closing],
   ['Footer links', footer],
+  ['Atlas catalog', catalog],
   ['Atlas project titles', directory.split('const TITLE_OVERRIDES = {')[1].split('};')[0]],
 ]) {
   assert.doesNotMatch(block.replace(/<[^>]*>/g, ''), promotion, label + ' contains sales copy');
@@ -148,6 +170,17 @@ for (const [slug, base] of [['sovereignty', origin], ['potential', potential]]) 
   for (const path of ['atlas', 'README.md', 'payment', 'missing']) {
     assert.equal(routeFor(path).status, 404);
     assert.equal(routeFor(path).headers['X-Robots-Tag'], 'noindex');
+  }
+}
+// Main-host aliases must not serve a second indexable copy of a subdomain.
+for (const slug of ['potential', 'sovereignty']) {
+  for (const suffix of ['', '-robots.txt', '-sitemap.xml', '-llms.txt', '-og.png']) {
+    const path = '/' + slug + suffix;
+    const rule = routes.find(r => r.has?.some(h => h.type === 'host' && h.value === 'psyverse.fun') &&
+      new RegExp(r.src).test(path));
+    assert.equal(rule?.status, 308, path);
+    assert.equal(path.replace(new RegExp(rule.src), rule.headers.Location),
+      'https://' + slug + '.psyverse.fun/' + suffix.slice(1));
   }
 }
 const flagship = read('potential.html');

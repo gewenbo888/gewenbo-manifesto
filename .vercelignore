@@ -1,6 +1,5 @@
 *backup*.html
-scripts/studio-links.json
-scripts/studio.mjs
+scripts/
 .omc/
 .DS_Store
 .env

@@ -6,13 +6,18 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>分镜时间码校对 · Shot Timing Checker | Psyverse Studio</title>
 <meta name="description" content="按镜号对照两份 CSV 分镜表，查找时长偏差、漏镜、空档和重叠，导出 TXT 修改清单。Compare two CSV shot lists in your browser and export a timing report.">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Psyverse site guide">
 <link rel="canonical" href="https://psyverse.fun/shot-checker">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<meta property="og:site_name" content="Psyverse">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:title" content="分镜时间码校对 · Shot Timing Checker | Psyverse Studio">
 <meta property="og:description" content="按镜号对照两份 CSV 分镜表，查找时长偏差、漏镜、空档和重叠，导出 TXT 修改清单。Compare two CSV shot lists in your browser and export a timing report.">
 <meta property="og:url" content="https://psyverse.fun/shot-checker">
 <meta property="og:image" content="https://psyverse.fun/og.png">
+<meta name="twitter:url" content="https://psyverse.fun/shot-checker">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="分镜时间码校对 · Shot Timing Checker | Psyverse Studio">
 <meta name="twitter:description" content="按镜号对照两份 CSV 分镜表，查找时长偏差、漏镜、空档和重叠，导出 TXT 修改清单。Compare two CSV shot lists in your browser and export a timing report.">
@@ -37,7 +42,7 @@
     "导出含镜号和毫秒偏差的 TXT 修改清单"
   ],
   "inLanguage": ["zh-CN", "en"],
-  "publisher": {"@id": "https://psyverse.fun/#organization"},
+  "publisher": {"@type": "Organization", "@id": "https://psyverse.fun/#organization", "name": "繁星永恒会"},
   "isPartOf": {
     "@type": "CollectionPage",
     "@id": "https://psyverse.fun/studio#page",
@@ -121,11 +126,11 @@ footer { margin:26px 0; padding:22px 0; font-size:14px; border-top:1px solid var
     <button data-setlang="en">EN</button>
   </nav>
 </header>
-<main>
+<main id="app">
   <h1><span class="cn">分镜时间码校对</span> <span class="en" lang="en">Shot Timing Checker</span></h1>
   <p><span class="cn">按镜号对照两份 CSV 分镜表，检查起止时间、时长、漏镜、新增镜头、空档和重叠，导出 TXT 修改清单。</span><span class="en" lang="en">Match shots by ID across two CSV lists. Check timing and duration changes, missing or new shots, gaps and overlaps. Export a plain text report.</span></p>
   <p><span class="cn">只在此浏览器内计算，不上传或自动保存表格。</span><span class="en" lang="en">Your lists stay in this tab. They are never uploaded or auto-saved.</span></p>
-  <details>
+  <details id="format">
     <summary><span class="cn">如何准备两份 CSV？</span> <span class="en" lang="en">CSV format</span></summary>
     <p class="cn">每行填写镜号、起点和终点，用英文逗号隔开。可选表头为 <code>镜号,start_ms,end_ms</code> 或 <code>shot_id,start_ms,end_ms</code>。例如 <code>A01,0,3200</code> 表示镜头 A01 从 0 到 3200 毫秒。按播放顺序逐行填写，用同一个镜号匹配两个版本。</p>
     <p class="en" lang="en">Enter one shot per line in playback order with the same IDs in both lists. Use an optional <code>shot_id,start_ms,end_ms</code> header. For example, <code>A01,0,3200</code> runs from 0 to 3,200 milliseconds.</p>
@@ -358,6 +363,11 @@ function loadExample() {
 for (const button of document.querySelectorAll('[data-setlang]')) {
   button.onclick = () => {
     selectLanguage(button.dataset.setlang);
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', lang);
+      history.replaceState(history.state, '', url);
+    }
     try { localStorage.setItem('mft-lang', lang); } catch {}
   };
 }
@@ -391,7 +401,15 @@ let initial = 'both';
 try { initial = localStorage.getItem('mft-lang'); } catch {}
 el('base').value = original;
 el('draft').value = revision;
-selectLanguage(initial);
+const requested = new URLSearchParams(location.search).get('lang');
+selectLanguage(['zh','en','both'].includes(requested) ? requested : initial);
+function openGuide() {
+  if (location.hash === '#format' || location.hash === '#example') {
+    el(location.hash.slice(1)).open = true;
+  }
+}
+openGuide();
+window.addEventListener('hashchange', openGuide);
 </script>
 </body>
 </html>

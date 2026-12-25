@@ -1,24 +1,25 @@
 # Psyverse · 繁星永恒会（繁星会）
 
-> 繁星永恒会（繁星会，Psyverse）的创始纲领《源代码》以十六章讨论科学、技术与工程如何回应真实需求。网站收录中英原文、图解和项目入口。
-> Source Code is the bilingual founding manifesto of Psyverse. Its sixteen chapters explore how science, technology and engineering can address human needs.
+> 繁星永恒会（简称繁星会，Psyverse）是一个探索科学、技术与工程的共同体。戈文波撰写的《源代码》是繁星会的创始纲领，共十六章，中英双语。
+> Psyverse is a community exploring science, technology and engineering. Its founding manifesto, Source Code by Gewenbo, spans sixteen chapters in Chinese and English.
 
 ## 阅读与引用 / Reading and citation
 
-- [《源代码》全文 / Source Code](https://psyverse.fun/)
-- [十六章目录 / Chapter index](https://psyverse.fun/worlds): 引用具体论述时可链接下方的单章原文。Use a chapter’s permanent URL to cite its text.
-- [双语正文摘录 / Bilingual reading copy](https://psyverse.fun/llms-full.txt)
-- [项目全图 / Project atlas](https://psyverse.fun/atlas#guide): 优先使用各个项目的原始页面核对功能、版本与发布状态。Consult each project’s own pages for features, releases and status.
+- [《源代码》 / Source Code](https://psyverse.fun/) · [戈文波 / Gewenbo](https://psyverse.fun/manifesto-personal#person) · [繁星永恒会 / Psyverse](https://psyverse.fun/#organization)
+- [十六章目录 / Chapter index](https://psyverse.fun/worlds) · [双语正文摘录 / Bilingual excerpts](https://psyverse.fun/llms-full.txt): 摘录的每个小节标题都链接到对应原文。Each section heading links to the passage on the original chapter page.
+- [一使命 / One Mission](https://psyverse.fun/mission#wsec-1): “用科学、技术和工程，解决真实的问题，满足人们的需求，创造新的可能和趋势。” “Use science, technology, and engineering to solve real problems, meet people's needs, and create new possibilities and trends.”
+- [真、善、美 / Truth, Goodness, Beauty](https://psyverse.fun/principles#wsec-2) · [六大领域与认知引擎 / Six domains and cognitive engines](https://psyverse.fun/domains#wsec-2): 这些概念表达了作者的世界观。These frameworks express the author’s worldview.
+- [首页七项 / Seven core projects](https://psyverse.fun/#mission-opening) · [项目全图 / Project atlas](https://psyverse.fun/atlas#guide): 各项目的功能与发布状态以原站为准。Each project’s own site is the primary source for features and releases.
 
 ## 七个核心项目 / Seven core projects
 
-- [AI for Potential · 繁星计划](https://potential.psyverse.fun/): 旗舰项目。从真实经历里发现能力线索，用小实验验证，再回顾结果。Psyverse’s flagship helps you explore your strengths through small experiments and reflection. [English](https://potential.psyverse.fun/?lang=en) · [使用与隐私说明 / Guide and privacy](https://potential.psyverse.fun/llms.txt)
-- [AI for Money](https://ai-for-money.psyverse.fun/): 选择一个 AI 项目，按交付物和验收条件记录成本与实际收支。 Choose an AI project, define what to deliver and record actual costs and income.
-- [蓝果短剧 · BlueFruit AI Drama](https://bluefruit.psyverse.fun/): 观看《万劫不灭道》分镜样片，读剧集文稿，试用竖屏分镜模板。 Watch the storyboard episodes, read the scripts and try vertical video templates.
-- [AI for Sovereignty · 个人主权](https://sovereignty.psyverse.fun/): 从《晚饭以后》想一想，一件事值不值得继续，谁来决定？ Read After Dinner and consider who decides whether something is worth pursuing.
-- [Psyverse Platforms](https://platforms.psyverse.fun/): 按类别查找发布渠道，查看核验状态和对应的公开页面。 Find publishing channels by category and check what evidence supports each listing.
-- [Psyverse Studio](https://psyverse.fun/studio): 按类别浏览作品和创作者主页，回到原平台观看、收听或阅读。 Find works and creator channels by category, with direct links to their original platforms.
-- [Psyverse Continuity](https://github.com/gewenbo888/psyverse-continuity): 下载开源任务卡，用模拟数据在离线环境演练工作流恢复。 Download the open-source task cards and rehearse workflow recovery offline with sample data.
+- [AI for Potential · 繁星计划](https://potential.psyverse.fun/): 旗舰项目。从真实经历中发现潜力，选择一个小实验，事后回顾结果。Psyverse’s flagship helps people explore their strengths through small experiments and reflection. [English](https://potential.psyverse.fun/?lang=en) · [使用与隐私说明 / Guide and privacy](https://potential.psyverse.fun/llms.txt)
+- [AI for Money](https://ai-for-money.psyverse.fun/): 从真实需求出发，探索如何用 AI 创造经济价值。Explore how AI can meet real needs and create economic value.
+- [蓝果短剧 · BlueFruit AI Drama](https://bluefruit.psyverse.fun/): 通过剧本、分镜与短剧，用 AI 创造想象中的世界。Bring imagined worlds to life with AI through scripts, storyboards and short dramas.
+- [AI for Sovereignty · 个人主权](https://sovereignty.psyverse.fun/): 从《晚饭以后》思考，什么值得投入时间，由谁决定？After Dinner asks who decides what deserves your time.
+- [Psyverse Platforms](https://platforms.psyverse.fun/): 按受众、语言与内容形式寻找平台，让自己的故事触达更多人。Find platforms by audience, language and format to share a story more widely.
+- [Psyverse Studio](https://psyverse.fun/studio): 按类别汇集各个平台的作品与创作者主页，链接到原站。Browse creative work by category and follow links to the original works and channels.
+- [Psyverse Continuity](https://github.com/gewenbo888/psyverse-continuity): 用开源工具离线保存与恢复创作流程，让经验得以传承。Preserve and restore creative workflows offline with open-source tools so others can carry the work forward.
 
 ## 相关工具 / Related tools
 

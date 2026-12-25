@@ -6,7 +6,7 @@ const assets = new Set([
   '/edition.css', '/chapter-restoration.css', '/society.css',
   '/edition.js', '/worldview.js', '/hero-motion.js', '/triangle-field.js',
   '/assets/brand/favicon.svg', '/assets/brand/psyverse-mark.svg',
-  '/assets/potential-night.webp', '/assets/celestial-landscape.webp', '/assets/identity-worlds.webp', '/assets/orbital-mesh.svg'
+  '/assets/potential-night.webp', '/assets/orbital-mesh.svg'
 ]);
 const marker = '<!-- reading-copy -->';
 const day = 86400000;
@@ -28,14 +28,28 @@ async function remember(path, response) {
   await cache.put(path, response);
 }
 
+async function prepareReadingCopy() {
+  // Share the install budget, prioritize text, and avoid competing with first paint.
+  const queue = [...pages, ...assets].values();
+  const signal = AbortSignal.timeout(8000);
+  async function fill() {
+    for (const path of queue) {
+      if (signal.aborted) return;
+      try {
+        const response = await fetch(path, {
+          cache: 'force-cache', credentials: 'omit', redirect: 'error', priority: 'low', signal
+        });
+        await remember(path, response);
+      } catch {
+        // A missing optional asset must not prevent the next page from being saved.
+      }
+    }
+  }
+  await Promise.all([fill(), fill(), fill()]);
+}
+
 self.addEventListener('install', event => {
-  // Use the browser's HTTP cache where possible. An unavailable file must not
-  // make the rest of the reading copy unusable.
-  event.waitUntil(Promise.allSettled([...pages, ...assets].map(async path => {
-    const response = await fetch(path, { cache: 'force-cache', credentials: 'omit',
-      redirect: 'error', signal: AbortSignal.timeout(8000) });
-    await remember(path, response);
-  })));
+  event.waitUntil(prepareReadingCopy());
 });
 
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));

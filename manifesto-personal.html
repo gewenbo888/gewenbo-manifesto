@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>One Mission — 一使命 · The Manifesto of Gewenbo</title>
+<title>戈文波个人宣言 · The Manifesto of Gewenbo | Psyverse</title>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Psyverse site guide" />
 <link rel="canonical" href="https://psyverse.fun/manifesto-personal" />
 <meta property="og:image" content="https://psyverse.fun/og.png" />
-<meta name="twitter:title" content="One Mission — 一使命 · The Manifesto of Gewenbo" />
-<meta name="twitter:description" content="A bilingual manifesto in ascending order: One Mission, Two Identities, Three Principles, Four Integrations, Five Elements, Six Domains, Seven-Step Path, Sixteen Visions." />
+<meta name="twitter:title" content="戈文波个人宣言 · The Manifesto of Gewenbo | Psyverse" />
+<meta name="twitter:description" content="戈文波的中英双语个人宣言，从一使命、创造者与求道者的双重身份，写到十六愿景。Gewenbo’s personal manifesto in sixteen parts, from one mission to sixteen visions." />
 <meta name="twitter:image" content="https://psyverse.fun/og.png" />
-<meta name="description" content="A bilingual manifesto in ascending order: One Mission, Two Identities, Three Principles, Four Integrations, Five Elements, Six Domains, Seven-Step Path, Sixteen Visions." />
-<meta property="og:title" content="One Mission — 一使命 · The Manifesto of Gewenbo" />
-<meta property="og:description" content="A bilingual manifesto in ascending order: One Mission, Two Identities, Three Principles, Four Integrations, Five Elements, Six Domains, Seven-Step Path, Sixteen Visions." />
+<meta name="description" content="戈文波的中英双语个人宣言，从一使命、创造者与求道者的双重身份，写到十六愿景。Gewenbo’s personal manifesto in sixteen parts, from one mission to sixteen visions." />
+<meta property="og:title" content="戈文波个人宣言 · The Manifesto of Gewenbo | Psyverse" />
+<meta property="og:description" content="戈文波的中英双语个人宣言，从一使命、创造者与求道者的双重身份，写到十六愿景。Gewenbo’s personal manifesto in sixteen parts, from one mission to sixteen visions." />
 <meta property="og:type" content="article" />
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
 <script defer src="https://analytics-dashboard-two-blue.vercel.app/tracker.js"></script>
@@ -221,10 +222,10 @@ section {
   margin: 0 auto;
 }
 .hero-top {
-  display: flex; justify-content: space-between;
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
   font-family: var(--mono); font-size: 10px;
   letter-spacing: 0.3em; text-transform: uppercase;
-  color: var(--ivory-faint);
+  color: var(--ivory-dim); line-height: 1.7;
 }
 .hero-center {
   display: flex; flex-direction: column;
@@ -2053,7 +2054,8 @@ footer {
   letter-spacing: 0.25em; text-transform: uppercase;
   color: var(--ivory-faint);
 }
-footer a { color: var(--gold-deep); text-decoration: none; margin-left: 20px; }
+footer > div:last-child { display: flex; flex-wrap: wrap; gap: 18px; }
+footer a { color: var(--gold-deep); text-decoration: none; }
 footer a:hover { color: var(--gold); }
 
 /* ═══════ RESPONSIVE ═══════ */
@@ -2073,8 +2075,9 @@ footer a:hover { color: var(--gold); }
   .three-wrap { grid-template-columns: 1fr; gap: 48px; }
   .four-grid { grid-template-columns: 1fr; }
   .four-cell:nth-child(odd) { border-right: 1px solid var(--line); }
-  .five-wrap { grid-template-columns: 1fr; gap: 48px; }
-  .five-row { grid-template-columns: 50px 120px 1fr; gap: 14px; }
+  .five-wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .pentagram { width: 100%; min-width: 0; }
+  .five-row { grid-template-columns: 50px minmax(5em, 120px) minmax(0, 1fr); gap: 14px; overflow-wrap: anywhere; }
   .five-row .el-figures { display: none; }
   .six-grid { grid-template-columns: 1fr 1fr; }
   .six-cell { border-right: 1px solid var(--line-soft) !important; }
@@ -2084,6 +2087,7 @@ footer a:hover { color: var(--gold); }
   .seven-step { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
   .seven-step::before { left: -24px; top: 38px; }
   .seven-step .step-num { left: -52px; top: 28px; font-size: 9px; }
+  .matrix9, .matrix12 { overflow-x: auto; }
   .matrix12 { grid-template-columns: 110px repeat(3, 1fr); }
   .m12-corner, .m12-col-head, .m12-row-head, .m12-cell { padding: 16px 10px; }
   .m12-row-head .lvl-en { font-size: 18px; }
@@ -2127,6 +2131,8 @@ footer a:hover { color: var(--gold); }
   .sixteen-head:nth-child(n+1) { border-right: 1px solid var(--line); }
   .sixteen-head:nth-child(2n) { border-right: none; }
   .hero h1 { font-size: 56px; }
+  .section-intro, .section-title { min-width: 0; overflow-wrap: anywhere; }
+  .five-row { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .hero-bottom { flex-direction: column; gap: 16px; text-align: center; }
 }
 </style>
@@ -2137,22 +2143,24 @@ footer a:hover { color: var(--gold); }
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:url" content="https://psyverse.fun/manifesto-personal" />
-<meta name="author" content="Gewenbo" />
+<meta name="author" content="戈文波 · Gewenbo" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#f6f1e6" />
 <script type="application/ld+json">
 {
   "author": {
     "@type": "Person",
-    "name": "Gewenbo",
-    "url": "https://psyverse.fun/"
+    "@id": "https://psyverse.fun/manifesto-personal#person",
+    "name": "戈文波",
+    "alternateName": "Gewenbo",
+    "url": "https://psyverse.fun/manifesto-personal"
   },
   "@context": "https://schema.org",
   "@type": "Article",
   "@id": "https://psyverse.fun/manifesto-personal#page",
   "url": "https://psyverse.fun/manifesto-personal",
-  "name": "One Mission — 一使命 · The Manifesto of Gewenbo",
-  "description": "A bilingual manifesto in ascending order: One Mission, Two Identities, Three Principles, Four Integrations, Five Elements, Six Domains, Seven-Step Path, Sixteen Visions.",
+  "name": "戈文波个人宣言 · The Manifesto of Gewenbo | Psyverse",
+  "description": "戈文波的中英双语个人宣言，从一使命、创造者与求道者的双重身份，写到十六愿景。Gewenbo’s personal manifesto in sixteen parts, from one mission to sixteen visions.",
   "image": "https://psyverse.fun/og.png",
   "isPartOf": {
     "@id": "https://psyverse.fun/#website",
@@ -2160,7 +2168,9 @@ footer a:hover { color: var(--gold); }
     "name": "Psyverse",
     "url": "https://psyverse.fun/"
   },
-  "headline": "One Mission — 一使命 · The Manifesto of Gewenbo",
+  "headline": "戈文波个人宣言 · The Manifesto of Gewenbo | Psyverse",
+  "inLanguage": ["en", "zh-CN"],
+  "publisher": {"@type": "Organization", "@id": "https://psyverse.fun/#organization", "name": "繁星永恒会"},
   "mainEntityOfPage": "https://psyverse.fun/manifesto-personal"
 }
 </script>
@@ -2174,7 +2184,7 @@ footer a:hover { color: var(--gold); }
     <span class="mark">∞</span>
     <span>One Mission</span>
   </a>
-  <nav class="top-nav">
+  <nav class="top-nav" aria-label="个人宣言目录 / Personal manifesto">
     <a href="#one"><span class="n">1</span><span class="l">Mission</span></a>
     <a href="#two"><span class="n">2</span><span class="l">Identity</span></a>
     <a href="#three"><span class="n">3</span><span class="l">Principles</span></a>
@@ -2195,10 +2205,11 @@ footer a:hover { color: var(--gold); }
 </header>
 
 <!-- ═══════ HERO · ONE ═══════ -->
+<main>
 <section class="hero" id="one">
   <div class="hero-top">
-    <span>Manifesto · Edition One</span>
-    <span>2026</span>
+    <span><span lang="zh-CN">戈文波个人宣言</span> · The Manifesto of Gewenbo</span>
+    <span>Edition One · 2026</span>
   </div>
   <div class="hero-center">
     <div class="hero-monad" aria-hidden="true">
@@ -2773,7 +2784,7 @@ footer a:hover { color: var(--gold); }
     </h2>
     <div class="section-stamp">§ 09 · 3 × 3 = 9</div>
   </div>
-  <div class="matrix9">
+  <div class="matrix9" tabindex="0" role="region" aria-label="存在之矩阵 / Ontological matrix">
     <div class="matrix9-corner">3 × 3</div>
     <div class="matrix9-col-head" data-col="matter"><div class="col-en">Matter</div><div class="col-cn">物 质</div></div>
     <div class="matrix9-col-head" data-col="info"><div class="col-en">Information</div><div class="col-cn">信 息</div></div>
@@ -3127,7 +3138,7 @@ footer a:hover { color: var(--gold); }
     <div class="section-stamp">§ 12 · 4 Scales × 3 Purposes</div>
   </div>
 
-  <div class="matrix12">
+  <div class="matrix12" tabindex="0" role="region" aria-label="十二组织宗旨 / Twelve organizational purposes">
     <!-- Header row -->
     <div class="m12-corner">Scale ⇣ · Purpose ⇢</div>
     <div class="m12-col-head">
@@ -4099,7 +4110,7 @@ footer a:hover { color: var(--gold); }
 
 <!-- ═══════ CODA ═══════ -->
 <section class="coda">
-  <div class="coda-seal">戈 文 波</div>
+  <div class="coda-seal" id="person" lang="zh-CN">戈 文 波</div>
   <div class="coda-line">
     A single dot becomes a path; a path becomes a life; a life becomes an inheritance.
     <span class="cn">一 点 成 道， 道 成 一 生， 一 生 成 一 脉。</span>
@@ -4110,10 +4121,13 @@ footer a:hover { color: var(--gold); }
   </div>
 </section>
 
+</main>
+
 <!-- ═══════ FOOTER ═══════ -->
 <footer>
   <div>© 2026 · psyverse.fun · 一使命</div>
   <div>
+    <a href="/"><span lang="zh-CN">繁星会《源代码》</span> · Psyverse</a>
     <a href="https://github.com/gewenbo888/gewenbo-manifesto" target="_blank" rel="noopener">GitHub</a>
     <a href="https://hub.psyverse.fun" target="_blank" rel="noopener">Hub</a>
     <a href="https://links.psyverse.fun" target="_blank" rel="noopener">Links</a>
@@ -4122,25 +4136,21 @@ footer a:hover { color: var(--gold); }
 </footer>
 
 <script>
-// Subtle scroll-reveal
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.opacity = 1;
-      e.target.style.transform = 'translateY(0)';
-      io.unobserve(e.target);
+// Keep sections readable for crawlers, print, reduced motion and deep links.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      io.unobserve(target);
+      if (target.animate && !target.matches(':target') && !target.querySelector(':target')) {
+        target.animate([{ opacity: 0.6, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], {
+          duration: 600, easing: 'ease-out'
+        });
+      }
     }
   });
-}, { threshold: 0.12 });
-document.querySelectorAll('section').forEach(s => {
-  s.style.opacity = 0;
-  s.style.transform = 'translateY(20px)';
-  s.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
-  io.observe(s);
-});
-// Hero is immediately visible
-document.querySelector('.hero').style.opacity = 1;
-document.querySelector('.hero').style.transform = 'none';
+  document.querySelectorAll('main section:not(.hero)').forEach(section => io.observe(section));
+}
 </script>
 </body>
 </html>

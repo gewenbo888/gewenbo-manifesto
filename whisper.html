@@ -3,17 +3,19 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Whisper 本地离线智能音视频字幕提取器 · 永久单机免配置版</title>
+<title>Whisper 本地音视频转文字与字幕提取工具 | Psyverse</title>
 <link rel="canonical" href="https://psyverse.fun/whisper" />
-<meta property="og:title" content="Whisper 本地离线智能音视频字幕提取器 · 永久单机免配置版" />
-<meta property="og:description" content="Whisper 本地音视频转文字工具，支持在 Windows 和 macOS 上离线生成 SRT、VTT 字幕与 TXT 文本。" />
+<meta property="og:title" content="Whisper 本地音视频转文字与字幕提取工具 | Psyverse" />
+<meta property="og:description" content="在 Windows 和 macOS 上使用 Whisper 转写音视频，生成 SRT、VTT 字幕和 TXT 文本。先准备 Python、FFmpeg 和模型文件，再离线转写。" />
 <meta property="og:image" content="https://psyverse.fun/og.png" />
 <meta property="og:url" content="https://psyverse.fun/whisper" />
-<meta name="twitter:title" content="Whisper 本地离线智能音视频字幕提取器 · 永久单机免配置版" />
-<meta name="twitter:description" content="Whisper 本地音视频转文字工具，支持在 Windows 和 macOS 上离线生成 SRT、VTT 字幕与 TXT 文本。" />
+<meta name="twitter:title" content="Whisper 本地音视频转文字与字幕提取工具 | Psyverse" />
+<meta name="twitter:description" content="在 Windows 和 macOS 上使用 Whisper 转写音视频，生成 SRT、VTT 字幕和 TXT 文本。先准备 Python、FFmpeg 和模型文件，再离线转写。" />
 <meta name="twitter:image" content="https://psyverse.fun/og.png" />
 <meta name="twitter:url" content="https://psyverse.fun/whisper" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta property="og:site_name" content="Psyverse" />
+<meta property="og:locale" content="zh_CN" />
 <meta property="og:type" content="website" />
 <script type="application/ld+json">
 {
@@ -21,9 +23,19 @@
   "@type": "WebPage",
   "@id": "https://psyverse.fun/whisper#page",
   "url": "https://psyverse.fun/whisper",
-  "name": "Whisper 本地离线智能音视频字幕提取器 · 永久单机免配置版",
-  "description": "Whisper 本地音视频转文字工具，支持在 Windows 和 macOS 上离线生成 SRT、VTT 字幕与 TXT 文本。",
+  "name": "Whisper 本地音视频转文字与字幕提取工具 | Psyverse",
+  "description": "在 Windows 和 macOS 上使用 Whisper 转写音视频，生成 SRT、VTT 字幕和 TXT 文本。先准备 Python、FFmpeg 和模型文件，再离线转写。",
   "image": "https://psyverse.fun/og.png",
+  "inLanguage": "zh-CN",
+  "mainEntity": {
+    "@type": "SoftwareApplication",
+    "@id": "https://psyverse.fun/whisper#tool",
+    "name": "Whisper 离线音视频字幕提取器",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": ["Windows", "macOS"],
+    "softwareRequirements": "Python、FFmpeg、Whisper 模型与配套依赖",
+    "featureList": ["在本地转写音视频", "生成 SRT 和 VTT 字幕", "导出 TXT 文本"]
+  },
   "isPartOf": {
     "@id": "https://psyverse.fun/#website",
     "@type": "WebSite",
@@ -32,11 +44,11 @@
   }
 }
 </script>
-<meta name="description" content="Whisper 本地音视频转文字工具，支持在 Windows 和 macOS 上离线生成 SRT、VTT 字幕与 TXT 文本。" />
+<meta name="description" content="在 Windows 和 macOS 上使用 Whisper 转写音视频，生成 SRT、VTT 字幕和 TXT 文本。先准备 Python、FFmpeg 和模型文件，再离线转写。" />
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@300;400;600;700;900&display=swap" />
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@300;400;600;700;900&display=swap" />
 
 <style>
 :root {
@@ -130,6 +142,7 @@ body {
 
 .gallery-item img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1/1;
   object-fit: cover;
   display: block;
@@ -179,7 +192,7 @@ body {
   padding: 18px;
 }
 
-.feature-card h4 {
+.feature-card h3 {
   font-size: 16px;
   color: var(--cyan);
   margin-bottom: 8px;
@@ -310,49 +323,49 @@ body {
 </head>
 <body>
 
-<div class="container">
+<main class="container" id="tool">
   <div class="badge">⚡ 现实主权 · 纯本地离线数字资产</div>
   
   <h1 class="hero-title">Whisper 离线音视频字幕提取器</h1>
   <p class="hero-subtitle">
-    终结按分钟扣费与泄密风险！基于 OpenAI 顶级 Whisper 引擎深度封装，专为自媒体创作者、涉密会议记录、记者与学生打造的永久买断单机版 GUI 软件。
+    选择本地录音或视频，用 Whisper 生成 SRT、VTT 字幕和 TXT 文本。支持 Windows 和 macOS，首次使用前请先查看<a href="#setup">安装说明</a>。
   </p>
 
   <!-- 3张高清海报轮播/网格展示 -->
   <div class="gallery-grid">
     <div class="gallery-item">
-      <img src="/downloads/whisper_xianyu_cover.jpg" alt="主封面" />
-      <div class="gallery-caption">100% 离线 · 零泄密 · 永久买断</div>
+      <img src="/downloads/whisper_xianyu_cover.jpg" alt="Whisper 本地字幕提取器海报" width="1024" height="1024" decoding="async" />
+      <div class="gallery-caption">本地音视频转写</div>
     </div>
     <div class="gallery-item">
-      <img src="/downloads/whisper_features_card.jpg" alt="功能展示" />
-      <div class="gallery-caption">Win/Mac 双系统 · 全格式通吃 · 秒导SRT</div>
+      <img src="/downloads/whisper_features_card.jpg" alt="字幕导出格式与系统支持" width="1024" height="1024" decoding="async" loading="lazy" />
+      <div class="gallery-caption">Windows 与 macOS · 导出 SRT 字幕</div>
     </div>
     <div class="gallery-item">
-      <img src="/downloads/whisper_comparison_card.jpg" alt="痛点对比" />
+      <img src="/downloads/whisper_comparison_card.jpg" alt="本地转写与云端转写方式对照" width="1024" height="1024" decoding="async" loading="lazy" />
       <div class="gallery-caption">纯本地 Whisper vs 传统云端扣费软件</div>
     </div>
   </div>
 
   <!-- 核心优势 -->
   <div class="feature-box">
-    <h3 class="section-title">🛡️ 为什么选择纯本地离线单机版？</h3>
+    <h2 class="section-title">本地转写如何工作？</h2>
     <div class="features-grid">
       <div class="feature-card">
-        <h4>🔒 涉密会议 100% 绝不泄密</h4>
-        <p>拔掉网线照样秒速提取！所有音频数据均在本地 CPU/GPU 完成计算，绝不上传任何云端服务器，党政、法务、涉密商谈无忧使用。</p>
+        <h3>本地处理录音和视频</h3>
+        <p>准备好模型和依赖后，程序在本机运行，转写时无需将音视频提交给在线转写服务。</p>
       </div>
       <div class="feature-card">
-        <h4>💰 终结按时计费，永久买断</h4>
-        <p>拒绝市面上剪映、飞书、讯飞动辄每小时扣费或昂贵月租。一次买断，转写 1000 小时也是 0 成本。</p>
+        <h3>转写耗时与设备有关</h3>
+        <p>处理时间取决于录音长度、所选模型和电脑性能。可以先用短片段测试速度和识别效果。</p>
       </div>
       <div class="feature-card">
-        <h4>🎬 剪辑无缝对接，秒导 SRT/TXT</h4>
-        <p>一键生成带精准时间戳的 SRT 字幕（直接拖入 PR/剪映/FCPX）、网页 VTT 字幕及纯文本会议纪要，大幅提升效率。</p>
+        <h3>选择字幕或文本格式</h3>
+        <p>SRT 适合导入剪辑软件，VTT 适合网页播放器，TXT 适合整理访谈或会议记录。</p>
       </div>
       <div class="feature-card">
-        <h4>🌍 99 种语言与方言高精识别</h4>
-        <p>内置 OpenAI Whisper 官方 Base/Small/Medium/Large-v3 模型体系，普通话、英语、粤语、日语、韩语自动识别转写。</p>
+        <h3>选择语音识别模型</h3>
+        <p>可选 tiny、base、small、medium 和 large-v3。导出后请复核人名、术语和时间码。</p>
       </div>
     </div>
   </div>
@@ -384,25 +397,25 @@ body {
     </div>
 
     <!-- 极速履约与下载 -->
-    <div class="download-box">
-      <h3 style="font-size: 18px; margin-bottom: 8px; color: #059669;">📥 官方高速极速交付节点</h3>
+    <div class="download-box" id="setup">
+      <h3 style="font-size: 18px; margin-bottom: 8px; color: #059669;">安装说明与下载</h3>
       <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 12px;">
-        已包含 Windows (.bat) 与 Mac (.command) 双平台免配置 GUI 软件及运行包。
+        压缩包包含 Python 程序、依赖清单、说明和启动脚本。请先准备 Python 和 <a href="https://github.com/openai/whisper#setup">FFmpeg</a>。Windows 使用 run_win.bat，macOS 使用 run_mac.command。首次安装依赖和下载所选模型需要联网。
       </p>
       <a href="/downloads/whisper_gui_toolkit.zip" class="btn-download" download>
-        ⬇️ 立即高速下载完整安装包 (.zip)
+        ⬇️ 下载 Whisper 工具包 (.zip)
       </a>
       <p style="font-size: 12px; color: #7a7263; margin-top: 10px;">
-        MD5 校验无篡改 · 纯净无广告 · 解压即用
+        下载包不含模型文件。请在断网前先运行一次，并确认可以正常生成字幕。
       </p>
     </div>
   </div>
 
-  <div class="footer">
-    Psyverse Autonomous Ecosystem · Crafted by Wenbo Ge (gewenbo.eth)<br>
+  <footer class="footer">
+    <a href="/">Psyverse · 繁星会</a> · Crafted by Wenbo Ge (gewenbo.eth)<br>
     官方收款主页: <a href="/payment" style="color: var(--cyan); text-decoration: none;">psyverse.fun/payment</a>
-  </div>
-</div>
+  </footer>
+</main>
 
 </body>
 </html>

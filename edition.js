@@ -3,6 +3,9 @@
   const root = document.documentElement;
   const nav = document.querySelector('.top-nav');
   const rail = document.querySelector('.chapter-rail');
+  const header = document.querySelector('.topbar');
+  const main = document.getElementById('main-content');
+  const shifts = rail.querySelectorAll('.nav-shift');
   const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
   const sections = navLinks.map(link => document.querySelector(link.hash));
   const resume = document.getElementById('resume-reading');
@@ -22,7 +25,9 @@
   }
   showResume();
   addEventListener('pageshow', showResume);
-  addEventListener('storage', showResume);
+  addEventListener('storage', event => {
+    if (!event.key || event.key === progressKey) showResume();
+  });
   const guide = document.getElementById('contents');
   guide.addEventListener('toggle', measure);
   document.querySelectorAll('a[href="#contents"]').forEach(link => {
@@ -43,7 +48,7 @@
   const prev = tools.querySelector('.reading-prev');
   const next = tools.querySelector('.reading-next');
   const current = tools.querySelector('.reading-current');
-  let active = -1, offsets = [], pending = false;
+  let active = -1, offsets = [], pending = false, needsMeasure = true, measuredHeight = 0;
   const scrollers = [...document.querySelectorAll('.reading-scroll')].map(region => {
     const hint = document.createElement('div');
     hint.className = 'overflow-hint edition';
@@ -58,28 +63,25 @@
     return { region, hint };
   });
   function navBounds() {
-    const overflow = nav.scrollWidth > nav.clientWidth + 4;
-    rail.classList.toggle('has-overflow', overflow);
-    const buttons = rail.querySelectorAll('.nav-shift');
-    buttons[0].disabled = nav.scrollLeft < 3;
-    buttons[1].disabled = nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 3;
+    const left = nav.scrollLeft, limit = nav.scrollWidth - nav.clientWidth;
+    shifts[0].disabled = left < 3;
+    shifts[1].disabled = left >= limit - 3;
   }
-  rail.querySelectorAll('.nav-shift').forEach(button => {
+  shifts.forEach(button => {
     button.addEventListener('click', () => nav.scrollBy({ left: nav.clientWidth * .7 * Number(button.dataset.shift), behavior: behavior() }));
   });
   nav.addEventListener('scroll', navBounds, { passive: true });
+  function centerChapter(index) {
+    if (nav.contains(document.activeElement) || !rail.classList.contains('has-overflow')) return;
+    const link = navLinks[index];
+    nav.scrollTo({ left: link.offsetLeft - nav.offsetLeft - (nav.clientWidth - link.clientWidth) / 2, behavior: behavior() });
+  }
   function selectChapter(index) {
     if (index === active) return;
+    navLinks[active]?.removeAttribute('aria-current');
     active = index;
-    navLinks.forEach(link => {
-      const selected = link.hash === `#${sections[index].id}`;
-      if (selected) {
-        link.setAttribute('aria-current', 'location');
-        if (!nav.contains(document.activeElement)) {
-          nav.scrollTo({ left: link.offsetLeft - nav.offsetLeft - nav.clientWidth / 2 + link.clientWidth / 2, behavior: behavior() });
-        }
-      } else link.removeAttribute('aria-current');
-    });
+    navLinks[index].setAttribute('aria-current', 'location');
+    centerChapter(index);
     current.textContent = `${String(index + 1).padStart(2, '0')} / 16`;
     prev.href = `#${sections[Math.max(0, index - 1)].id}`;
     next.href = index === sections.length - 1 ? '/visions' : `#${sections[index + 1].id}`;
@@ -104,9 +106,22 @@
     saveTimer = 0;
   });
   function update() {
+    pending = false;
+    const changed = needsMeasure;
+    if (changed) {
+      needsMeasure = false;
+      // Resolve overflow before reading the section positions. A visible hint moves later chapters.
+      const hideHints = scrollers.map(({region}) => region.scrollWidth <= region.clientWidth + 4);
+      const overflow = nav.scrollWidth > rail.clientWidth + 4;
+      scrollers.forEach(({hint}, i) => { hint.hidden = hideHints[i]; });
+      rail.classList.toggle('has-overflow', overflow);
+      offsets = sections.map(section => section.getBoundingClientRect().top + scrollY);
+      measuredHeight = main.offsetHeight;
+      navBounds();
+    }
     const height = root.scrollHeight - innerHeight;
+    const readingLine = scrollY + header.offsetHeight + 130;
     bar.style.transform = `scaleX(${height > 0 ? Math.max(0, Math.min(1, scrollY / height)) : 0})`;
-    const readingLine = scrollY + document.querySelector('.topbar').offsetHeight + 130;
     let index = 0;
     for (let i = 1; i < offsets.length; i++) {
       if (offsets[i] <= readingLine) index = i;
@@ -121,22 +136,23 @@
         saveChapter();
       }, 700) : 0;
     }
-    selectChapter(index);
-    pending = false;
+    if (changed && active === index) centerChapter(index);
+    else selectChapter(index);
+  }
+  function schedule() {
+    if (!pending) { pending = true; requestAnimationFrame(update); }
   }
   function measure() {
-    offsets = sections.map(section => section.getBoundingClientRect().top + scrollY);
-    scrollers.forEach(({region,hint}) => { hint.hidden = region.scrollWidth <= region.clientWidth + 4; });
-    navBounds();
-    update();
+    needsMeasure = true;
+    schedule();
   }
-  addEventListener('scroll', () => {
-    if (!pending) { pending = true; requestAnimationFrame(update); }
-  }, { passive:true });
-  // A newly visible resume link can wrap the cover controls on narrow screens.
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.getElementById('one'));
+  addEventListener('scroll', schedule, { passive:true });
+  // Cover controls, table tabs and delayed fonts can move later chapter headings.
+  if ('ResizeObserver' in window) new ResizeObserver(() => {
+    if (main.offsetHeight !== measuredHeight) measure();
+  }).observe(main);
   addEventListener('resize', measure, { passive:true });
   new MutationObserver(measure).observe(root, { attributes:true, attributeFilter:['data-lang'] });
-  if (document.fonts) document.fonts.ready.then(measure);
+  document.fonts?.addEventListener('loadingdone', measure);
   measure();
 })();

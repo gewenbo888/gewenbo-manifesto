@@ -14,7 +14,7 @@ const groups = {
   notes: ['出版笔记', 'Publishing notes'],
   channels: ['频道与主页', 'Channels & profiles']
 };
-const items = JSON.parse(readFileSync(file('studio-links.json'), 'utf8'));
+const catalog = JSON.parse(readFileSync(file('studio-links.json'), 'utf8'));
 // Pipe a JSON array of reviewed public entries to --check for an offline dry run.
 const args = process.argv.slice(2);
 assert.ok(!args.length || (args.length === 1 && ['--check','--write'].includes(args[0])), 'Use --check OR --write');
@@ -26,7 +26,7 @@ const archived = {
   'tide-pilot':'games', 'shot-timer':'tools', 'locale-check':'tools', 'merged-fix':'learning',
   'model-cost':'learning', 'ticket-routing':'ai', 'bundle-check':'ai', 'seven-days':'ai'
 };
-const platforms = new Set(), addresses = new Set(), titles = new Set();
+const addresses = new Set(), titles = new Set();
 const ids = new Set([...Object.keys(groups), ...Object.keys(archived)]);
 const fields = ['id','category','platform','title','titleEn','url','urlEn','links','blurb','blurbEn','expiresAt'];
 // Validate before rendering. Escaping markup alone would still expose it as text.
@@ -90,8 +90,10 @@ function checkURL(value) {
   assert.ok(!addresses.has(key), 'Duplicate original or alias');
   addresses.add(key);
 }
-items.push(...pending);
-for (const item of items) {
+// Validate even retired entries so that old IDs and original URLs stay reserved.
+const now = Date.now();
+const items = [], expired = [];
+for (const item of [...catalog, ...pending]) {
   assert.ok(typeof item.id === 'string' && typeof item.category === 'string');
   if ('links' in item) assert.ok(Array.isArray(item.links));
   assert.ok(Object.keys(item).every(k => fields.includes(k)));
@@ -115,50 +117,60 @@ for (const item of items) {
     if (link !== item) assert.deepEqual(Object.keys(link).sort(), ['platform','url']);
     checkText(link.platform,36);
     assert.ok(/^[\w .-]{1,36}$/.test(link.platform));
-    platforms.add(link.platform);
     checkURL(link.url);
   }
   if ('urlEn' in item) checkURL(item.urlEn);
+  if (item.expiresAt && Date.parse(item.expiresAt) <= now) {
+    assert.ok(!pending.includes(item), 'A proposed link has already expired');
+    expired.push(item);
+  } else items.push(item);
 }
+const platforms = new Set(items.flatMap(item => [item.platform, ...(item.links || []).map(l => l.platform)]));
+const canonical = 'https://psyverse.fun/studio';
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const pair = (zh,en) => `<span lang="zh-CN">${esc(zh)}</span><span lang="en">${esc(en)}</span>`;
+const names = (zh,en) => `<span lang="zh-CN" itemprop="name">${esc(zh)}</span><span lang="en" itemprop="alternateName">${esc(en)}</span>`;
 const source = (p,label=pair) => p === 'BlueFruit' ? label('蓝果短剧',p) : esc(p);
-const anchor = ({url,platform},body,lang='') => `<a data-source="${platform}" href="${esc(url)}"${lang ? ` lang="${lang}" hreflang="${lang}"` : ''} target="_blank" rel="noopener noreferrer">${body}<i aria-hidden="true">↗</i></a>`;
-function entry(item) {
+const anchor = ({url,platform},body,lang='') => `<a data-source="${platform}" href="${esc(url)}" itemprop="url"${lang ? ` lang="${lang}" hreflang="${lang}"` : ''} target="_blank" rel="noopener noreferrer">${body}<i aria-hidden="true">↗</i></a>`;
+function entry(item, index) {
   const until = item.expiresAt && new Date(item.expiresAt).toISOString().slice(0,16).replace('T',' ');
   // Give each translation a crawlable, titled link, while counting the work once.
   const mainLink = (lang = '') => {
     const label = (zh, en) => lang ? esc(lang === 'en' ? en : zh) : pair(zh,en);
     const line = item.blurb ? `<small>${label(item.blurb,item.blurbEn)}</small>` : '';
     const expiry = until ? `<small>${label('有效期至','Expires')} <time datetime="${item.expiresAt}">${until} UTC</time></small>` : '';
-    const body = `<b>${source(item.platform,label)}</b><strong>${label(item.title,item.titleEn)}</strong>${line}${expiry}`;
+    const title = lang ? `<strong itemprop="${lang === 'en' ? 'alternateName' : 'name'}">${label(item.title,item.titleEn)}</strong>`
+      : `<strong>${names(item.title,item.titleEn)}</strong>`;
+    const body = `<b>${source(item.platform,label)}</b>${title}${line}${expiry}`;
     return anchor({url:lang === 'en' ? item.urlEn : item.url, platform:item.platform},body,lang);
   };
   const main = item.urlEn ? mainLink('zh-CN') + mainLink('en') : mainLink();
   const also = (item.links || []).map(l => anchor(l, source(l.platform))).join('');
-  return `<li id="${item.id}"${item.expiresAt ? ` data-until="${Date.parse(item.expiresAt)}"` : ''}>${main}${also ? `<div class="also">${pair('另见','Also on')} ${also}</div>` : ''}</li>`;
+  return `<li id="${item.id}" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" itemid="${canonical}#${item.id}"${item.expiresAt ? ` data-until="${Date.parse(item.expiresAt)}"` : ''}><meta itemprop="position" content="${index+1}">${main}${also ? `<div class="also">${pair('另见','Also on')} ${also}</div>` : ''}</li>`;
 }
 const nav = [], sections = [], categories = [];
-const canonical = 'https://psyverse.fun/studio';
-for (const [id, names] of Object.entries(groups)) {
+for (const [id, labels] of Object.entries(groups)) {
   const rows = items.filter(item => item.category === id);
   assert.ok(rows.length, id);
   const n = String(nav.length + 1).padStart(2,'0');
   categories.push({
     '@type':'ListItem', position:categories.length+1,
-    name:names[0], alternateName:names[1], url:canonical+'#'+id
+    name:labels[0], alternateName:labels[1], url:canonical+'#'+id, item:{'@id':canonical+'#'+id}
   });
-  nav.push(`<a href="#${id}">${pair(...names)}<small>${rows.length}</small></a>`);
+  nav.push(`<a href="#${id}">${pair(...labels)}<small>${rows.length}</small></a>`);
   const legacy = Object.keys(archived).filter(key => archived[key] === id)
     .map(key => `<span class="legacy" id="${key}"></span>`).join('');
-  sections.push(`<section id="${id}" aria-labelledby="name-${id}">
-${legacy}<header><h2 id="name-${id}"><em>${n}</em>${pair(...names)}</h2><a class="more" href="#${id}" hidden>${pair('查看全部','See all')} <span aria-hidden="true">→</span></a></header>
+  const retired = expired.filter(item => item.category === id)
+    .map(item => `<span class="legacy" id="${item.id}" data-expired></span>`).join('');
+  // Mark up the visible source links directly instead of repeating the full catalog in JSON.
+  sections.push(`<section id="${id}" aria-labelledby="name-${id}" itemscope itemtype="https://schema.org/ItemList" itemid="${canonical}#${id}">
+${legacy}${retired}<header><h2 id="name-${id}"><em>${n}</em>${names(...labels)}</h2><a class="more" href="#${id}" hidden>${pair('查看全部','See all')} <span aria-hidden="true">→</span></a></header>
 <ul>
 ${rows.map(entry).join('\n')}
 </ul>
 </section>`);
 }
-// Describe the stable category anchors. Entries and source counts may expire.
+// Each category's identifier points to its native ItemList in the document.
 const collection = {
   '@context':'https://schema.org', '@type':'CollectionPage', '@id':canonical+'#page',
   name:'Psyverse Studio · 跨平台作品目录', alternateName:'Psyverse Studio · Work Directory',
@@ -166,6 +178,10 @@ const collection = {
   description:'按类别和平台浏览 Psyverse 的短剧、播客、游戏、文章、工具和创作者主页。点击条目前往原站。Explore Psyverse works and channels on their original platforms.',
   isPartOf:{'@id':'https://psyverse.fun/#website'},
   publisher:{'@id':'https://psyverse.fun/#organization'},
+  breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
+    {'@type':'ListItem',position:1,name:'Psyverse',item:'https://psyverse.fun/'},
+    {'@type':'ListItem',position:2,name:'Psyverse Studio',item:canonical}
+  ]},
   relatedLink:'https://psyverse.fun/shot-checker',
   mainEntity:{'@type':'ItemList',name:'作品类别 · Categories',numberOfItems:categories.length,itemListElement:categories}
 };
@@ -190,18 +206,22 @@ for (const [key, value] of Object.entries(regions)) {
 assert.ok(!/file:\/\/|\/Users\/|\.codex\/|\.gemini\/|assets\/studio|<(video|audio|iframe|object|embed|template)\b/i.test(html));
 const folder = file('../assets/studio/');
 assert.ok(!existsSync(folder) || !readdirSync(folder).length,'Keep works on their original platforms');
-assert.ok(addresses.has('https://psyverse.fun/shot-checker'));
 const anchors = [...html.matchAll(/<[a-z][^<>]*?\sid\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)].map(m => m[1] || m[2] || m[3]);
 assert.equal(new Set(anchors).size, anchors.length, 'Duplicate HTML anchor');
 const anchorSet = new Set(anchors);
+for (const item of expired) assert.ok(anchorSet.has(item.id), 'Missing expired link destination');
 for (const [,target] of html.matchAll(/<a [^>]*href="#([^"]+)"/g)) {
   assert.ok(anchorSet.has(target), 'Unknown Studio destination: ' + target);
 }
 assert.equal([...html.matchAll(/<li id="/g)].length, items.length);
+const itemIds = [...html.matchAll(/\sitemid="([^"]+)"/g)].map(m => m[1]);
+const visibleIds = [...Object.keys(groups), ...items.map(item => item.id)];
+assert.deepEqual(itemIds.sort(), visibleIds.map(id => canonical + '#' + id).sort(), 'Every category and live entry needs its own citation URL');
 const links = [...html.matchAll(/<a data-source="[^"]+" href="([^"]+)"/g)].map(m=>m[1]);
 const expected = items.flatMap(item=>[item.url, ...(item.urlEn ? [item.urlEn] : []), ...(item.links || []).map(l=>l.url)]);
+assert.ok(expected.includes(collection.relatedLink), 'Related tool must be listed in the live directory');
 assert.deepEqual(links.sort(),expected.map(esc).sort(), 'Every original, translation and alternate source needs a native link');
 if (checking) console.log(`Dry run for ${pending.length} reviewed entries. No writes or requests.`);
 else if (args[0] === '--write') writeFileSync(path,html);
 else assert.ok(html === readFileSync(path,'utf8'), 'Stale directory. Run node scripts/studio.mjs --write');
-console.log(`Studio: ${items.length} entries, ${platforms.size} sources, ${addresses.size} distinct links`);
+console.log(`Studio: ${items.length} entries, ${platforms.size} sources, ${links.length} distinct links, ${expired.length} expired`);
