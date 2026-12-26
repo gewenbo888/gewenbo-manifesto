@@ -10,17 +10,18 @@ const read = path => readFileSync(new URL('..' + path, import.meta.url), 'utf8')
 function worker(network) {
   const events = {};
   const copies = new Map();
+  const deleted = [];
   const cache = {
     match: key => copies.get(key)?.clone(),
     put: (key, value) => copies.set(key, value),
     delete: key => copies.delete(key)
   };
   runInNewContext(read('/read-sw.js'), {
-    self: {location: {origin}, addEventListener: (key, fn) => { events[key] = fn; }},
-    caches: {open: async () => cache}, fetch: network,
+    self: {location: {origin}, clients: {claim: async () => {}}, addEventListener: (key, fn) => { events[key] = fn; }},
+    caches: {open: async () => cache, delete: async key => deleted.push(key)}, fetch: network,
     URL, Response, Headers, AbortSignal, setTimeout, clearTimeout
   });
-  return {events, copies};
+  return {events, copies, deleted};
 }
 
 function page(body, age = 0) {
@@ -58,6 +59,14 @@ test('install limits concurrency, tolerates a missing asset and saves real pages
   await task;
   assert.ok(peak <= 3);
   assert.deepEqual([...copies.keys()].sort(), ['/', '/studio']);
+});
+
+test('the old reading cache is retired without touching unrelated caches', async () => {
+  const {events, deleted} = worker();
+  let task;
+  events.activate({waitUntil: p => { task = p; }});
+  await task;
+  assert.deepEqual(deleted, ['psyverse-reading-v1']);
 });
 
 test('fallback is labelled, expires, and never hides a deletion', async () => {

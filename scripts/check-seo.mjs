@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { isCheckout } from './public-links.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const linkedData = page => JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -119,7 +120,29 @@ const footer = home.split('<footer')[1].split('</footer>')[0];
 for (const block of [mission, closing]) {
   assert.deepEqual(hrefs(block).map(href => new URL(href, root).href), projects);
 }
-assert.doesNotMatch(footer, /sovereign-ai\.psyverse\.fun|\/pay(?:["?#/]|$)/);
+// Include the chapter metadata, reader copies and generated listings, not just the footer.
+function checkPublicLinks(name, source) {
+  const attributes = /\b(?:href|src|action)\s*=\s*["']?([^\s"'<>]+)/gi;
+  const references = /["'(\x60]((?:https?:\/\/[\w.-]+|\/)[^\s<>"'()\x60]*)/gi;
+  for (const [, href] of [...source.matchAll(attributes), ...source.matchAll(references)]) {
+    assert.ok(!isCheckout(new URL(href, root)), name + ' links to a checkout: ' + href);
+  }
+}
+for (const blocked of ['/pay?src=chapter', '/payment', 'https://psyverse.fun/payment#support', 'https://store.psyverse.fun/']) {
+  assert.throws(() => checkPublicLinks('test', '<a href="' + blocked + '">'), /links to a checkout/);
+}
+for (const url of urls) {
+  assert.ok(!isCheckout(new URL(url)), url);
+  checkPublicLinks(url, read((url.slice(root.length) || 'index') + '.html'));
+}
+for (const file of ['whisper.html', 'llms.txt', 'llms-full.txt', 'edition.js', 'publication.js']) {
+  checkPublicLinks(file, read(file));
+}
+const siteHeaders = JSON.parse(read('vercel.json')).headers;
+for (const path of ['/pay', '/payment', '/payment.json', '/wechat_pay_qrcode.jpg', '/alipay_qrcode.jpg']) {
+  assert.ok(siteHeaders.some(rule => rule.source === path && rule.headers.some(h =>
+    h.key === 'X-Robots-Tag' && h.value === 'noindex')), path + ' must not be indexed');
+}
 for (const [label, block] of [
   ['Mission', mission],
   ['Closing links', closing],

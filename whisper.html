@@ -121,7 +121,7 @@ body {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 45px;
 }
@@ -207,74 +207,8 @@ body {
   line-height: 1.6;
 }
 
-.checkout-panel {
-  background: linear-gradient(180deg, rgba(233, 225, 205, 0.92) 0%, rgba(10, 16, 35, 0.95) 100%);
-  border: 1.5px solid var(--border-strong);
-  border-radius: 20px;
-  padding: 35px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px var(--cyan-glow);
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.price-tag {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 10px;
-  margin: 15px 0 25px;
-}
-
-.price-num {
-  font-size: 52px;
-  font-weight: 900;
-  font-family: var(--font-mono);
-  color: var(--green);
-}
-
-.price-original {
-  font-size: 20px;
-  color: #7a7263;
-  text-decoration: line-through;
-  font-family: var(--font-mono);
-}
-
-.pay-qr-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
-  max-width: 580px;
-  margin: 0 auto 30px;
-}
-
-.qr-box {
-  background: #efe8d8;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 18px;
-  text-align: center;
-}
-
-.qr-box img {
-  width: 190px;
-  height: 190px;
-  border-radius: 8px;
-  margin-bottom: 12px;
-  object-fit: cover;
-  border: 1px solid rgba(36, 30, 19, 0.1);
-}
-
-.qr-box .label {
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.qr-box.wx .label { color: #16a34a; }
-.qr-box.ali .label { color: #0284c7; }
-.qr-box .sub { font-size: 12px; color: var(--text-dim); }
-
 .download-box {
+  text-align: center;
   background: rgba(5, 150, 105, 0.08);
   border: 1px solid rgba(5, 150, 105, 0.3);
   border-radius: 14px;
@@ -316,22 +250,19 @@ body {
   .hero-title { font-size: 28px; }
   .gallery-grid { grid-template-columns: 1fr; }
   .features-grid { grid-template-columns: 1fr; }
-  .pay-qr-grid { grid-template-columns: 1fr; }
-  .qr-box img { width: 160px; height: 160px; }
 }
 </style>
 </head>
 <body>
 
 <main class="container" id="tool">
-  <div class="badge">⚡ 现实主权 · 纯本地离线数字资产</div>
+  <div class="badge">Psyverse · 本地工具</div>
   
   <h1 class="hero-title">Whisper 离线音视频字幕提取器</h1>
   <p class="hero-subtitle">
     选择本地录音或视频，用 Whisper 生成 SRT、VTT 字幕和 TXT 文本。支持 Windows 和 macOS，首次使用前请先查看<a href="#setup">安装说明</a>。
   </p>
 
-  <!-- 3张高清海报轮播/网格展示 -->
   <div class="gallery-grid">
     <div class="gallery-item">
       <img src="/downloads/whisper_xianyu_cover.jpg" alt="Whisper 本地字幕提取器海报" width="1024" height="1024" decoding="async" />
@@ -340,10 +271,6 @@ body {
     <div class="gallery-item">
       <img src="/downloads/whisper_features_card.jpg" alt="字幕导出格式与系统支持" width="1024" height="1024" decoding="async" loading="lazy" />
       <div class="gallery-caption">Windows 与 macOS · 导出 SRT 字幕</div>
-    </div>
-    <div class="gallery-item">
-      <img src="/downloads/whisper_comparison_card.jpg" alt="本地转写与云端转写方式对照" width="1024" height="1024" decoding="async" loading="lazy" />
-      <div class="gallery-caption">纯本地 Whisper vs 传统云端扣费软件</div>
     </div>
   </div>
 
@@ -370,50 +297,21 @@ body {
     </div>
   </div>
 
-  <!-- 支付与发货中心 -->
-  <div class="checkout-panel">
-    <div class="badge" style="background: rgba(5, 150, 105, 0.15); border-color: rgba(5, 150, 105, 0.3); color: #059669;">
-      即买即用 · 扫码自动入账 · 纯数字资产交付
-    </div>
-    <h2 style="font-size: 26px; margin: 10px 0;">限时特惠买断通道</h2>
-    
-    <div class="price-tag">
-      <span class="price-num">¥19.9</span>
-      <span class="price-original">¥199.00</span>
-      <span style="font-size: 14px; color: #837b6a;">(终身版 · 无后续任何订阅费)</span>
-    </div>
-
-    <div class="pay-qr-grid">
-      <div class="qr-box wx">
-        <img src="/wechat_pay_qrcode.jpg" alt="微信支付" />
-        <div class="label">微信扫码支付 (¥19.9)</div>
-        <div class="sub">收款人：戈文波 (**波)</div>
-      </div>
-      <div class="qr-box ali">
-        <img src="/alipay_qrcode.jpg" alt="支付宝" />
-        <div class="label">支付宝扫码支付 (¥19.9)</div>
-        <div class="sub">收款人：文波 (**波)</div>
-      </div>
-    </div>
-
-    <!-- 极速履约与下载 -->
-    <div class="download-box" id="setup">
-      <h3 style="font-size: 18px; margin-bottom: 8px; color: #059669;">安装说明与下载</h3>
-      <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 12px;">
-        压缩包包含 Python 程序、依赖清单、说明和启动脚本。请先准备 Python 和 <a href="https://github.com/openai/whisper#setup">FFmpeg</a>。Windows 使用 run_win.bat，macOS 使用 run_mac.command。首次安装依赖和下载所选模型需要联网。
-      </p>
-      <a href="/downloads/whisper_gui_toolkit.zip" class="btn-download" download>
-        ⬇️ 下载 Whisper 工具包 (.zip)
-      </a>
-      <p style="font-size: 12px; color: #7a7263; margin-top: 10px;">
-        下载包不含模型文件。请在断网前先运行一次，并确认可以正常生成字幕。
-      </p>
-    </div>
+  <div class="download-box" id="setup">
+    <h2 style="font-size: 18px; margin-bottom: 8px; color: #047857;">安装说明与下载</h2>
+    <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 12px;">
+      压缩包包含 Python 程序、依赖清单、说明和启动脚本。请先准备 Python 和 <a href="https://github.com/openai/whisper#setup">FFmpeg</a>。Windows 使用 run_win.bat，macOS 使用 run_mac.command。首次安装依赖和下载所选模型需要联网。
+    </p>
+    <a href="/downloads/whisper_gui_toolkit.zip" class="btn-download" download>
+      下载工具包（ZIP）
+    </a>
+    <p style="font-size: 12px; color: #7a7263; margin-top: 10px;">
+      下载包不含模型文件。请在断网前先运行一次，并确认可以正常生成字幕。
+    </p>
   </div>
 
   <footer class="footer">
-    <a href="/">Psyverse · 繁星会</a> · Crafted by Wenbo Ge (gewenbo.eth)<br>
-    官方收款主页: <a href="/payment" style="color: var(--cyan); text-decoration: none;">psyverse.fun/payment</a>
+    <a href="/">Psyverse · 繁星会</a> · Crafted by Wenbo Ge
   </footer>
 </main>
 

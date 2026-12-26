@@ -1,6 +1,6 @@
 // Degrade to a recent public reading copy only on repeat visits.
 // Keep payment, diagnostics, analytics, query strings and other sites out.
-const CACHE = 'psyverse-reading-v1';
+const CACHE = 'psyverse-reading-v2';
 const pages = new Set(['/', '/studio']);
 const assets = new Set([
   '/edition.css', '/chapter-restoration.css', '/society.css',
@@ -37,7 +37,7 @@ async function prepareReadingCopy() {
       if (signal.aborted) return;
       try {
         const response = await fetch(path, {
-          cache: 'force-cache', credentials: 'omit', redirect: 'error', priority: 'low', signal
+          cache: pages.has(path) ? 'reload' : 'force-cache', credentials: 'omit', redirect: 'error', priority: 'low', signal
         });
         await remember(path, response);
       } catch {
@@ -52,7 +52,10 @@ self.addEventListener('install', event => {
   event.waitUntil(prepareReadingCopy());
 });
 
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', event => event.waitUntil(Promise.all([
+  caches.delete('psyverse-reading-v1'),
+  self.clients.claim()
+])));
 
 async function recent(path) {
   const cache = await caches.open(CACHE);

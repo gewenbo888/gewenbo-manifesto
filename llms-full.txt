@@ -856,6 +856,35 @@ The reconciliation of general relativity and quantum mechanics — the deepest o
 Adjacent domains 相邻领域
 Touches Energy through the thermodynamics of black holes and the energy content of the vacuum; touches Matter through quantum gravity and the question of what space-time is made of at the Planck scale; touches Consciousness at the speculative frontier of quantum mind theories. 通过黑洞热力学与真空能量内容与能量相接；通过量子引力与「时空在普朗克尺度上由何构成」这一问题与物质相接；在量子心智理论的推测性前沿与意识相接。
 
+### [§ 06.9 · Cognitive Engines](https://psyverse.fun/domains#cognitive-engines)
+
+#### 六大认知引擎入口 Enter the cognitive engines
+Each domain in the manifesto pairs with an interactive simulation or visual engine in the Psyverse ecosystem — turning abstract territory into something you can drag, test, and run. 宣言中的六大领域，各自对应 Psyverse 生态内的一座交互式模拟或可视化认知引擎——把抽象的疆土变成可拖动、可验证、可运行的工具。
+i · Matter × Physics
+aha · 啊哈 可视化直觉引擎
+Interactive visualizations of algorithms, mathematics, and physics. Drag the sliders, watch the equations move, and build direct intuition. 算法、数学与物理的交互式可视化学习引擎，拖动滑块观察方程演化，建立物理与数学直觉。
+aha.psyverse.fun →
+ii · Energy × Civilization
+Civilization Architect 文明架构师
+Model civilizations as seven-dimensional dynamic systems — resources, governance, economy, and energy flows — across a 200-year simulator. 将文明建模为资源、治理、经济与能量流动等七维动态系统，对比十种历史文明并运行两百年兴衰模拟。
+architect.psyverse.fun →
+iii · Information × Trust
+ChainMind 链脑 · 信任假设引擎
+Interactive cognitive system for cryptography, blockchain security, trust assumptions, cross-chain risk simulation, and Psy Protocol architecture. 面向密码学、区块链安全、信任假设、跨链风险推演与 Psy Protocol 架构的交互式认知系统。
+chainmind.psyverse.fun →
+iv · Biology × Evolution
+Convergence Atlas 趋同演化图谱
+Same problem, same solution, independently — explore convergent evolution across biological lineages, engineered systems, and AI architectures. 跨越生命演化、工程系统与人工智能架构的趋同演化图谱，观察不同基底如何独立收敛出相同解法。
+convergence.psyverse.fun →
+v · Consciousness × Synthesis
+Idea Space 概念组合空间
+A combinatorial lattice across physics, biology, economics, computation, and art. Pair two concepts and map the room between them. 将人类概念组织为横跨物理、生命、经济、计算与艺术的组合格点，碰撞交叉灵感并探索概念间隙。
+ideaspace.psyverse.fun →
+vi · Space-Time × Compounding
+Life Ledger 百年生命账簿
+A 100-year weekly life canvas and daily-decision compounding simulator — a quiet mirror for how finite time and attention are spent. 百年人生周画布、日常决策复利模拟器与时间/注意力账簿，映照有限时空中的每一次复利选择。
+ledger.psyverse.fun →
+
 ## 07 Deep Series Framework · 深度系列
 https://psyverse.fun/deep-series
 

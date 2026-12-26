@@ -1,6 +1,7 @@
 // Edit the reviewed metadata in studio-links.json, then run node scripts/studio.mjs --write.
 // Only the static HTML goes live. This script never fetches content or publishes.
 import assert from 'node:assert/strict';
+import { isCheckout } from './public-links.mjs';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 const file = path => new URL(path, import.meta.url);
 const groups = {
@@ -24,7 +25,16 @@ assert.ok(Array.isArray(pending) && (!checking || pending.length), 'Expected a n
 const archived = {
   'morning-transfer':'audio', 'one-second':'audio', 'conversion-rate':'screen', 'a-light-please':'screen',
   'tide-pilot':'games', 'shot-timer':'tools', 'locale-check':'tools', 'merged-fix':'learning',
-  'model-cost':'learning', 'ticket-routing':'ai', 'bundle-check':'ai', 'seven-days':'ai'
+  'model-cost':'learning', 'ticket-routing':'ai', 'bundle-check':'ai', 'seven-days':'ai',
+  // Retired store bookmarks still open their original category.
+  'reality-book':'writing', 'store-privaterag':'tools',
+  'store-solofoundry':'tools', 'store-whisper-gui':'tools',
+  'store-handdrawn-factory':'tools', 'sovereign-tools':'tools',
+  'store-agent-cost-routing':'learning', 'store-mcp-security-kit':'learning',
+  'store-sovereign-ai-monetization':'learning', 'store-local-rag-foundry':'learning',
+  'store-syndicate-os':'learning', 'store-longevity-protocol':'learning',
+  'store-dopamine-reset':'learning', 'store-cbt-resilience':'learning',
+  'store-gemini-pro-guide':'learning', 'channel-gumroad':'channels'
 };
 const addresses = new Set(), titles = new Set();
 const ids = new Set([...Object.keys(groups), ...Object.keys(archived)]);
@@ -86,6 +96,7 @@ function checkURL(value) {
       /^\?\w+=[\w-]+$/.test(u.search) && u.searchParams.has(param), 'Unapproved URL parameters');
   }
   assert.ok(!/\/(studio|assets|admin|login|edit|private|drafts?)(?:\/|\.html?$|$)|\.(mp[34]|mov|webm|wav|zip|pdf|png|jpe?g)\/*$/i.test(path.normalize('NFKC')), 'Expected a public reader page');
+  assert.ok(!isCheckout(u), 'Studio lists works, not payment or store links');
   const key = workKey(u,path);
   assert.ok(!addresses.has(key), 'Duplicate original or alias');
   addresses.add(key);
