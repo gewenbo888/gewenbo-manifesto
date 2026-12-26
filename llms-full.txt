@@ -1,6 +1,6 @@
 # 繁星永恒会《源代码》 · Psyverse — Source Code
 
-[戈文波 / Gewenbo](https://psyverse.fun/manifesto-personal#person) · [繁星永恒会 / Psyverse](https://psyverse.fun/#organization)
+戈文波 / Gewenbo · [繁星永恒会 / Psyverse](https://psyverse.fun/#organization)
 
 十六章双语摘录。各节标题链接到原文，可据此引用、查看图解与交互内容。
 Bilingual excerpts from the sixteen chapters. Each section heading links to its source passage, including any diagrams and interactive material.

@@ -141,7 +141,7 @@ def generate():
     assert len(set(chapters)) == len(chapters) == 16
     parts = [
         '# 繁星永恒会《源代码》 · Psyverse — Source Code',
-        '[戈文波 / Gewenbo](https://psyverse.fun/manifesto-personal#person) · '
+        '戈文波 / Gewenbo · '
         '[繁星永恒会 / Psyverse](https://psyverse.fun/#organization)',
         '十六章双语摘录。各节标题链接到原文，可据此引用、查看图解与交互内容。\n'
         'Bilingual excerpts from the sixteen chapters. Each section heading links to its source passage, including any diagrams and interactive material.'
@@ -160,7 +160,7 @@ def check_guide(content):
     links = re.findall(r'^- \[[^\]]+\]\(([^)]+)\)', core, re.M)
     assert links == expected and len(links) == 7, 'Align the seven llms.txt projects with Atlas'
 
-    # Check the actual HTML ids, including author and organisation references.
+    # Check the actual HTML ids, including the organisation reference.
     pages = {}
     refs = re.findall(r'\]\(https://psyverse\.fun/([a-z-]*)#([^)]+)\)', guide + content)
     for slug, fragment in sorted(set(refs)):

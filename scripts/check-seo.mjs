@@ -1,11 +1,19 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { isCheckout } from './public-links.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const linkedData = page => JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const root = 'https://psyverse.fun/';
+const person = root + '#person';
 const guide = read('llms.txt');
+// Keep the original document available to bookmarks, without promoting it elsewhere.
+for (const file of readdirSync(new URL('../', import.meta.url))) {
+  if (!/\.(?:html|js|txt|xml|json)$/.test(file) || /backup.*\.html$/.test(file)) continue;
+  const source = read(file);
+  const content = file === 'manifesto-personal.html' ? source.split('</head>')[1] : source;
+  assert.doesNotMatch(content, /manifesto-personal/i, file + ' exposes the old homepage');
+}
 const favicon = readFileSync(new URL('../favicon.ico', import.meta.url));
 assert.equal(favicon.readUInt32LE(0), 0x00010000, 'Invalid fallback icon');
 assert.ok(favicon.readUInt16LE(4) > 0, 'Missing favicon sizes');
@@ -57,7 +65,8 @@ for (const [i, url] of chapters.entries()) {
   assert.deepEqual(links, [chapters.at(i - 1), chapters[(i + 1) % chapters.length]], url);
   const article = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(article.position, i + 1);
-  assert.equal(article.author['@id'], root + 'manifesto-personal#person');
+  assert.equal(article.author['@id'], person);
+  assert.equal(article.author.url, person);
   assert.equal(article.publisher['@id'], root + '#organization');
   const sections = page.match(/<section class="w-section"[^>]*>/g) || [];
   assert.ok(sections.length, url);
@@ -78,10 +87,13 @@ assert.deepEqual(read('sitemap.txt').trim().split(/\r?\n/), urls, 'Keep both sit
 const hrefs = block => [...block.matchAll(/<a\b[^>]* href="([^"]+)"/g)].map(m => m[1]);
 const home = read('index.html');
 const book = linkedData(home);
-assert.equal(book.author['@id'], root + 'manifesto-personal#person');
+assert.equal(book.author['@id'], person);
+assert.equal(book.author.url, person);
+assert.deepEqual(linkedData(read('worlds.html')).author, book.author);
 assert.equal(book.mainEntity.author['@id'], book.author['@id']);
 assert.deepEqual(book.mainEntity.hasPart.map(c => c['@id']), book.hasPart.map(c => c['@id']));
-assert.ok(read('manifesto-personal.html').includes('id="person"'));
+assert.match(home, /<div class="coda-seal" id="person"[^>]*>戈 文 波<\/div>/);
+assert.doesNotMatch(home.split('class="coda-sig">')[1].split('</div>')[0], /<a\b/);
 assert.match(read('gewenbo.html'), /<meta name="robots" content="noindex/);
 const toc = hrefs(home.split('id="contents">')[1].split('</details>')[0]);
 assert.equal(new Set(toc).size, chapters.length);

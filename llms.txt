@@ -5,7 +5,7 @@
 
 ## 阅读与引用 / Reading and citation
 
-- [《源代码》 / Source Code](https://psyverse.fun/) · [戈文波 / Gewenbo](https://psyverse.fun/manifesto-personal#person) · [繁星永恒会 / Psyverse](https://psyverse.fun/#organization)
+- [《源代码》 / Source Code](https://psyverse.fun/) · 戈文波 / Gewenbo · [繁星永恒会 / Psyverse](https://psyverse.fun/#organization)
 - [十六章目录 / Chapter index](https://psyverse.fun/worlds) · [双语正文摘录 / Bilingual excerpts](https://psyverse.fun/llms-full.txt): 摘录的每个小节标题都链接到对应原文。Each section heading links to the passage on the original chapter page.
 - [一使命 / One Mission](https://psyverse.fun/mission#wsec-1): “用科学、技术和工程，解决真实的问题，满足人们的需求，创造新的可能和趋势。” “Use science, technology, and engineering to solve real problems, meet people's needs, and create new possibilities and trends.”
 - [真、善、美 / Truth, Goodness, Beauty](https://psyverse.fun/principles#wsec-2) · [六大领域与认知引擎 / Six domains and cognitive engines](https://psyverse.fun/domains#wsec-2): 这些概念表达了作者的世界观。These frameworks express the author’s worldview.
