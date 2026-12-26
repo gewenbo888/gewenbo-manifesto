@@ -5,6 +5,9 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const linkedData = page => JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const root = 'https://psyverse.fun/';
 const guide = read('llms.txt');
+const favicon = readFileSync(new URL('../favicon.ico', import.meta.url));
+assert.equal(favicon.readUInt32LE(0), 0x00010000, 'Invalid fallback icon');
+assert.ok(favicon.readUInt16LE(4) > 0, 'Missing favicon sizes');
 const urls = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 assert.equal(new Set(urls).size, urls.length);
 assert.ok(read('robots.txt').includes('Sitemap: ' + root + 'sitemap.xml'));
