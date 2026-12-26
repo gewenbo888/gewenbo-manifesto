@@ -11,12 +11,18 @@
 - [真、善、美 / Truth, Goodness, Beauty](https://psyverse.fun/principles#wsec-2) · [六大领域与认知引擎 / Six domains and cognitive engines](https://psyverse.fun/domains#wsec-2): 这些概念表达了作者的世界观。These frameworks express the author’s worldview.
 - [首页七项 / Seven core projects](https://psyverse.fun/#mission-opening) · [项目全图 / Project atlas](https://psyverse.fun/atlas#guide): 各项目的功能与发布状态以原站为准。Each project’s own site is the primary source for features and releases.
 
+## 繁星蓝图 / Psyverse Blueprint
+
+- [繁星蓝图 / Psyverse Blueprint](https://psyverse.fun/blueprint): 一个人能做的事，怎样变成更多人能用的能力？How can one person’s skill reach more people?
+- [五层战略与九个设想 / Five layers and nine proposals](https://psyverse.fun/blueprint#strategy): 从工业自主、智能普惠、个人创造、共同生活到科学与文明。The proposals span industrial autonomy, access to AI, personal creativity, shared life, and science and civilization.
+- [首个试点 / First pilot](https://psyverse.fun/blueprint#pilot): 计划检验跨语言教学能否帮助学习者独立完成一项任务。The proposed pilot asks whether learners can perform a task independently after learning it across a language barrier.
+
 ## 七个核心项目 / Seven core projects
 
 - [AI for Potential · 繁星计划](https://potential.psyverse.fun/): 旗舰项目。从真实经历中发现潜力，选择一个小实验，事后回顾结果。Psyverse’s flagship helps people explore their strengths through small experiments and reflection. [English](https://potential.psyverse.fun/?lang=en) · [使用与隐私说明 / Guide and privacy](https://potential.psyverse.fun/llms.txt)
+- [AI for Sovereignty · 个人主权](https://sovereignty.psyverse.fun/): 从《晚饭以后》思考，什么值得投入时间，由谁决定？After Dinner asks who decides what deserves your time.
 - [AI for Money](https://ai-for-money.psyverse.fun/): 从真实需求出发，探索如何用 AI 创造经济价值。Explore how AI can meet real needs and create economic value.
 - [蓝果短剧 · BlueFruit AI Drama](https://bluefruit.psyverse.fun/): 通过剧本、分镜与短剧，用 AI 创造想象中的世界。Bring imagined worlds to life with AI through scripts, storyboards and short dramas.
-- [AI for Sovereignty · 个人主权](https://sovereignty.psyverse.fun/): 从《晚饭以后》思考，什么值得投入时间，由谁决定？After Dinner asks who decides what deserves your time.
 - [Psyverse Platforms](https://platforms.psyverse.fun/): 按受众、语言与内容形式寻找平台，让自己的故事触达更多人。Find platforms by audience, language and format to share a story more widely.
 - [Psyverse Studio](https://psyverse.fun/studio): 按类别汇集各个平台的作品与创作者主页，链接到原站。Browse creative work by category and follow links to the original works and channels.
 - [Psyverse Continuity](https://github.com/gewenbo888/psyverse-continuity): 用开源工具离线保存与恢复创作流程，让经验得以传承。Preserve and restore creative workflows offline with open-source tools so others can carry the work forward.

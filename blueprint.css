@@ -1,0 +1,117 @@
+:root {
+  --paper:#f4f6f5; --ink:#1d2d28; --pine:#275741; --secondary:#4c6259; --line:#c4d1ca;
+  --serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --side:clamp(21px,5.5vw,88px);
+  font:17px/1.75 var(--sans); color:var(--ink); background:var(--paper);
+  scroll-padding-top:20px;
+}
+* { box-sizing:border-box }
+[hidden],html[data-lang="zh"] [lang="en"],html[data-lang="en"] [lang="zh-CN"] {display:none!important}
+body,p,h1,h2,h3,ol { margin:0 }
+a,button,summary { color:inherit; text-decoration:none; cursor:pointer; touch-action:manipulation }
+button { background:none; padding:0; border:0; font:inherit }
+a:hover,button:hover,summary:hover>span:nth-child(2) { text-decoration:underline; text-underline-offset:.25em }
+:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+.skip { position:fixed; top:10px; left:18px; padding:10px 20px; z-index:2; color:white; background:#16382c; transform:translateY(-180%) }
+.skip:focus { transform:none }
+.wrap { width:min(calc(100% - 2 * var(--side)),1280px); margin:auto }
+header,nav,footer,#languages,.section-head { display:flex; align-items:center }
+header,footer { min-height:80px; color:var(--pine); font-size:15px }
+header nav { gap:clamp(16px,3.2vw,44px); margin-left:auto }
+header nav a,footer a { padding-block:13px }
+.brand { display:flex; align-items:center }
+.brand img { width:154px; height:auto }
+#languages { margin-left:clamp(22px,4vw,58px); gap:6px }
+#languages button { min-height:44px; min-width:35px; color:var(--secondary); font-size:14px }
+#languages [aria-pressed=true] { color:var(--pine); font-weight:650; text-decoration:underline; text-underline-offset:.42em }
+.cover { color:#fffdf5; background:#061c19 url('/assets/celestial-landscape.webp') center 52% / cover no-repeat; display:grid; align-items:center; min-height:clamp(410px,39vw,565px) }
+.cover-copy { padding:clamp(40px,4.7vw,76px) 0 clamp(52px,6.5vw,92px) clamp(32px,5vw,80px); width:56% }
+.kicker { color:#ffdaa0; font-size:15px; font-weight:600; letter-spacing:.12em }
+.kicker:before { content:"✦"; display:inline-block; margin-right:12px }
+h1,h2 { font-family:var(--serif); font-weight:500; text-wrap:balance }
+h1 { font-size:clamp(50px,5.6vw,88px); line-height:1.25; margin:24px 0 38px; letter-spacing:.042em }
+h1 [lang="en"] { font-size:.88em; line-height:1.06; letter-spacing:-.035em }
+.cover nav { color:#ffe1ae; gap:14px 30px; flex-wrap:wrap; font-size:15px }
+.cover nav a { text-wrap:balance; border-bottom:1px solid #ebd9ac80; padding:4px 0 }
+.cover nav a:hover { text-decoration:none; border-color:currentColor }
+html:is([data-lang="both"],:not([data-lang])) :is(h1,h2,h3,summary,p,li,header a,.cover a) [lang="en"] { display:block }
+html:is([data-lang="both"],:not([data-lang])) h1 [lang="en"] { margin-top:14px; font-size:.47em; line-height:1.12 }
+html:is([data-lang="both"],:not([data-lang])) h1 [lang="en"] br {display:none}
+html:is([data-lang="both"],:not([data-lang])) p [lang="en"] {font-size:.92em;margin-top:.35em}
+.reading { width:min(calc(100% - 2 * var(--side)),850px); margin-inline:auto }
+.intro { padding-block:clamp(40px,5.7vw,89px) clamp(62px,8vw,120px) }
+.intro p:first-child,.intro p:nth-child(2) { font:500 clamp(24px,2.25vw,34px)/1.62 var(--serif); text-wrap:balance }
+.intro p:nth-child(2) { margin-top:.48em; color:var(--pine) }
+.intro p:last-child { line-height:1.95; color:var(--secondary); margin-top:24px; max-width:46em }
+h2 { font-size:clamp(32px,3.3vw,54px); line-height:1.3 }
+.section-head { justify-content:space-between; gap:18px; flex-wrap:wrap }
+#toggle { color:var(--pine); min-height:44px; font-size:15px; border-bottom:1px solid currentColor }
+.hint { color:var(--secondary); margin:14px 0 36px; font-size:16px }
+.layer { display:grid; grid-template-columns:40% 1fr; gap:6%; padding-block:clamp(28px,3.4vw,56px); border-top:1px solid var(--line) }
+.layer:first-of-type { border-color:#638474 }
+.heading { display:grid; grid-template-columns:auto 1fr; gap:10px clamp(20px,2.6vw,42px); align-content:start }
+.index { color:var(--pine); font:italic 28px/1.5 var(--serif); font-variant-numeric:tabular-nums }
+h3 { font-size:clamp(23px,2vw,32px); font-weight:500; line-height:1.48 }
+.heading p { grid-column:2; color:var(--secondary); font-size:16px; max-width:22em }
+.ideas { min-width:0 }
+details { scroll-margin-top:16px }
+details+details { border-top:1px solid var(--line) }
+summary { display:grid; list-style:none; grid-template-columns:14px 1fr 22px; gap:16px; align-items:baseline; padding:17px 0; font-size:clamp(18px,1.55vw,24px); line-height:1.6 }
+summary::-webkit-details-marker {display:none}
+details:first-child summary {padding-top:4px}
+.star { color:#8b692a; font-size:15px }
+summary:after { content:"+"; font:300 26px/1 var(--sans); color:var(--pine); text-align:right }
+details[open]>summary:after {content:"−"}
+details p { max-width:37em; line-height:1.88; margin:0 18px 20px 30px; color:var(--secondary) }
+details .measure { border-left:2px solid #ab8752; padding-left:20px; color:var(--ink) }
+.permalink { display:inline-block; margin:0 0 16px 30px; font-size:14px; color:var(--pine); padding:5px 0 }
+.pilot { background:#11392f; color:#f6f7f3; padding-block:clamp(46px,6vw,96px); margin-top:clamp(24px,5vw,80px) }
+.pilot h2 { margin:20px 0 }
+.proposal { max-width:42em; font-size:clamp(17px,1.45vw,21px); line-height:1.83 }
+ol { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(18px,3.5vw,48px); padding:0; margin:46px 0 }
+li { border-top:1px solid #789185; padding-top:20px }
+.days { font:15px/1.6 var(--sans); color:#ffdc9f; letter-spacing:.04em; font-variant-numeric:tabular-nums }
+li h3 { margin:14px 0; font-size:clamp(21px,1.7vw,27px) }
+li p,.permission { color:#d1e3da; font-size:16px; line-height:1.85 }
+footer { justify-content:space-between; gap:15px; padding-block:13px }
+@media (max-width:920px) {
+  .layer {grid-template-columns:39% 1fr;gap:5%}
+  .heading {gap:10px 16px}
+  .cover-copy {width:62%}
+  .cover {background-position:57% center}
+  .cover nav {gap:14px 20px}
+  .index {font-size:22px}
+  .brand img {width:130px}
+}
+@media (max-width:720px) {
+  header {min-height:68px}
+  header nav {display:none}
+  #languages {margin-left:auto}
+  .brand img {width:122px}
+  .cover {align-items:start;min-height:0;background-size:auto,auto clamp(265px,73vw,440px);background-position:center,80% bottom;background-image:linear-gradient(to bottom,#041916 0%,#041916 38%,transparent 65%),url('/assets/celestial-landscape.webp')}
+  .cover-copy {width:100%;padding:28px clamp(18px,6vw,40px) clamp(205px,53vw,320px)}
+  h1 {font-size:clamp(39px,10.2vw,61px);margin:17px 0;line-height:1.24}
+  h1 [lang="en"] {font-size:.9em}
+  .kicker {font-size:13px}
+  .cover nav {gap:8px 16px;font-size:14px;align-items:baseline}
+  html:is([data-lang="both"],:not([data-lang])) .cover-copy {padding-bottom:clamp(228px,58vw,338px)}
+  .intro p:first-child,.intro p:nth-child(2) {font-size:clamp(21px,5.2vw,28px)}
+  .intro p:last-child {font-size:16px}
+  .layer {display:block;padding:29px 0 12px}
+  .heading p {max-width:none}
+  .ideas {margin-top:17px}
+  .heading {gap:6px 16px}
+  details p {margin:0 0 18px;font-size:16px}
+  .permalink {margin-left:0}
+  summary {gap:12px}
+  .section-head {gap:8px 14px}
+  #toggle,.hint {font-size:14px}
+  .hint {margin:16px 0 20px}
+  .pilot ol {grid-template-columns:1fr;margin:34px 0}
+  footer {font-size:14px}
+}
+@media (max-width:374px) {
+  #languages {gap:0}
+  .brand img {width:105px}
+}

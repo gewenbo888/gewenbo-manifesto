@@ -93,14 +93,15 @@ const projects = hrefs(directory.split('id="guide">')[1].split('</details>')[0])
 const potential = 'https://potential.psyverse.fun/';
 assert.deepEqual(projects, [
   potential,
+  'https://sovereignty.psyverse.fun/',
   'https://ai-for-money.psyverse.fun/',
   'https://bluefruit.psyverse.fun/',
-  'https://sovereignty.psyverse.fun/',
   'https://platforms.psyverse.fun/',
   root + 'studio',
   'https://github.com/gewenbo888/psyverse-continuity',
 ]);
 assert.deepEqual(book.mentions.map(c => c.url), projects);
+assert.deepEqual(linkedData(directory).mentions.map(c => c.url).filter(url => projects.includes(url)), projects);
 const catalog = directory.split('id="link-index">')[1].split('</details>')[0];
 const destinations = hrefs(catalog);
 assert.ok(destinations.length > 0);
@@ -114,9 +115,29 @@ assert.ok(home.includes('class="mission-flagship" href="' + potential + '"'));
 assert.equal(hrefs(home).filter(href => href === potential).length, 3);
 // Project introductions explain the mission. Prices belong on product pages.
 const promotion = /[$¥￥€£]\s*\d|\b(?:USD|CNY|HKD|USDC)\s*\d|\d\s*(?:元|美元|USDC\b)|自贩机|即时解锁|限时折扣|instant unlock/i;
-const mission = home.slice(home.indexOf('<a class="mission-flagship"')).split('<section')[0];
+const opening = home.slice(home.indexOf('<a class="mission-flagship"')).split('<section')[0];
+const [mission, bridge] = opening.split('<aside class="blueprint-bridge">');
+assert.ok(bridge, 'The blueprint belongs after the seven core projects');
+assert.deepEqual(hrefs(bridge), ['/blueprint']);
+const blueprint = read('blueprint.html');
+assert.ok(urls.includes(root + 'blueprint'));
+assert.equal(hrefs(read('visions.html')).filter(href => href === '/blueprint').length, 1);
+assert.equal(linkedData(blueprint).publisher['@id'], root + '#organization');
+assert.equal(linkedData(blueprint).hasPart.length, 5);
+assert.equal(blueprint.match(/<section class="layer"/g)?.length, 5);
+const ideaIds = [...blueprint.matchAll(/<details id="(idea-\d+)"/g)].map(m => m[1]);
+assert.deepEqual(ideaIds.sort(), Array.from({length: 9}, (_, i) => 'idea-' + (i+1)));
+for (const id of ideaIds) assert.ok(hrefs(blueprint).includes('#' + id));
+
+const grid = mission.split('class="mission-projects edition">')[1].split('</div>')[0];
+assert.deepEqual(hrefs(grid).map(href => new URL(href, root).href), projects.slice(1));
+assert.equal(hrefs(opening).length, projects.length + 1, 'One reading link outside the project grid');
+for (const anchor of ['', '#strategy', '#pilot']) {
+  assert.ok(guide.includes('](' + root + 'blueprint' + anchor + ')'), 'Blueprint citation ' + anchor);
+}
 const closing = home.split('class="closing edition"')[1].split('</nav>')[0];
 const footer = home.split('<footer')[1].split('</footer>')[0];
+assert.deepEqual(hrefs(footer).map(href => new URL(href, root).href).filter(url => projects.includes(url)), projects);
 for (const block of [mission, closing]) {
   assert.deepEqual(hrefs(block).map(href => new URL(href, root).href), projects);
 }
@@ -144,7 +165,7 @@ for (const path of ['/pay', '/payment', '/payment.json', '/wechat_pay_qrcode.jpg
     h.key === 'X-Robots-Tag' && h.value === 'noindex')), path + ' must not be indexed');
 }
 for (const [label, block] of [
-  ['Mission', mission],
+  ['Mission', opening],
   ['Closing links', closing],
   ['Footer links', footer],
   ['Atlas catalog', catalog],
