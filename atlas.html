@@ -1070,6 +1070,7 @@ footer a:hover { color: var(--gold); }
 <a href="https://southward-migration.psyverse.fun/">Southward Migration</a>
 <a href="https://spacetime-engine.psyverse.fun/">Spacetime Engine</a>
 <a href="https://sprint.psyverse.fun/" data-project="sprintpulse-x402">SprintPulse x402 · 零依赖敏捷冲刺速率预测、DORA 交付周期分位数与依赖阻塞图负载分配</a>
+<a href="https://sqlguard.psyverse.fun/" data-project="sqlguard-x402">SQLGuard x402 · 确定性编码代理 SQL 防火墙、Postgres 零停机迁移锁检测与 Supabase RLS 安全审计</a>
 <a href="https://staples.psyverse.fun/" data-project="staple-foods-atlas">Staple Foods</a>
 <a href="https://statement.psyverse.fun/" data-project="statementpulse-x402">StatementPulse x402 · 零依赖多格式银行流水 (CSV/OFX/QBO/MT940/camt.053) 标准化、3轮发票对账与复式记账导出</a>
 <a href="https://states-of-reality.psyverse.fun/">States Of Reality</a>
@@ -1294,7 +1295,7 @@ const categoryProjects = {
     'namescope-x402', 'depguard-x402', 'mailpulse-x402', 'cloudpulse-x402',
     'schemapulse-x402', 'asc-config-x402', 'errorpulse-x402', 'triagepulse-x402',
     'consentpulse-x402', 'canaryhook-x402', 'cvepulse-x402', 'docpulse-x402',
-    'sprintpulse-x402', 'statementpulse-x402', 'replaypulse-x402', 'truncguard-x402', 'cronguard-x402', 'tlsguard-x402', 'bashguard-x402',
+    'sprintpulse-x402', 'statementpulse-x402', 'replaypulse-x402', 'truncguard-x402', 'cronguard-x402', 'tlsguard-x402', 'bashguard-x402', 'sqlguard-x402',
   ],
   'Data & Research': [
     'hypothesis-protocol', 'global-atlas-lake', 'y-haplogroups', 'gear-rank',
@@ -1359,6 +1360,7 @@ const keywords = {
   'cronguard-x402': 'anacron 后门 cron 审计 systemd launchd plist 持久化 基线漂移 CI 供应链安全 backdoor persistence ld_preload dev shm',
   'tlsguard-x402': 'TLS X.509 PEM 证书 过期 mTLS Nginx Node rejectUnauthorized InsecureSkipVerify HSTS CAA 0-click MITM 握手审计',
   'bashguard-x402': 'Bash 防火墙 Claude Code PreToolUse Hook rm -rf curl sh Base64 IFS .ssh .env 凭证外泄 拦截',
+  'sqlguard-x402': 'SQL 防火墙 Postgres 零停机迁移锁 Supabase RLS 审计 Claude Code PreToolUse Hook DROP TRUNCATE DELETE COPY PROGRAM 拦截',
 };
 
 function normalizeSearch(text) {
