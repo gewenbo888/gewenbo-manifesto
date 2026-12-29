@@ -737,6 +737,7 @@ footer a:hover { color: var(--gold); }
 <a href="https://memoryguard.psyverse.fun/" data-project="memoryguard-x402">MemoryGuard x402 · 确定性 AI Agent 持久化记忆、MEMORY.md 休眠提示词、Unicode Tag 隐写与 Mem0/JSONL 跨租户泄露防火墙</a>
 <a href="https://sandboxguard.psyverse.fun/" data-project="sandboxguard-x402">SandboxGuard x402 · 确定性 AI 代码执行沙箱逃逸防火墙：拦截 Node vm2 原型链、Python __subclasses__ RCE、docker.sock 与 169.254.169.254 SSRF</a>
 <a href="https://logguard.psyverse.fun/" data-project="logguard-x402">LogGuard x402 · 确定性可观测性与 LLM 链路日志脱敏防火墙：拦截 Bearer JWT、API 密钥、Luhn 银行卡、CRLF 伪造与 ANSI 逃逸</a>
+<a href="https://uploadguard.psyverse.fun/" data-project="uploadguard-x402">UploadGuard x402 · 确定性文件上传、S3/R2 预签名、SVG XSS、Zip-Slip 路径穿越与多态魔数防火墙</a>
 <a href="https://agentread.psyverse.fun/" data-project="agentread-x402">AgentRead x402 · 网页转 Markdown</a>
 <a href="https://agents.psyverse.fun/" data-project="agents-rank">Agents Rank</a>
 <a href="https://agi.psyverse.fun/" data-project="agi-research-seven">AGI Research</a>
@@ -1310,7 +1311,7 @@ const categoryProjects = {
     'namescope-x402', 'depguard-x402', 'mailpulse-x402', 'cloudpulse-x402',
     'schemapulse-x402', 'asc-config-x402', 'errorpulse-x402', 'triagepulse-x402',
     'consentpulse-x402', 'canaryhook-x402', 'cvepulse-x402', 'docpulse-x402',
-    'sprintpulse-x402', 'statementpulse-x402', 'replaypulse-x402', 'truncguard-x402', 'cronguard-x402', 'tlsguard-x402', 'bashguard-x402', 'sqlguard-x402', 'actionguard-x402', 'dockerguard-x402', 'kubeguard-x402', 'terraguard-x402', 'authguard-x402', 'openapiguard-x402', 'edgeguard-x402', 'spendguard-x402', 'graphguard-x402', 'ragguard-x402', 'webhookguard-x402', 'browserguard-x402', 'memoryguard-x402', 'sandboxguard-x402', 'logguard-x402',
+    'sprintpulse-x402', 'statementpulse-x402', 'replaypulse-x402', 'truncguard-x402', 'cronguard-x402', 'tlsguard-x402', 'bashguard-x402', 'sqlguard-x402', 'actionguard-x402', 'dockerguard-x402', 'kubeguard-x402', 'terraguard-x402', 'authguard-x402', 'openapiguard-x402', 'edgeguard-x402', 'spendguard-x402', 'graphguard-x402', 'ragguard-x402', 'webhookguard-x402', 'browserguard-x402', 'memoryguard-x402', 'sandboxguard-x402', 'logguard-x402', 'uploadguard-x402',
   ],
   'Data & Research': [
     'hypothesis-protocol', 'global-atlas-lake', 'y-haplogroups', 'gear-rank',
@@ -1391,6 +1392,7 @@ const keywords = {
   'memoryguard-x402': 'AI记忆 MEMORY.md CLAUDE.md Mem0 Zep JSONL 休眠提示词 Unicode Tag 隐写 密钥 私钥 助记词 跨租户 隔离 防火墙',
   'sandboxguard-x402': '代码沙箱逃逸 vm2 原型链 Python __subclasses__ ctypes RCE docker.sock privileged 169.254.169.254 SSRF ForkBomb E2B 防火墙',
   'logguard-x402': '可观测性 日志脱敏 OTel OpenTelemetry Sentry Pino LLM trace Bearer JWT sk- Luhn 银行卡 PII CRLF ANSI 防火墙',
+  'uploadguard-x402': '文件上传 S3 R2 presigned URL SVG XSS Zip-Slip 路径穿越 magic bytes 多态伪造 multer 防火墙',
 };
 
 function normalizeSearch(text) {
