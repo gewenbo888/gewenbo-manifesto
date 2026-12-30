@@ -559,7 +559,7 @@ html[data-lang="en"] .mission-opening .first-description>.en { margin-top:0; }
 #five .worldview-quote { margin:36px 0 48px; padding:0; max-width:950px; background:none; font:400 clamp(25px,2.6vw,38px)/1.8 "Noto Serif SC","Songti SC",serif; color:var(--gold-bright); }
 #five .worldview-quote .en { max-width:680px; margin-top:14px; font:400 16px/1.8 var(--cjk); }
 #five .worldview-scroll { width:100%; overflow:auto; }
-#five .worldview-table { width:100%; min-width:1000px; border-collapse:collapse; table-layout:fixed; font:400 16px/1.9 var(--cjk); }
+#five .worldview-table { width:100%; border-collapse:collapse; table-layout:fixed; font:400 16px/1.9 var(--cjk); }
 #five .worldview-table th,#five .worldview-table td { padding:26px 18px; text-align:left; vertical-align:top; border:0; border-bottom:1px solid var(--line-soft); overflow-wrap:break-word; background:none; }
 #five .worldview-table thead th { padding-top:12px; padding-bottom:30px; font:500 42px/1.4 "Noto Serif SC","Songti SC",serif; color:var(--gold-bright); border-bottom:1px solid var(--line); }
 #five .worldview-table th:first-child { width:100px; padding-left:0; font:500 13px/1.8 var(--cjk); color:var(--ivory-faint); }
@@ -571,6 +571,8 @@ html[data-lang="en"] .mission-opening .first-description>.en { margin-top:0; }
 #five .worldview-notes { margin-top:28px; font:15px/1.8 var(--cjk); color:var(--ivory-dim); }
 #five .worldview-notes summary { cursor:pointer; min-height:44px; padding:12px 0; color:var(--gold-bright); }
 #five .worldview-notes summary .cn,#five .worldview-notes summary .en { display:inline; }
+#nature-depth p { max-width:48rem; margin:0 0 1em; text-wrap:pretty; }
+#nature-depth a { display:inline-block; color:var(--gold-bright); text-underline-offset:.25em; }
 #five .worldview-notes dl { padding:16px 0; }
 #five .worldview-notes dl>div { display:grid; grid-template-columns:70px minmax(0,1fr); gap:16px; padding:12px 0; }
 #five .worldview-notes dt { font-weight:600; } #five .worldview-notes dd { margin:0; }
