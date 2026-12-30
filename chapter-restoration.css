@@ -615,6 +615,44 @@ html[data-lang="en"] #five .worldview-table thead .en { font:500 20px/1.6 var(--
 }
 @media print { #five .worldview-mobile { display:none; } #five .worldview-scroll { display:block; overflow:visible; } #five .worldview-table { min-width:0; font-size:10px; } #five .worldview-table th,#five .worldview-table td { padding:6px; } }
 
+/* A letter to the reader after the two groups of ten figures. */
+#person-21 {
+  display:grid;
+  grid-template-columns: 32% minmax(0,1fr);
+  gap:clamp(24px,4vw,64px);
+  margin-top:clamp(48px,6vw,88px);
+  padding-top:clamp(28px,4vw,54px);
+  border-top:1px solid var(--line);
+  color:var(--gold-bright);
+}
+#person-21 svg { display:block; max-width:100%; }
+#reader-title {
+  margin:18px 0 0;
+  font:500 clamp(28px,2.65vw,38px)/1.45 "Noto Serif SC","Songti SC",serif;
+  text-wrap:balance;
+}
+#person-21 p {
+  max-width:38em;
+  margin:0 0 1em;
+  font:400 clamp(17px,1.4vw,19px)/1.9 var(--cjk);
+  color:var(--ivory-dim);
+  text-wrap:pretty;
+}
+#person-21 p:last-child {
+  margin-bottom:0;
+  color:var(--gold-bright);
+  font:500 clamp(20px,1.7vw,24px)/1.7 "Noto Serif SC","Songti SC",serif;
+  text-wrap:balance;
+}
+#person-21 :is(.cn,.en) { display:block; }
+#person-21 .cn > span { display:inline-block; }
+html[data-lang="en"] #person-21 :is(h3,p:last-child) { font-family:Georgia,"Times New Roman",serif; }
+html:not([data-lang]) #person-21 .en { margin-top:6px; color:var(--ivory-faint); font:400 16px/1.65 var(--reading); }
+html:not([data-lang]) #reader-title .en { font-size:20px; }
+@media (max-width:960px) {
+  #person-21 { grid-template-columns:minmax(0,1fr); gap:22px; }
+}
+
 /* Chapter titles are the reading links, with no duplicate call to action. */
 .section-intro { grid-template-columns:minmax(0,1fr); }
 .chapter-title-link {
