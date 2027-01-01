@@ -765,6 +765,7 @@ footer a:hover { color: var(--gold); }
 <a href="https://repoguard.psyverse.fun/" data-project="repoguard-x402">RepoGuard x402 · APT/Docker/pip/npm 仓库证书过期与信任绕过（Verify-Peer=false/[trusted=yes]）审计、实时 TLS/InRelease 探针与 DEB822 Signed-By 防火墙</a>
 <a href="https://perfguard.psyverse.fun/" data-project="perfguard-x402">PerfGuard x402 · AI 性能提示词评分器（PRF-01..PRF-10）、折叠火焰图锁/GC 热点审计与 Amdahl 加速上限验证门</a>
 <a href="https://travismint.psyverse.fun/" data-project="travismint-x402">TravisMint x402 · Travis CI 关停迁移审计（TRV-01..TRV-10）、.travis.yml 转 SHA 锁定 GitHub Actions 编译器与 CI TCO 精算器</a>
+<a href="https://localguard.psyverse.fun/" data-project="localguard-x402">LocalGuard x402 · *.localhost 自动子域隔离、0.0.0.0 DNS 重绑定与 Cookie 串扰防火墙（LOC-01..LOC-10）及 Caddy/Nginx/Node 反代生成器</a>
 <a href="https://turnguard.psyverse.fun/" data-project="turnguard-x402">TurnGuard x402 · ChatGPT Desktop turn_diff 绕过隐私开关审计、~/.codex 7 天检查点清理与 .gitignore 密钥防火墙</a>
 <a href="https://deskmint.psyverse.fun/" data-project="deskmint-x402">DeskMint x402 · 零依赖 Zendesk/Intercom/Freshdesk 坐席与 $0.99 AI 解决费审计、HMAC user_hash 防伪造与 CeDesk 自托管迁移引擎</a>
 <a href="https://termguard.psyverse.fun/" data-project="termguard-x402">TermGuard x402 · 终端指纹刺探（DA1/XTVERSION/OSC 10-12）、OSC 52 剪贴板劫持与 SSH SendEnv 防火墙及转义清洗器</a>
@@ -1341,7 +1342,7 @@ const categoryProjects = {
     'namescope-x402', 'depguard-x402', 'mailpulse-x402', 'cloudpulse-x402',
     'schemapulse-x402', 'asc-config-x402', 'errorpulse-x402', 'triagepulse-x402',
     'consentpulse-x402', 'canaryhook-x402', 'cvepulse-x402', 'docpulse-x402',
-    'sprintpulse-x402', 'statementpulse-x402', 'replaypulse-x402', 'truncguard-x402', 'cronguard-x402', 'tlsguard-x402', 'bashguard-x402', 'sqlguard-x402', 'actionguard-x402', 'dockerguard-x402', 'kubeguard-x402', 'terraguard-x402', 'authguard-x402', 'openapiguard-x402', 'edgeguard-x402', 'spendguard-x402', 'graphguard-x402', 'ragguard-x402', 'webhookguard-x402', 'browserguard-x402', 'memoryguard-x402', 'sandboxguard-x402', 'logguard-x402', 'uploadguard-x402', 'diffguard-x402', 'evalgate-x402', 'envguard-x402', 'licensemint-x402', 'flagmint-x402', 'auditmint-x402', 'quotamint-x402', 'cachemint-x402', 'stageguard-x402', 'kernelguard-x402', 'rlsguard-x402', 'planmint-x402', 'scopemint-x402', 'migratemint-x402', 'rscguard-x402', 'tccguard-x402', 'streamguard-x402', 'termguard-x402', 'linkguard-x402', 'zoneguard-x402', 'pqcguard-x402', 'tagguard-x402', 'deskmint-x402', 'beaconguard-x402', 'turnguard-x402', 'probeguard-x402', 'macinfer-x402', 'repoguard-x402', 'perfguard-x402', 'travismint-x402',
+    'sprintpulse-x402', 'statementpulse-x402', 'replaypulse-x402', 'truncguard-x402', 'cronguard-x402', 'tlsguard-x402', 'bashguard-x402', 'sqlguard-x402', 'actionguard-x402', 'dockerguard-x402', 'kubeguard-x402', 'terraguard-x402', 'authguard-x402', 'openapiguard-x402', 'edgeguard-x402', 'spendguard-x402', 'graphguard-x402', 'ragguard-x402', 'webhookguard-x402', 'browserguard-x402', 'memoryguard-x402', 'sandboxguard-x402', 'logguard-x402', 'uploadguard-x402', 'diffguard-x402', 'evalgate-x402', 'envguard-x402', 'licensemint-x402', 'flagmint-x402', 'auditmint-x402', 'quotamint-x402', 'cachemint-x402', 'stageguard-x402', 'kernelguard-x402', 'rlsguard-x402', 'planmint-x402', 'scopemint-x402', 'migratemint-x402', 'rscguard-x402', 'tccguard-x402', 'streamguard-x402', 'termguard-x402', 'linkguard-x402', 'zoneguard-x402', 'pqcguard-x402', 'tagguard-x402', 'deskmint-x402', 'beaconguard-x402', 'turnguard-x402', 'probeguard-x402', 'macinfer-x402', 'repoguard-x402', 'perfguard-x402', 'travismint-x402', 'localguard-x402',
   ],
   'Data & Research': [
     'hypothesis-protocol', 'global-atlas-lake', 'y-haplogroups', 'gear-rank',
@@ -1451,6 +1452,7 @@ const keywords = {
   'repoguard-x402': 'apt ubuntu packages.ubuntu.com deb822 signed-by verify-peer trusted=yes pip trusted-host npm strict-ssl dockerfile tls cert expiry inrelease valid-until 仓库证书 供应链 防火墙',
   'perfguard-x402': 'flamegraph pprof perf async-profiler ebpf amdahl law speedup prompt grader lock contention gc alloc 火焰图 性能提示词 加速比 门禁',
   'travismint-x402': 'travis ci shutdown 2027 .travis.yml github actions migration secure env sha pinning concurrency timeout runner tco 迁移 防火墙',
+  'localguard-x402': 'localhost automatic subdomains *.localhost 0.0.0.0 dns rebinding cookie isolation __host- caddyfile nginx proxy ssrf 本地子域 防火墙',
   'turnguard-x402': 'chatgpt desktop codex_turn_diff_event wham analytics opt-out bypass gitignore .env.local checkpoint ~/.codex egress firewall 本地代码泄露 防火墙',
   'termguard-x402': 'terminal fingerprinting osc 52 clipboard hijack osc 8 ssh sendenv forwardagent tmux passthrough ansi escape injection 防火墙',
 };
