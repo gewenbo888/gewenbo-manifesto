@@ -766,6 +766,7 @@ footer a:hover { color: var(--gold); }
 <a href="https://perfguard.psyverse.fun/" data-project="perfguard-x402">PerfGuard x402 · AI 性能提示词评分器（PRF-01..PRF-10）、折叠火焰图锁/GC 热点审计与 Amdahl 加速上限验证门</a>
 <a href="https://travismint.psyverse.fun/" data-project="travismint-x402">TravisMint x402 · Travis CI 关停迁移审计（TRV-01..TRV-10）、.travis.yml 转 SHA 锁定 GitHub Actions 编译器与 CI TCO 精算器</a>
 <a href="https://modeguard.psyverse.fun/" data-project="modeguard-x402">ModeGuard x402 · Vim CVE-2026-160591 模型行按键注入、VS Code folderOpen 与 Git 属性文件打开即执行防火墙（MOD-01..MOD-10）及加固配置生成器</a>
+<a href="https://grantguard.psyverse.fun/" data-project="grantguard-x402">GrantGuard x402 · MCP OAuth 2.1、RFC 9728/8707 混淆代理与 DCR 重定向 SSRF 防火墙（GRT-01..GRT-10）</a>
 <a href="https://lockguard.psyverse.fun/" data-project="lockguard-x402">LockGuard x402 · AI 供应商锁定与工作流迁移审计（LCK-01..LCK-10）及 AGENTS.md 一键编译 Claude/Cursor/Codex/MCP 引擎</a>
 <a href="https://localguard.psyverse.fun/" data-project="localguard-x402">LocalGuard x402 · *.localhost 自动子域隔离、0.0.0.0 DNS 重绑定与 Cookie 串扰防火墙（LOC-01..LOC-10）及 Caddy/Nginx/Node 反代生成器</a>
 <a href="https://turnguard.psyverse.fun/" data-project="turnguard-x402">TurnGuard x402 · ChatGPT Desktop turn_diff 绕过隐私开关审计、~/.codex 7 天检查点清理与 .gitignore 密钥防火墙</a>
@@ -1344,7 +1345,7 @@ const categoryProjects = {
     'namescope-x402', 'depguard-x402', 'mailpulse-x402', 'cloudpulse-x402',
     'schemapulse-x402', 'asc-config-x402', 'errorpulse-x402', 'triagepulse-x402',
     'consentpulse-x402', 'canaryhook-x402', 'cvepulse-x402', 'docpulse-x402',
-    'sprintpulse-x402', 'statementpulse-x402', 'replaypulse-x402', 'truncguard-x402', 'cronguard-x402', 'tlsguard-x402', 'bashguard-x402', 'sqlguard-x402', 'actionguard-x402', 'dockerguard-x402', 'kubeguard-x402', 'terraguard-x402', 'authguard-x402', 'openapiguard-x402', 'edgeguard-x402', 'spendguard-x402', 'graphguard-x402', 'ragguard-x402', 'webhookguard-x402', 'browserguard-x402', 'memoryguard-x402', 'sandboxguard-x402', 'logguard-x402', 'uploadguard-x402', 'diffguard-x402', 'evalgate-x402', 'envguard-x402', 'licensemint-x402', 'flagmint-x402', 'auditmint-x402', 'quotamint-x402', 'cachemint-x402', 'stageguard-x402', 'kernelguard-x402', 'rlsguard-x402', 'planmint-x402', 'scopemint-x402', 'migratemint-x402', 'rscguard-x402', 'tccguard-x402', 'streamguard-x402', 'termguard-x402', 'linkguard-x402', 'zoneguard-x402', 'pqcguard-x402', 'tagguard-x402', 'deskmint-x402', 'beaconguard-x402', 'turnguard-x402', 'probeguard-x402', 'macinfer-x402', 'repoguard-x402', 'perfguard-x402', 'travismint-x402', 'localguard-x402', 'modeguard-x402', 'lockguard-x402',
+    'sprintpulse-x402', 'statementpulse-x402', 'replaypulse-x402', 'truncguard-x402', 'cronguard-x402', 'tlsguard-x402', 'bashguard-x402', 'sqlguard-x402', 'actionguard-x402', 'dockerguard-x402', 'kubeguard-x402', 'terraguard-x402', 'authguard-x402', 'openapiguard-x402', 'edgeguard-x402', 'spendguard-x402', 'graphguard-x402', 'ragguard-x402', 'webhookguard-x402', 'browserguard-x402', 'memoryguard-x402', 'sandboxguard-x402', 'logguard-x402', 'uploadguard-x402', 'diffguard-x402', 'evalgate-x402', 'envguard-x402', 'licensemint-x402', 'flagmint-x402', 'auditmint-x402', 'quotamint-x402', 'cachemint-x402', 'stageguard-x402', 'kernelguard-x402', 'rlsguard-x402', 'planmint-x402', 'scopemint-x402', 'migratemint-x402', 'rscguard-x402', 'tccguard-x402', 'streamguard-x402', 'termguard-x402', 'linkguard-x402', 'zoneguard-x402', 'pqcguard-x402', 'tagguard-x402', 'deskmint-x402', 'beaconguard-x402', 'turnguard-x402', 'probeguard-x402', 'macinfer-x402', 'repoguard-x402', 'perfguard-x402', 'travismint-x402', 'localguard-x402', 'modeguard-x402', 'lockguard-x402', 'grantguard-x402',
   ],
   'Data & Research': [
     'hypothesis-protocol', 'global-atlas-lake', 'y-haplogroups', 'gear-rank',
@@ -1455,6 +1456,7 @@ const keywords = {
   'perfguard-x402': 'flamegraph pprof perf async-profiler ebpf amdahl law speedup prompt grader lock contention gc alloc 火焰图 性能提示词 加速比 门禁',
   'travismint-x402': 'travis ci shutdown 2027 .travis.yml github actions migration secure env sha pinning concurrency timeout runner tco 迁移 防火墙',
   'modeguard-x402': 'vim neovim modeline cve-2026-160591 ghsa-f7c2-f595-5frh vscode folderopen exrc gitattributes clean smudge emacs eval rce 防火墙',
+  'grantguard-x402': 'mcp oauth 2.1 rfc 9728 rfc 8707 pkce s256 dcr redirect_uri confused deputy aud token passthrough 授权 防火墙',
   'lockguard-x402': 'ai lock-in anthropic openai agents.md claude.md cursorrules codex mcp portability failover ollama openrouter 供应商锁定 迁移 编译器 防火墙',
   'localguard-x402': 'localhost automatic subdomains *.localhost 0.0.0.0 dns rebinding cookie isolation __host- caddyfile nginx proxy ssrf 本地子域 防火墙',
   'turnguard-x402': 'chatgpt desktop codex_turn_diff_event wham analytics opt-out bypass gitignore .env.local checkpoint ~/.codex egress firewall 本地代码泄露 防火墙',
